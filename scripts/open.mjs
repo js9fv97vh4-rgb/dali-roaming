@@ -65,7 +65,7 @@ async function main(){
     console.log(`端口 ${port} 正在提供其他内容，跳过该端口。`);
   }
   if(port>8775)throw new Error('8765–8775 端口均已占用，请关闭不用的预览后再试。');
-  const url=`http://127.0.0.1:${port}/#yunnan`;
+  const url=`http://127.0.0.1:${port}/#home`;
   console.log(`\n当前项目：${projectRoot}\n打开网站：${url}`);
   if(!noOpen)openBrowser(url);
   if(!child){console.log('已使用这个文件夹正在运行的预览，无需重复启动。');return;}

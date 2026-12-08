@@ -36,10 +36,10 @@ export async function createAtlas(host, config) {
   renderer.setPixelRatio(1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMappingExposure = 1.08;
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#e3eae3');
-  scene.fog = new THREE.Fog('#e3eae3', 75, 175);
+  scene.background = new THREE.Color('#cde0ee');
+  scene.fog = new THREE.Fog('#cde0ee', 78, 175);
   const camera = new THREE.PerspectiveCamera(39,1,.1,250);
   const root = document.createElement('div');
   root.className = 'atlas3d'; root.dataset.mode = 'explore'; root.dataset.ready = 'loading';
@@ -62,8 +62,9 @@ export async function createAtlas(host, config) {
   controls.minDistance=12; controls.maxDistance=115; controls.minPolarAngle=.12; controls.maxPolarAngle=1.25;
   controls.rotateSpeed=.55; controls.zoomSpeed=.65; controls.panSpeed=.65;
   controls.screenSpacePanning=false;
-  const sky = new THREE.HemisphereLight('#e5f1ff','#2c6362',1.65); scene.add(sky);
-  const sun = new THREE.DirectionalLight('#fff0d5',2.25); sun.position.set(-35,30,18); scene.add(sun);
+  const sky = new THREE.HemisphereLight('#dff0ff','#2a473f',1.08); scene.add(sky);
+  const sun = new THREE.DirectionalLight('#fff0d2',2.95); sun.position.set(-42,22,16); scene.add(sun);
+  const rim = new THREE.DirectionalLight('#9ec7eb',0.58); rim.position.set(38,18,-24); scene.add(rim);
   const world = new THREE.Group(); scene.add(world);
   let mode='explore', state={}, motion=true, atmosphere='day', visible=true, disposed=false, transition=null, animationId=0, lastFrame=0, clock=0, dirty=true,firstFrame=false,lastInteraction=0;
   let tourPlaceId=null, lastTourPose=null;
@@ -83,18 +84,31 @@ export async function createAtlas(host, config) {
   };
   const terrainGeometry=unpackGeometry(landscape.terrain),positions=terrainGeometry.attributes.position;
   const noise=(x,z)=>Math.sin(x*.73+Math.sin(z*.49))*Math.cos(z*.58+x*.15);
-  const terrainMaterial=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,metalness:0});
-  // Static pigment grain and soft elevation washes, in the existing draw pass.
-  // World-space coordinates keep the painted texture attached while orbiting.
+  const terrainMaterial=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88,metalness:.03});
+  // Rich mineral shanshui elevation grading + delicate topographic contour lines.
   terrainMaterial.onBeforeCompile=shader=>{
     shader.vertexShader='varying vec3 vPigmentPosition;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPigmentPosition=position;');
     shader.fragmentShader='varying vec3 vPigmentPosition;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      float h=vPigmentPosition.y;
       float pigment=sin(vPigmentPosition.x*39.0+sin(vPigmentPosition.z*21.0))*sin(vPigmentPosition.z*43.0);
-      float wash=sin(vPigmentPosition.y*9.0+sin(vPigmentPosition.x*1.4+vPigmentPosition.z*.8)*.25);
-      diffuseColor.rgb*=.985+pigment*.018+wash*.024;
+      float valley=smoothstep(0.55,0.08,h);
+      float ridge=smoothstep(2.6,4.2,h);
+      float midSlope=smoothstep(0.35,1.2,h)*(1.0-smoothstep(2.4,3.5,h));
+      // Enrich saturation: warm sunlit valley fields, deep mineral pine slopes, crisp alpine peaks
+      vec3 valleyTint=vec3(0.95,0.88,0.68);
+      vec3 pineTint=vec3(0.11,0.44,0.38);
+      vec3 peakTint=vec3(0.97,0.97,0.95);
+      diffuseColor.rgb=mix(diffuseColor.rgb,valleyTint,valley*0.32);
+      diffuseColor.rgb=mix(diffuseColor.rgb,pineTint,midSlope*0.36);
+      diffuseColor.rgb=mix(diffuseColor.rgb,peakTint,ridge*0.48);
+      // Subtle topographic elevation contour rings
+      float contourPhase=abs(fract(h*4.8)-0.5);
+      float contour=1.0-smoothstep(0.0,0.038,contourPhase);
+      diffuseColor.rgb*=1.0-contour*0.11*smoothstep(0.18,0.6,h);
+      diffuseColor.rgb*=0.985+pigment*0.022;
     `);
   };
-  terrainMaterial.customProgramCacheKey=()=> 'shanshui-pigment-v1';
+  terrainMaterial.customProgramCacheKey=()=> 'shanshui-relief-v2';
   const farGeometry=new THREE.BufferGeometry();
   for(const [name,attribute] of Object.entries(terrainGeometry.attributes))farGeometry.setAttribute(name,attribute);
   farGeometry.setIndex(new THREE.BufferAttribute(atlasTerrainIndices(dem.columns,dem.rows),1));
@@ -110,9 +124,9 @@ export async function createAtlas(host, config) {
     skirtVertices.push(x,y,z,x,-3.5,z,u,h,v,u,h,v,x,-3.5,z,u,-3.5,v);
   }
   const skirtGeometry=new THREE.BufferGeometry();skirtGeometry.setAttribute('position',new THREE.Float32BufferAttribute(skirtVertices,3));skirtGeometry.computeVertexNormals();
-  const skirtMaterial=new THREE.MeshStandardMaterial({color:'#789f95',roughness:1,side:THREE.DoubleSide});
+  const skirtMaterial=new THREE.MeshStandardMaterial({color:'#2c3a44',roughness:.92,side:THREE.DoubleSide});
   world.add(new THREE.Mesh(skirtGeometry,skirtMaterial));
-  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(180,180),new THREE.MeshBasicMaterial({color:'#e3eae3'}));
+  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(180,180),new THREE.MeshBasicMaterial({color:'#cde0ee'}));
   shadow.rotation.x=-Math.PI/2;shadow.position.y=-3.55;scene.add(shadow);
 
   const lakeShape=new THREE.Shape(lakeRing.map(coords=>{const [x,z]=project(coords);return new THREE.Vector2(x,-z);}));
@@ -125,22 +139,25 @@ export async function createAtlas(host, config) {
     void main(){vec2 uv=(vWorld.xz-uBounds.xy)/uBounds.zw;float depth=texture2D(uShore,uv).r;
     float ripple=sin(vWorld.x*14.+vWorld.z*8.+sin(vWorld.z*.9+uTime*.3)+uTime*.8)*sin(vWorld.z*21.-uTime*.56);
     float broad=sin(vWorld.x*.21+vWorld.z*.17+uTime*.045)*.5+.5;
-    vec3 deep=mix(vec3(.08,.38,.46),vec3(.18,.55,.58),broad);vec3 day=mix(vec3(.53,.73,.65),deep,smoothstep(0.,.75,depth));
-    vec3 dusk=mix(vec3(.31,.43,.43),vec3(.14,.28,.34),depth);vec3 night=mix(vec3(.035,.16,.20),vec3(.025,.085,.14),depth);
+    vec3 deep=mix(vec3(.04,.23,.44),vec3(.10,.43,.58),broad);vec3 shallow=vec3(.38,.74,.76);
+    vec3 day=mix(shallow,deep,smoothstep(0.,.68,depth));
+    float foam=smoothstep(.065,.0,depth)*(.55+.45*sin(vWorld.x*11.+vWorld.z*9.+uTime*.7));
+    day=mix(day,vec3(.92,.97,.98),foam*.38);
+    vec3 dusk=mix(vec3(.38,.36,.42),vec3(.11,.20,.34),depth);vec3 night=mix(vec3(.03,.13,.22),vec3(.02,.07,.14),depth);
     vec3 colour=mix(mix(day,dusk,uDusk),night,uNight);
-    float beam=exp(-pow((vWorld.x-3.+sin(vWorld.z*.35)*.8)/2.8,2.));
-    float shimmer=smoothstep(.65,1.,ripple)*(.015+.055*beam);
-    colour+=shimmer*mix(vec3(.7,.87,.86),vec3(1.,.63,.32),uDusk)*(1.-uNight*.7);
-    colour+=uDusk*(1.-uNight)*beam*vec3(.13,.07,.015);
+    float beam=exp(-pow((vWorld.x-3.+sin(vWorld.z*.35)*.8)/2.6,2.));
+    float shimmer=smoothstep(.58,1.,ripple)*(.03+.10*beam);
+    colour+=shimmer*mix(vec3(.85,.95,1.),vec3(1.,.68,.34),uDusk)*(1.-uNight*.65);
+    colour+=uDusk*(1.-uNight)*beam*vec3(.22,.10,.025);
     gl_FragColor=vec4(colour,1.);}`});
   world.add(new THREE.Mesh(lakeGeometry,waterMaterial));
   const shoreGeometry=new THREE.BufferGeometry().setFromPoints(lakeRing.map(coords=>vector(coords,.12)));
-  const shore=new THREE.LineLoop(shoreGeometry,new THREE.LineBasicMaterial({color:'#d6d7ad',transparent:true,opacity:.43}));world.add(shore);
+  const shore=new THREE.LineLoop(shoreGeometry,new THREE.LineBasicMaterial({color:'#f6ebd2',transparent:true,opacity:.68}));world.add(shore);
 
   // Architectural miniatures are a visual guide, not surveyed building footprints.
   const buildings=new THREE.Group();world.add(buildings);
-  const walls=new THREE.MeshStandardMaterial({color:'#f0ead6',roughness:1});
-  const roofs=new THREE.MeshStandardMaterial({color:'#315a64',roughness:1});
+  const walls=new THREE.MeshStandardMaterial({color:'#faf4e6',roughness:.92});
+  const roofs=new THREE.MeshStandardMaterial({color:'#a6432e',roughness:.85});
   const dummy=new THREE.Object3D();
   // All three pagodas share two instanced meshes instead of 54 draw calls.
   const towerPlace=config.places.find(p=>p.id==='santasi'),towerBase=worldPoint(towerPlace.coords);
@@ -155,9 +172,9 @@ export async function createAtlas(host, config) {
   // Four shared instance batches represent all three arrival entrances.
   const arrivals=createEntranceModels(config.entrances,coords=>worldPoint(coords,.10));world.add(arrivals);
   function addDetails(meshes){
-    for(const data of meshes.landcover)world.add(new THREE.Mesh(unpackGeometry(data),new THREE.MeshStandardMaterial({color:({farmland:'#c1c79e',orchard:'#81ab8b',forest:'#306f67',meadow:'#a2bea0',island:'#649b89'})[data.kind],roughness:1,side:THREE.DoubleSide})));
-    if(meshes.roads.position.length)world.add(new THREE.LineSegments(unpackGeometry(meshes.roads),new THREE.LineBasicMaterial({color:'#eee1b5',transparent:true,opacity:.75})));
-    if(meshes.buildings.position.length)buildings.add(new THREE.Mesh(unpackGeometry(meshes.buildings),new THREE.MeshStandardMaterial({color:'#e2dbc8',roughness:.95})));
+    for(const data of meshes.landcover)world.add(new THREE.Mesh(unpackGeometry(data),new THREE.MeshStandardMaterial({color:({farmland:'#d8c68b',orchard:'#5d966c',forest:'#1f5c52',meadow:'#8eb37d',island:'#498672'})[data.kind],roughness:.92,side:THREE.DoubleSide})));
+    if(meshes.roads.position.length)world.add(new THREE.LineSegments(unpackGeometry(meshes.roads),new THREE.LineBasicMaterial({color:'#f7d894',transparent:true,opacity:.85})));
+    if(meshes.buildings.position.length)buildings.add(new THREE.Mesh(unpackGeometry(meshes.buildings),new THREE.MeshStandardMaterial({color:'#f2e7d2',roughness:.9})));
   }
   // Small islands must be visible from the first frame as well as on close tours.
   addDetails(landscape.islands);
@@ -313,9 +330,9 @@ export async function createAtlas(host, config) {
   }
   function setAtmosphere(value){
     atmosphere=value;const night=value==='night',dusk=value==='dusk';root.dataset.atmosphere=value;
-    scene.background.set(night?'#0b1b2b':dusk?'#e5ddca':'#e3eae3');scene.fog.color.copy(scene.background);
-    terrainMaterial.color.set(night?'#7894b6':dusk?'#eee0ca':'#ffffff');skirtMaterial.color.set(night?'#20384b':dusk?'#a59682':'#7c9f95');shadow.material.color.copy(scene.background);
-    sky.intensity=night?1.4:dusk?1.9:2.0;sun.intensity=night?1.05:dusk?1.7:1.65;sun.color.set(night?'#a9cfff':dusk?'#ffbd7d':'#fff6df');sun.position.set(-35,dusk?14:30,18);
+    scene.background.set(night?'#0a1220':dusk?'#2a3146':'#cde0ee');scene.fog.color.copy(scene.background);
+    terrainMaterial.color.set(night?'#6e89b0':dusk?'#f3c9a4':'#ffffff');skirtMaterial.color.set(night?'#0e1726':dusk?'#1f2634':'#2c3a44');shadow.material.color.copy(scene.background);
+    sky.intensity=night?.95:dusk?1.05:1.08;sun.intensity=night?.95:dusk?2.85:2.95;sun.color.set(night?'#9cc4ff':dusk?'#ff9854':'#fff0d2');sun.position.set(-42,dusk?11:22,16);rim.intensity=night?.4:dusk?.45:.58;
     waterMaterial.uniforms.uNight.value=night?1:0;waterMaterial.uniforms.uDusk.value=dusk?1:0;lamps.visible=reflections.visible=night;buildings.visible=!night;
     root.querySelectorAll('[data-time]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.time===value)));dirty=true;
   }

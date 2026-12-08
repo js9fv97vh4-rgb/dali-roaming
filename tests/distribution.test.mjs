@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 test('every scenic gallery is complete and declares local or external photo rights',async()=>{
   const ctx={window:{}};vm.createContext(ctx);
-  for(const name of ['places','gallery-data','lantern-data','map-data','lijiang-data','kunming-data'])vm.runInContext(await fs.readFile(`web/${name}.js`,'utf8'),ctx);
+  for(const name of ['places','gallery-data','lantern-data','map-data','lijiang-data','kunming-data','field-data'])vm.runInContext(await fs.readFile(`web/${name}.js`,'utf8'),ctx);
   assert.equal(ctx.window.DALI_PLACES.length,15);
   const manifest=JSON.parse(await fs.readFile('asset-sources.json','utf8'));
   const local=new Map(manifest.photos.map(p=>[p.src,p]));
@@ -56,8 +56,17 @@ test('every scenic gallery is complete and declares local or external photo righ
     assert.equal(listed.author,photo.author);
     visited.add(photo.src);
   }
+  for(const station of Object.values(ctx.window.FIELD_STATIONS)){
+    const photos = station.places.map(place=>place.photo).concat(station.lightStudy || []);
+    for(const photo of photos){
+      assert.equal(local.get(photo.src)?.caption,photo.caption);
+      await fs.access('web/'+photo.src);
+      await fs.access('web/'+photo.thumb);
+      visited.add(photo.src);
+    }
+  }
   assert.equal(visited.size,local.size+remote.size);
-  const declared=new Set(manifest.photos.flatMap(p=>[p.src,p.thumb,p.preview].filter(Boolean)).concat([manifest.originalArt.src,manifest.map.preview.src]));
+  const declared=new Set(manifest.photos.flatMap(p=>[p.src,p.thumb,p.preview].filter(Boolean)).concat([manifest.originalArt.src,manifest.homepageArt.src,manifest.map.preview.src]));
   await fs.access('web/'+manifest.map.preview.src);
   for(const name of (await fs.readdir('web/assets')).filter(n=>/\.(?:webp|jpg|png)$/.test(n)))assert.ok(declared.has('assets/'+name),'unlisted image '+name);
   assert.equal(ctx.window.DALI_GALLERIES.zhoucheng.filter(p=>p.remote).length,3);

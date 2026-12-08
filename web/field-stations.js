@@ -1,0 +1,562 @@
+/* Unified Ink Expedition (①+④ 水墨大片) editorial system for the 5 Field Stations. */
+(() => {
+  const escape = value => String(value).replace(/[&<>"']/g, char =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+  const url = (page, spot, enlarged=false, light='') => '#'+page+(spot?'?spot='+spot+(light?'&light='+light:'')+(enlarged?'&view=plate':''):'');
+  const section = page => document.getElementById(page+'-page');
+  const cnNum = ['壹','贰','叁','肆','伍','陆','柒','捌','玖','拾'];
+
+  const sourceNames = {
+    'nync.yn.gov.cn':'云南省农业农村厅','dnr.yn.gov.cn':'云南省自然资源厅',
+    'www.hh.gov.cn':'红河州人民政府','paper.people.com.cn':'人民日报',
+    'www.mct.gov.cn':'文化和旅游部','www.tengchong.gov.cn':'腾冲市人民政府',
+    'zhuanti.mct.gov.cn':'文化和旅游部','txpe.yunnan.cn':'云南网',
+    'www.ynxc.gov.cn':'云南省旅游资料','www.deqin.gov.cn':'德钦县人民政府','deqin.gov.cn':'德钦县人民政府'
+  };
+
+  const stationMeta = {
+    puer: {
+      vol: '卷四 · 思茅 宁洱 澜沧',
+      vtitle: '茶山<br>古道',
+      seal: '普洱<br>寻茶',
+      subtitle: '走进思茅、宁洱与澜沧，在景迈古茶林、咖啡山坡与石板驿道间慢行。',
+      lead: 'forest-flower',
+      spread: 'nakeli',
+      stats: [['伍','漫游章节'],['三片区','思茅 · 宁洱 · 澜沧'],['景迈山','古茶林与村寨']]
+    },
+    jianshui: {
+      vol: '卷五 · 红河州',
+      vtitle: '临安<br>米轨',
+      seal: '建水<br>紫陶',
+      subtitle: '从临安古城沿米轨小火车出发，看双龙石拱、乡会桥站、古井街巷与紫陶烟火。',
+      lead: 'xianghuiqiao',
+      spread: 'shuanglong',
+      stats: [['柒','漫游章节'],['米轨','双龙桥 · 乡会桥 · 团山'],['古城','文庙 · 古井 · 紫陶']]
+    },
+    jinghong: {
+      vol: '卷六 · 西双版纳',
+      vtitle: '江岸<br>傣寨',
+      seal: '景洪<br>慢轮',
+      subtitle: '从澜沧江岸的灯火夜色与曼听庭园，走到曼掌村傣家竹楼下的慢轮制陶。',
+      lead: 'riverside',
+      spread: 'village',
+      stats: [['陆','漫游章节'],['昼夜','曼听庭园 · 澜沧江夜'],['曼掌村','慢轮制陶 · 竹编']]
+    },
+    tengchong: {
+      vol: '卷七 · 保山',
+      vtitle: '火山<br>侨乡',
+      seal: '腾冲<br>和顺',
+      subtitle: '火山岩层、热海泉雾、北海湿地暮色，与沿水展开的和顺古桥、洗衣亭和图书馆。',
+      lead: 'wetland',
+      spread: 'bridge',
+      stats: [['陆','漫游章节'],['地貌','火山 · 热海 · 北海湿地'],['和顺','古桥 · 洗衣亭 · 图书馆']]
+    },
+    meili: {
+      vol: '卷八 · 德钦观山',
+      vtitle: '等一场<br>日照金山',
+      seal: '德钦<br>观山',
+      subtitle: '天色未明，隔着澜沧江河谷，从飞来寺白塔到明永冰川、雨崩深谷与缅茨姆暮色。',
+      lead: 'first-light',
+      spread: 'feilai',
+      stats: [['6740<small>m</small>','卡瓦格博海拔'],['陆','六重观山视角'],['2025.05.10','飞来寺同日晨光实拍']]
+    }
+  };
+
+  const crossJourneys = [
+    { page: 'meili', spot: 'first-light', vol: '卷八 · 德钦', name: '梅里日照金山', img: 'assets/field-notes/first-light-thumb.webp' },
+    { page: 'tengchong', spot: 'wetland', vol: '卷七 · 腾冲', name: '北海湿地', img: 'assets/field-notes/wetland-thumb.webp' },
+    { page: 'puer', spot: 'forest-flower', vol: '卷四 · 普洱', name: '景迈古茶林', img: 'assets/field-notes/forest-flower-thumb.webp' },
+    { page: 'jinghong', spot: 'riverside', vol: '卷六 · 景洪', name: '澜沧江夜色', img: 'assets/field-notes/riverside-thumb.webp' },
+    { page: 'jianshui', spot: 'xianghuiqiao', vol: '卷五 · 建水', name: '乡会桥米轨', img: 'assets/field-notes/xianghuiqiao-thumb.webp' }
+  ];
+
+  const dawn = [['blue','蓝调','山谷仍沉在冷蓝阴影里'],['','初照','第一缕暖光落上雪脊'],['sun','明亮','晨光铺满群峰与白塔']];
+
+  function image(photo, small=false) {
+    return '<img src="'+escape(small?photo.thumb:photo.src)+'" width="'+photo.width+'" height="'+photo.height+
+      '" alt="'+(small?'':escape(photo.caption))+'" decoding="async">';
+  }
+
+  function byline(photo) {
+    return MediaCredits.isAI(photo)
+      ? 'AI生成 · 艺术演绎'
+      : '摄影 ' + escape(photo.author) + ' · ' + escape(photo.shotDate || '拍摄日期未注明');
+  }
+
+  function plate(station, place, light) {
+    if (place.id === 'feilai' && light) return station.lightStudy[light === 'blue' ? 0 : 1];
+    return place.photo;
+  }
+
+  function chapterStrip(page, station, selected) {
+    const items = [
+      `<a href="#${page}" class="field-tab ${!selected?'is-active':''}" ${!selected?'aria-current="page"':''}>总览</a>`,
+      ...station.places.map(p =>
+        `<a href="${url(page, p.id)}" class="field-tab ${p.id===selected?'is-active':''}" ${p.id===selected?'aria-current="page"':''}>${escape(p.name)}</a>`
+      )
+    ].join('');
+    return `<header class="field-topbar">
+      <a class="field-back" href="${selected ? '#'+page : '#yunnan'}">← ${selected ? escape(station.name)+'总览' : '云南地图'}</a>
+      <nav class="field-tabs" aria-label="${escape(station.name)}章节导航">${items}</nav>
+    </header>`;
+  }
+
+  function cardMarkup(page, place, idx=0) {
+    const isSaved = TravelSaved.get(page).has(place.id);
+    const aiTag = MediaCredits.isAI(place.photo) ? '<span class="field-ai-pill">AI 演绎</span>' : '';
+    return `<a class="field-card" href="${url(page, place.id)}">
+      <div class="field-card-media">${image(place.photo, true)}${aiTag}</div>
+      <div class="field-card-body">
+        <div class="field-card-head">
+          <i class="field-card-num" aria-hidden="true">${cnNum[idx] || String(idx + 1)}</i>
+          <div>
+            <div class="field-card-meta">
+              <small>${escape(place.area)}</small>
+              ${isSaved ? '<span class="field-card-saved" aria-label="已收藏">已收藏</span>' : ''}
+            </div>
+            <h3>${escape(place.name)}</h3>
+            <p>${escape(place.title)}</p>
+          </div>
+        </div>
+        <span class="field-card-cta">展开此章 ↗</span>
+      </div>
+    </a>`;
+  }
+
+  function moreJourneysBand(currentPage) {
+    const list = crossJourneys.filter(j => j.page !== currentPage).slice(0, 4);
+    return `<section class="fx-strip" aria-label="更多远行目的地">
+      <div class="fx-strip-inner">
+        <h2>更多远行<span>MORE JOURNEYS</span></h2>
+        <div class="fx-strip-row">
+          ${list.map(j => `<a class="fx-tile" href="${url(j.page, j.spot)}">
+            <img src="${escape(j.img)}" alt="" loading="lazy" decoding="async">
+            <div><small>${escape(j.vol)}</small><h3>${escape(j.name)}</h3></div>
+          </a>`).join('')}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function heroSection(page, station, meta, leadPlace, primaryAction) {
+    const tabs = [
+      `<a href="#${page}" class="is-active" aria-current="page">总览</a>`,
+      ...station.places.map(p => `<a href="${url(page, p.id)}">${escape(p.name)}</a>`)
+    ].join('');
+    return `<section class="fx-hero" aria-labelledby="${page}-hero-title">
+      ${image(leadPlace.photo)}
+      <div class="fx-hero-topbar">
+        <a class="fx-hero-back" href="#yunnan">← 云南地图</a>
+        <nav class="fx-hero-tabs" aria-label="${escape(station.name)}章节导航">${tabs}</nav>
+      </div>
+      <span class="fx-seal-stamp" aria-hidden="true">${meta.seal}</span>
+      <div class="fx-hero-main">
+        <h1 id="${page}-hero-title" class="fx-vertical-title">${meta.vtitle}</h1>
+        <div class="fx-hero-lede">
+          <span class="fx-hero-tag">${escape(meta.vol)}</span>
+          <p>${escape(meta.subtitle)}</p>
+          <div class="fx-hero-actions">
+            ${primaryAction}
+            <a class="fx-btn" href="${url(page, leadPlace.id)}">走近${escape(leadPlace.name)} ↗</a>
+          </div>
+        </div>
+      </div>
+      <aside class="fx-hero-data" aria-label="${escape(station.name)}关键信息">
+        ${meta.stats.map(([big, label]) => `<div><b>${big}</b><span>${escape(label)}</span></div>`).join('')}
+      </aside>
+    </section>`;
+  }
+
+  function meiliOverviewMarkup(station) {
+    const meta = stationMeta.meili;
+    const feilai = station.places.find(p => p.id === 'feilai');
+    const peaks = station.places.find(p => p.id === 'peaks');
+    const firstLight = station.places.find(p => p.id === 'first-light');
+    const deeper = station.places.filter(p => ['mingyong','yubeng','miancimu'].includes(p.id));
+    const panorama = peaks.photo;
+
+    return `<div class="fx-expedition">
+      ${heroSection('meili', station, meta, firstLight, '<button type="button" class="fx-btn fx-btn-primary" data-scroll-stage>▶ 进入日出模拟 ↓</button>')}
+
+      <div class="field-wrap fx-body">
+        <section class="meili-dawn" id="meili-dawn-stage" aria-labelledby="dawn-title">
+          <div class="dawn-scene">
+            ${image(panorama)}
+            <canvas role="img" aria-label="梅里雪山群峰由蓝调晨色逐渐照上金色阳光"></canvas>
+            <span class="dawn-simulation-label">光影模拟 · 16s</span>
+            <h2 id="dawn-title">等一场日照金山</h2>
+          </div>
+          <div class="dawn-console">
+            <div class="dawn-copy" aria-live="polite">
+              <strong data-dawn-stage>天色未明</strong>
+              <p data-dawn-description>山谷还沉在冷蓝色的阴影里。</p>
+            </div>
+            <div class="dawn-transport">
+              <div class="dawn-buttons">
+                <button type="button" data-dawn-play disabled>▶ 开始日出</button>
+                <button type="button" data-dawn-reset disabled>回到黎明</button>
+                <span class="dawn-time" aria-hidden="true"><span data-dawn-elapsed>0:00</span> / <span data-dawn-duration>0:16</span></span>
+              </div>
+              <label class="dawn-seek"><span class="dawn-sr">日出进度</span><input type="range" min="0" max="1000" value="0" disabled></label>
+              <div class="dawn-timeline"><span>天色未明</span><span>日照金山</span><span>晨光满山</span></div>
+            </div>
+          </div>
+          <p class="dawn-credit">
+            <span>基于群峰实拍的光影演绎，播放时间为模拟。</span>
+            <span><a href="${escape(panorama.source)}" target="_blank" rel="noopener noreferrer">原作 ${escape(panorama.author)} · ${escape(panorama.shotDate)} ↗</a> · <a href="${escape(panorama.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escape(panorama.license)}</a> · <a href="https://www.ynxc.gov.cn/uploadfile/s61/2024/0419/20240419095132272.pdf#page=5" target="_blank" rel="noopener noreferrer">景观参考 ↗</a></span>
+          </p>
+        </section>
+
+        <article class="fx-story" aria-labelledby="meili-feilai-heading">
+          <div class="fx-num" aria-hidden="true">壹</div>
+          <div class="fx-read">
+            <small>CHAPTER 01 · 飞来寺观景台 · 同日晨光对照</small>
+            <h2 id="meili-feilai-heading">${escape(feilai.title)}</h2>
+            <p class="fx-poem">一排白塔面朝雪山，<br>光线从冷蓝一点点推向雪脊。</p>
+            <p>${escape(feilai.body)}</p>
+            <div class="fx-light-switch" role="group" aria-label="切换飞来寺同日三帧晨光">
+              ${dawn.map(([key, label]) => `<button type="button" data-meili-light="${key}" aria-pressed="${key===''?'true':'false'}">${label}</button>`).join('')}
+            </div>
+            <p class="fx-light-note" id="meili-light-note">初照 · 第一缕暖光落上雪脊（2025-05-10 实拍）</p>
+            <div class="fx-story-actions">
+              <a class="fx-btn fx-btn-primary" id="meili-feilai-read" href="${url('meili','feilai')}">阅读完整章节 ↗</a>
+              <a class="fx-btn fx-btn-dark" id="meili-feilai-plate" href="${url('meili','feilai',true)}">全幅看图 ⤢</a>
+            </div>
+          </div>
+          <figure class="fx-scroll-frame">
+            <a id="meili-feilai-link" class="field-enlarge" href="${url('meili','feilai',true)}" aria-label="放大飞来寺实拍">
+              <img id="meili-feilai-img" src="${escape(feilai.photo.src)}" width="${feilai.photo.width}" height="${feilai.photo.height}" alt="${escape(feilai.photo.caption)}" decoding="async">
+            </a>
+            <span class="fx-paper-stamp" aria-hidden="true">实拍</span>
+            <figcaption id="meili-feilai-cap">${escape(feilai.photo.caption)} · ${byline(feilai.photo)}</figcaption>
+          </figure>
+        </article>
+
+        <div class="fx-brush" aria-hidden="true"></div>
+
+        <section class="fx-dual-section" aria-labelledby="meili-angles-title">
+          <div class="fx-section-head">
+            <h2>群峰与峰顶<span>PANORAMA &amp; SUMMIT</span></h2>
+            <p>横幅全卷与卡瓦格博金顶特写</p>
+          </div>
+          <div class="fx-dual-grid">
+            <a class="fx-angle-card fx-angle-wide" href="${url('meili','peaks')}">
+              <div class="fx-angle-media">${image(peaks.photo)}</div>
+              <div class="fx-angle-body">
+                <i aria-hidden="true">贰</i>
+                <div>
+                  <small>${escape(peaks.area)} · 横幅全景</small>
+                  <h3>${escape(peaks.name)} — ${escape(peaks.title)}</h3>
+                  <p>${escape(peaks.body)}</p>
+                </div>
+                <span class="fx-angle-go">展开全卷 ↗</span>
+              </div>
+            </a>
+            <a class="fx-angle-card fx-angle-peak" href="${url('meili','first-light')}">
+              <div class="fx-angle-media">${image(firstLight.photo)}</div>
+              <div class="fx-angle-body">
+                <i aria-hidden="true">叁</i>
+                <div>
+                  <small>${escape(firstLight.area)} · 峰尖特写</small>
+                  <h3>${escape(firstLight.name)} — ${escape(firstLight.title)}</h3>
+                  <p>${escape(firstLight.body)}</p>
+                </div>
+                <span class="fx-angle-go">走近峰顶 ↗</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <div class="fx-brush" aria-hidden="true"></div>
+
+        <section class="field-section" aria-labelledby="meili-deep-title">
+          <div class="field-section-head">
+            <div>
+              <small>GLACIER · VALLEY · DUSK</small>
+              <h2 id="meili-deep-title">深入雪山腹地 · 三重不同视角</h2>
+            </div>
+            <p>冰川舌端、杜鹃深谷与黄昏神女峰 — 均来自开放许可实拍</p>
+          </div>
+          <div class="field-grid">
+            ${deeper.map((p, i) => cardMarkup('meili', p, i + 3)).join('')}
+          </div>
+        </section>
+
+        <footer class="field-foot">
+          <p>${escape(station.geo)}</p>
+          <a href="#yunnan">返回云南地图 ↗</a>
+        </footer>
+      </div>
+
+      ${moreJourneysBand('meili')}
+    </div>`;
+  }
+
+  function bindOverviewActions(host, page, station) {
+    host.querySelector('[data-scroll-stage]')?.addEventListener('click', () => {
+      const target = host.querySelector('#meili-dawn-stage, .fx-body');
+      target?.scrollIntoView({
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        block: 'start'
+      });
+    });
+    if (page !== 'meili') return;
+    const feilai = station.places.find(p => p.id === 'feilai');
+    const buttons = host.querySelectorAll('[data-meili-light]');
+    const img = host.querySelector('#meili-feilai-img');
+    const cap = host.querySelector('#meili-feilai-cap');
+    const note = host.querySelector('#meili-light-note');
+    const readLink = host.querySelector('#meili-feilai-read');
+    const plateLink = host.querySelector('#meili-feilai-plate');
+    const figureLink = host.querySelector('#meili-feilai-link');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.meiliLight;
+        const p = plate(station, feilai, key);
+        const [, label, desc] = dawn.find(([k]) => k === key) || dawn[1];
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        if (img) { img.src = p.src; img.alt = p.caption; }
+        if (cap) cap.textContent = p.caption + ' · ' + byline(p);
+        if (note) note.textContent = label + ' · ' + desc + '（' + (p.shotDate || '2025-05-10') + ' 实拍）';
+        if (readLink) readLink.href = url('meili', 'feilai', false, key);
+        if (plateLink) plateLink.href = url('meili', 'feilai', true, key);
+        if (figureLink) figureLink.href = url('meili', 'feilai', true, key);
+      });
+    });
+  }
+
+  function overviewMarkup(page, station) {
+    if (page === 'meili') return meiliOverviewMarkup(station);
+    const meta = stationMeta[page] || {
+      vol: station.name, vtitle: station.name, seal: station.name, subtitle: station.geo,
+      lead: station.places[0].id, stats: [[String(station.places.length), '漫游章节']]
+    };
+    const leadPlace = station.places.find(p => p.id === meta.lead) || station.places[0];
+    const spreadPlace = station.places.find(p => p.id === meta.spread) || leadPlace;
+    const spreadIndex = station.places.indexOf(spreadPlace);
+    const rest = station.places.filter(p => p.id !== spreadPlace.id);
+
+    return `<div class="fx-expedition">
+      ${heroSection(page, station, meta, leadPlace, '<button type="button" class="fx-btn fx-btn-primary" data-scroll-stage>展开全卷 ↓</button>')}
+
+      <div class="field-wrap fx-body">
+        <article class="fx-story" aria-labelledby="${page}-lead-heading">
+          <div class="fx-num" aria-hidden="true">${cnNum[spreadIndex] || '壹'}</div>
+          <div class="fx-read">
+            <small>CHAPTER ${String(spreadIndex + 1).padStart(2,'0')} · ${escape(spreadPlace.area)}</small>
+            <h2 id="${page}-lead-heading">${escape(spreadPlace.name)} · ${escape(spreadPlace.title)}</h2>
+            <p class="fx-poem">${escape(spreadPlace.look)}</p>
+            <p>${escape(spreadPlace.body)}</p>
+            <div class="fx-story-actions">
+              <a class="fx-btn fx-btn-primary" href="${url(page, spreadPlace.id)}">阅读完整章节 ↗</a>
+              <a class="fx-btn fx-btn-dark field-enlarge" href="${url(page, spreadPlace.id, true)}">全幅看图 ⤢</a>
+            </div>
+          </div>
+          <figure class="fx-scroll-frame">
+            <a class="field-enlarge" href="${url(page, spreadPlace.id, true)}" aria-label="放大${escape(spreadPlace.name)}影像">
+              ${image(spreadPlace.photo)}
+            </a>
+            <span class="fx-paper-stamp" aria-hidden="true">${MediaCredits.isAI(spreadPlace.photo) ? '演绎' : '实拍'}</span>
+            <figcaption>${escape(spreadPlace.photo.caption)} · ${byline(spreadPlace.photo)}</figcaption>
+          </figure>
+        </article>
+
+        <div class="fx-brush" aria-hidden="true"></div>
+
+        <section class="field-section" aria-labelledby="field-grid-title-${page}">
+          <div class="field-section-head">
+            <div>
+              <small>CHAPTERS · ${escape(station.en)}</small>
+              <h2 id="field-grid-title-${page}">漫游章节</h2>
+            </div>
+            <p>共 ${station.places.length} 处风物 · 点击任意装裱画卷进入阅读与全幅看图</p>
+          </div>
+          <div class="field-grid" data-count="${rest.length}">
+            ${rest.map(p => cardMarkup(page, p, station.places.indexOf(p))).join('')}
+          </div>
+        </section>
+
+        <footer class="field-foot">
+          <p>${escape(station.geo)}</p>
+          <a href="#yunnan">返回云南地图 ↗</a>
+        </footer>
+      </div>
+
+      ${moreJourneysBand(page)}
+    </div>`;
+  }
+
+  function paint(page, station, place, light) {
+    const host = section(page);
+    if (!place) {
+      host.innerHTML = overviewMarkup(page, station);
+      bindOverviewActions(host, page, station);
+      return;
+    }
+
+    const photo = plate(station, place, light);
+    const index = station.places.findIndex(p => p.id === place.id);
+    const prev = station.places[(index - 1 + station.places.length) % station.places.length];
+    const next = station.places[(index + 1) % station.places.length];
+    const others = station.places.filter(p => p.id !== place.id);
+
+    const daylight = place.id === 'feilai'
+      ? '<nav class="field-daylight" aria-label="同日晨光对照"><span>同日晨光</span>' +
+        dawn.map(([key, name]) =>
+          `<a href="${url(page, place.id, false, key)}" ${key===light?'aria-current="true"':''}>${name}</a>`
+        ).join('') + '</nav>'
+      : '';
+
+    host.innerHTML = `<div class="field-wrap field-article">
+      ${chapterStrip(page, station, place.id)}
+      <article class="fx-story fx-story-article">
+        <div class="fx-num" aria-hidden="true">${cnNum[index] || String(index + 1)}</div>
+        <div class="fx-read">
+          <small>${escape(station.name)} · ${escape(place.area)} · CHAPTER ${String(index + 1).padStart(2, '0')}</small>
+          <h1>${escape(place.name)}</h1>
+          <p class="fx-poem">${escape(place.title)}</p>
+          <p>${escape(place.body)}</p>
+          <blockquote class="field-observe">${escape(place.look)}</blockquote>
+          <div class="field-actions">
+            <button type="button" data-field-save></button>
+            <a class="field-source-link" href="${escape(place.source)}" target="_blank" rel="noopener noreferrer">${sourceNames[new URL(place.source).hostname] || '地方资料'} ↗</a>
+          </div>
+          <nav class="field-pager" aria-label="相邻章节">
+            <a href="${url(page, prev.id)}"><small>上一章</small><strong>← ${escape(prev.name)}</strong></a>
+            <a href="${url(page, next.id)}"><small>下一章</small><strong>${escape(next.name)} →</strong></a>
+          </nav>
+        </div>
+        <figure class="fx-scroll-frame">
+          <a href="${url(page, place.id, true, light)}" class="field-enlarge" aria-label="放大影像：${escape(photo.caption)}">
+            ${image(photo)}
+            <span class="field-enlarge-pill" aria-hidden="true">全幅看图 ⤢</span>
+          </a>
+          <span class="fx-paper-stamp" aria-hidden="true">${MediaCredits.isAI(photo) ? '演绎' : '实拍'}</span>
+          <figcaption>
+            <span>${escape(photo.caption)}</span>
+            <small>${byline(photo)}</small>
+          </figcaption>
+          ${daylight}
+        </figure>
+      </article>
+      <div class="fx-brush" aria-hidden="true"></div>
+      <section class="field-section" aria-label="继续漫游${escape(station.name)}">
+        <div class="field-section-head">
+          <div>
+            <small>CONTINUE READING</small>
+            <h2>继续漫游${escape(station.name)}</h2>
+          </div>
+        </div>
+        <div class="field-grid">
+          ${others.map(p => cardMarkup(page, p, station.places.indexOf(p))).join('')}
+        </div>
+      </section>
+      <footer class="field-foot">
+        <p>${escape(station.geo)}</p>
+        <a href="#yunnan">返回云南地图 ↗</a>
+      </footer>
+    </div>`;
+
+    host.querySelector('[data-field-save]').onclick = () => TravelSaved.toggle(page, place.id);
+    markSaved(page, place.id);
+  }
+
+  function markSaved(page, id) {
+    const button = section(page).querySelector('[data-field-save]');
+    if (!button) return;
+    const on = TravelSaved.get(page).has(id);
+    button.textContent = on ? '✓ 已收藏 · 取消' : '＋ 收藏这一章';
+    button.setAttribute('aria-pressed', String(on));
+    button.setAttribute('aria-label', button.textContent + ' · ' + FIELD_STATIONS[page].places.find(p => p.id === id).name);
+  }
+
+  const viewer = document.createElement('dialog');
+  viewer.id = 'field-viewer';
+  viewer.setAttribute('aria-labelledby', 'field-viewer-title');
+  viewer.innerHTML = '<header><h2 id="field-viewer-title"></h2><button type="button" data-close-plate>关闭 ×</button></header><figure><img alt=""><figcaption></figcaption></figure><footer><button type="button" data-step="-1">← 上一幅</button><span></span><button type="button" data-step="1">下一幅 →</button></footer>';
+  document.body.append(viewer);
+
+  let activePage = '', activeSpot = '', activeLight = '';
+  let unmountDawn = () => {};
+
+  window.addEventListener('hashchange', () => {
+    if (activePage === 'meili' && DaliViews.parse(location.hash).page !== 'meili') {
+      unmountDawn();
+      activePage = '';
+    }
+  });
+
+  function sync() {
+    const view = DaliViews.parse(location.hash), station = window.FIELD_STATIONS[view.page];
+    if (!station) { unmountDawn(); activePage = ''; activeSpot = ''; if (viewer.open) viewer.close(); return; }
+    const place = station.places.find(p => p.id === view.spot);
+    const light = view.light || '';
+    const changed = activePage !== view.page || activeSpot !== (place?.id || '') || activeLight !== light;
+    const restoreLight = changed && document.activeElement?.closest('.field-daylight');
+    const fromControl = changed && document.activeElement?.closest('.field-card,.field-tab,.field-back,.field-pager,.fx-angle-card,.fx-tile,.fx-hero-tabs a,.fx-hero-actions a,.fx-story-actions a');
+    activePage = view.page; activeSpot = place?.id || ''; activeLight = light;
+
+    if (changed) {
+      unmountDawn();
+      paint(activePage, station, place, light);
+      unmountDawn = activePage === 'meili' && !place && window.mountMeiliDawn ? mountMeiliDawn(section(activePage)) : () => {};
+      if (restoreLight) section(activePage).querySelector('.field-daylight [aria-current]')?.focus({preventScroll:true});
+      if (fromControl && !viewer.open) {
+        window.scrollTo({top:0, behavior:'instant'});
+        const title = section(activePage).querySelector('h1');
+        if (title) { title.tabIndex = -1; title.focus({preventScroll:true}); }
+      }
+    }
+
+    if (view.modal !== 'plate') {
+      if (viewer.open) { viewer.close(); section(activePage).querySelector('.field-enlarge')?.focus({preventScroll:true}); }
+      return;
+    }
+
+    const photo = plate(station, place, light), list = album(), i = list.findIndex(frame => frame.id === place.id && frame.light === light);
+    viewer.querySelector('h2').textContent = station.name + ' · ' + place.name;
+    const img = viewer.querySelector('img'); img.src = photo.src; img.alt = photo.caption;
+    viewer.querySelector('figcaption').innerHTML = escape(photo.caption) + ' · ' + MediaCredits.credit(photo);
+    viewer.querySelector('footer span').textContent = (place.id === 'feilai' ? '晨光 · ' + dawn[i][1] + '　' : '') + (i + 1) + ' / ' + list.length;
+    if (!viewer.open) viewer.showModal();
+  }
+
+  function replace(hash) {
+    history.replaceState(history.state, '', hash);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  }
+  function close() {
+    if (history.state?.fieldPlate) history.back();
+    else replace(url(activePage, activeSpot, false, activeLight));
+  }
+  function album() {
+    if (activeSpot === 'feilai') return dawn.map(([light]) => ({id:'feilai', light}));
+    return FIELD_STATIONS[activePage].places.filter(p => p.id !== 'feilai').map(p => ({id:p.id, light:''}));
+  }
+  function step(by) {
+    const list = album(), i = list.findIndex(frame => frame.id === activeSpot && frame.light === activeLight);
+    const next = list[(i + by + list.length) % list.length];
+    replace(url(activePage, next.id, true, next.light));
+  }
+
+  document.addEventListener('click', e => {
+    const link = e.target.closest('.field-enlarge');
+    if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    history.pushState({fieldPlate:true}, '', link.hash);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  });
+  viewer.querySelector('[data-close-plate]').onclick = close;
+  viewer.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  viewer.querySelectorAll('[data-step]').forEach(b => b.onclick = () => step(Number(b.dataset.step)));
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); }
+  });
+  window.addEventListener('savedchange', e => {
+    if (activePage && e.detail.city === activePage) {
+      if (activeSpot) markSaved(activePage, activeSpot);
+      else paint(activePage, FIELD_STATIONS[activePage], null, '');
+    }
+  });
+  window.addEventListener('destinationchange', sync);
+})();

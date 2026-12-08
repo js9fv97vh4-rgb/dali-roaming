@@ -22,11 +22,12 @@
     history.replaceState(null,'','#lijiang?spot=shuhe');window.dispatchEvent(new HashChangeEvent('hashchange'));
     requestAnimationFrame(()=>document.getElementById('lj-story').scrollIntoView({block:'start'}));
   }
-  document.querySelector('.night-cover a').onclick=e=>{
-    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();history.pushState({nightParent:location.hash||'#lijiang'},'',e.currentTarget.href);
+  $('lijiang-page')?.addEventListener('click',e=>{
+    const link=e.target.closest('a[href*="view=shuhe-night"]');
+    if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();history.pushState({nightParent:location.hash||'#lijiang'},'',link.href);
     window.dispatchEvent(new HashChangeEvent('hashchange'));
-  };
+  });
   dialog.querySelector('[data-close]').onclick=closeWalk;
   dialog.addEventListener('cancel',closeWalk);
   function refreshPlayback(){

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#edf1e9">
-  <meta name="description" content="从云南地图走进大理、丽江与昆明。看山水、逛街巷，在鲜花、湖光与茶咖之间认识云南的日常。">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="从云南地图走进大理、丽江、昆明、普洱、建水、景洪、腾冲与梅里雪山。看山水、逛街巷，在鲜花、湖光与茶咖之间认识云南的日常。">
   <title>云南漫游 · 从地图走进风景</title>
   <script>
     if (location.protocol === 'file:') location.replace('../index.html' + location.hash);
@@ -12,34 +12,287 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23163c43'/%3E%3Cpath d='M12 42Q24 30 34 39T54 36M12 50Q24 38 34 47T54 44' fill='none' stroke='%23a9d4db' stroke-width='4'/%3E%3Cpath d='m32 9 4 9 10 1-8 7 2 10-8-5-9 5 2-10-7-7 10-1z' fill='%23e16a54'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="edition.css" id="edition-style">
+  <link rel="stylesheet" href="painting.css">
+  <script src="field-guide.js" defer></script>
   <script src="view-routes.js" defer></script>
   <script src="travel-saved.js" defer></script>
+  <script src="painting.js" defer></script>
   <script src="edition-shell.js" defer></script>
 </head>
-<body data-page="yunnan" class="flat-atlas">
-  <a class="skip-link" href="#main">跳到地图</a>
+<body data-page="home" class="flat-atlas">
+  <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header">
-    <a class="brand" href="#yunnan" aria-label="云南漫游，返回目的地地图"><span class="brand-symbol" aria-hidden="true">✳</span><span>云南漫游<small>YUNNAN ROAMING</small></span></a>
-    <nav aria-label="主要导航"><a href="#yunnan" class="nav-link active" data-page-link="yunnan">云南地图</a><a href="#erhai" class="nav-link" data-page-link="erhai">大理</a><a href="#lijiang" class="nav-link" data-page-link="lijiang">丽江</a><a href="#kunming" class="nav-link" data-page-link="kunming">昆明</a><button class="plain-button" id="saved-button">我的收藏</button><button class="plain-button" id="credits-button">影像来源</button></nav>
+    <a class="brand" href="#home" aria-label="云南漫游，返回油画首页"><span class="brand-symbol" aria-hidden="true">云南<br>漫游</span><span>云南漫游<small>YUNNAN ROAMING</small></span></a>
+    <nav class="site-nav" aria-label="主要导航">
+      <a href="#home" class="nav-link" data-page-link="home">繁花</a>
+      <a href="#yunnan" class="nav-link active" data-page-link="yunnan">云南地图</a>
+      <div class="dest-menu">
+        <button type="button" class="dest-menu-toggle" id="dest-menu-toggle" aria-expanded="false" aria-controls="dest-menu-panel" aria-haspopup="true">
+          <span id="dest-menu-label">八站漫游</span>
+          <span class="dest-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="dest-menu-panel" id="dest-menu-panel" hidden role="region" aria-label="全部八个目的地">
+          <div class="dest-menu-head">
+            <span>八个已开放目的地</span>
+            <a href="#yunnan" data-close-dest-menu>查看十六州市全图 ↗</a>
+          </div>
+          <div class="dest-menu-grid">
+            <a href="#erhai" data-dest-link="erhai"><strong>大理</strong><small>苍山洱海</small></a>
+            <a href="#lijiang" data-dest-link="lijiang"><strong>丽江</strong><small>古镇与雪山</small></a>
+            <a href="#kunming" data-dest-link="kunming"><strong>昆明</strong><small>花街与湖岸</small></a>
+            <a href="#puer" data-dest-link="puer"><strong>普洱</strong><small>茶山与古道</small></a>
+            <a href="#jianshui" data-dest-link="jianshui"><strong>建水</strong><small>古城与米轨</small></a>
+            <a href="#jinghong" data-dest-link="jinghong"><strong>景洪</strong><small>江岸与傣寨</small></a>
+            <a href="#tengchong" data-dest-link="tengchong"><strong>腾冲</strong><small>火山与侨乡</small></a>
+            <a href="#meili" data-dest-link="meili"><strong>梅里雪山</strong><small>德钦观山</small></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="site-actions">
+      <button type="button" class="plain-button" id="saved-button">我的收藏 <span id="header-saved-badge" class="saved-badge" hidden>0</span></button>
+      <button type="button" class="plain-button" id="credits-button">影像来源</button>
+    </div>
     <span class="header-note">从地图，走进风景</span>
   </header>
   <dialog id="saved-dialog" aria-labelledby="saved-title"><header><h2 id="saved-title">我的收藏</h2><button type="button" id="saved-close">关闭 ×</button></header><div id="saved-list"></div></dialog>
   <button id="edition-retry" type="button" hidden>页面未能完整加载，点击重试</button><p id="edition-status" role="status" hidden></p>
   <main id="main">
-    <section id="yunnan-page" class="yunnan-page" aria-label="云南目的地地图">
-      <div class="front-layout">
-        <header class="front-intro"><small>YUNNAN ATLAS</small><h1>云南<span>山水间</span></h1><p>沿着地名，走进山水与日常。</p><img src="assets/shanshui/front-mist.webp" alt="" width="540" height="160"></header>
-        <section class="front-map" aria-label="云南十六州市"><div class="front-caption"><span>云南十六州市</span><span>◉ 已开放漫游</span></div><div class="province-map" id="province-map"></div>        <div class="province-map-tools" role="group" aria-label="云南地图视野"><span class="atlas-map-hint" id="province-map-help">大理、丽江、昆明 · 点击地名进入漫游</span><button type="button" data-province-zoom="out" aria-label="缩小云南地图" aria-controls="province-map">−</button><output id="province-zoom-level" aria-live="polite">100%</output><button type="button" data-province-zoom="in" aria-label="放大云南地图" aria-controls="province-map">＋</button><button type="button" data-province-zoom="reset" aria-label="复位云南地图" aria-controls="province-map">全图</button></div>
-</section>
-        <nav class="front-tickets" aria-label="已开放目的地"><h2>已开放目的地</h2><a class="atlas-ticket lake" href="#erhai"><img src="assets/erhai-owner-open-water.jpg" alt="" width="90" height="60"><span><strong>大理</strong><small>苍山洱海</small></span><i aria-hidden="true">↗</i></a><a class="atlas-ticket night" href="#lijiang"><img src="assets/lijiang/shuhe-owner-night.jpg" alt="" width="90" height="60"><span><strong>丽江</strong><small>束河入夜</small></span><i aria-hidden="true">↗</i></a><a class="atlas-ticket flower" href="#kunming"><img src="assets/kunming/canopy-thumb.webp" alt="" width="90" height="60"><span><strong>昆明</strong><small>花街日常</small></span><i aria-hidden="true">↗</i></a></nav>
+    <section id="home-page" class="painting-home pins-hidden" aria-labelledby="painting-title" hidden>
+      <div class="painting-mount">
+        <header class="painting-wall-head">
+          <div class="painting-wall-brand"><span class="painting-wall-seal" aria-hidden="true">云南<br>漫游</span><div><strong>云南漫游</strong><small>YUNNAN ROAMING · 繁花</small></div></div>
+          <p class="painting-wall-note">油画九景 · 悬停画中景物可直达对应目的地</p>
+        </header>
+        <div class="painting-stage">
+          <aside class="painting-margin-left" aria-label="繁花题跋与云南非遗">
+            <div class="painting-colophon">
+              <div class="painting-colophon-title">繁花</div>
+              <div class="painting-colophon-sub">九景入画 · 彩云之南</div>
+              <span class="painting-colophon-seal" aria-hidden="true">彩云<br>之南</span>
+            </div>
+            <div class="ich-stack" aria-label="云南非物质文化遗产">
+              <a class="ich-card ich-tilt-a" href="#erhai?scene=zhoucheng">
+                <img src="assets/xizhou-courtyard-thumb.webp" alt="大理白族扎染布晾晒在白族院落" loading="eager" decoding="async">
+                <span><small>国家级非遗 · 大理</small><strong>白族扎染</strong></span>
+              </a>
+              <a class="ich-card ich-tilt-b" href="#jianshui?spot=zitao">
+                <img src="assets/field-notes/zitao-thumb.webp" alt="建水紫陶工坊与器皿" loading="eager" decoding="async">
+                <span><small>国家级非遗 · 建水</small><strong>建水紫陶</strong></span>
+              </a>
+            </div>
+          </aside>
+          <div class="painting-scroll" id="painting-scroll">
+            <div class="painting-canvas">
+              <img id="painting-art" data-src="assets/fanhua-cover.webp" width="1586" height="992" alt="油画《繁花》：中央花丛隐约组成云南轮廓，周围有雪山、茶坡、米轨列车和蓝花楹街道。">
+              <nav class="painting-links" aria-label="从画中进入目的地">
+                <a class="painting-spot painting-garden" href="#yunnan" style="--x:47%;--y:47%;--w:25%;--h:26%" aria-label="从花园进入云南地图"><span>展开云南地图 ↗</span></a>
+              <a class="painting-spot" href="#meili?spot=peaks" style="--x:17%;--y:8%;--w:22%;--h:12%" aria-label="梅里雪山 · 梅里群峰"><span>梅里群峰 ↗</span></a>
+              <a class="painting-spot" href="#erhai?scene=cangshan" style="--x:51%;--y:6%;--w:29%;--h:9%" aria-label="大理 · 苍山"><span>苍山 ↗</span></a>
+              <a class="painting-spot" href="#tengchong?spot=wetland" style="--x:46%;--y:17%;--w:23%;--h:11%" aria-label="腾冲 · 北海湿地"><span>北海湿地 ↗</span></a>
+              <a class="painting-spot" href="#puer?spot=forest-flower" style="--x:87%;--y:14%;--w:18%;--h:15%" aria-label="普洱 · 景迈山古茶林"><span>景迈山古茶林 ↗</span></a>
+              <a class="painting-spot" href="#lijiang?spot=shuhe" style="--x:17%;--y:39%;--w:25%;--h:19%" aria-label="丽江 · 束河古镇"><span>束河古镇 ↗</span></a>
+              <a class="painting-spot" href="#jianshui?spot=xianghuiqiao" style="--x:83%;--y:33%;--w:15%;--h:11%" aria-label="建水 · 乡会桥站"><span>乡会桥站 ↗</span></a>
+              <a class="painting-spot" href="#erhai?scene=longkan" style="--x:12%;--y:84%;--w:22%;--h:18%" aria-label="大理 · 龙龛码头"><span>龙龛码头 ↗</span></a>
+              <a class="painting-spot" href="#jinghong?spot=village" style="--x:65%;--y:78%;--w:18%;--h:15%" aria-label="景洪 · 曼掌村"><span>曼掌村 ↗</span></a>
+              <a class="painting-spot" href="#kunming?spot=jacaranda" style="--x:89%;--y:78%;--w:16%;--h:22%" aria-label="昆明 · 教场中路"><span>教场中路 ↗</span></a>
+                <a class="painting-sign" href="#yunnan" aria-label="进入云南地图"></a>
+              </nav>
+            </div>
+          </div>
+          <aside class="painting-margin-right" aria-label="画中九景卷目">
+            <span class="painting-folio-kicker">卷目 · 九景</span>
+            <ul class="painting-folio-list">
+              <li><a href="#meili?spot=peaks" data-folio-href="#meili?spot=peaks"><i>壹</i><span>梅里群峰</span></a></li>
+              <li><a href="#erhai?scene=cangshan" data-folio-href="#erhai?scene=cangshan"><i>贰</i><span>苍山感通</span></a></li>
+              <li><a href="#tengchong?spot=wetland" data-folio-href="#tengchong?spot=wetland"><i>叁</i><span>北海湿地</span></a></li>
+              <li><a href="#puer?spot=forest-flower" data-folio-href="#puer?spot=forest-flower"><i>肆</i><span>景迈茶林</span></a></li>
+              <li><a href="#lijiang?spot=shuhe" data-folio-href="#lijiang?spot=shuhe"><i>伍</i><span>束河古镇</span></a></li>
+              <li><a href="#jianshui?spot=xianghuiqiao" data-folio-href="#jianshui?spot=xianghuiqiao"><i>陆</i><span>乡会桥站</span></a></li>
+              <li><a href="#erhai?scene=longkan" data-folio-href="#erhai?scene=longkan"><i>柒</i><span>龙龛码头</span></a></li>
+              <li><a href="#jinghong?spot=village" data-folio-href="#jinghong?spot=village"><i>捌</i><span>曼掌傣寨</span></a></li>
+              <li><a href="#kunming?spot=jacaranda" data-folio-href="#kunming?spot=jacaranda"><i>玖</i><span>教场中路</span></a></li>
+            </ul>
+            <span class="painting-folio-sign">云南漫游图志</span>
+            <div class="ich-stack" aria-label="西双版纳村寨非遗手艺">
+              <a class="ich-card ich-tilt-c" href="#jinghong?spot=clay">
+                <img src="assets/field-notes/clay-thumb.webp" alt="景洪曼掌村傣族慢轮制陶" loading="eager" decoding="async">
+                <span><small>国家级非遗 · 景洪</small><strong>慢轮制陶</strong></span>
+              </a>
+              <a class="ich-card ich-tilt-d" href="#jinghong?spot=weave">
+                <img src="assets/field-notes/weave-thumb.webp" alt="曼掌村傣族传统竹编" loading="eager" decoding="async">
+                <span><small>村寨手艺 · 曼掌</small><strong>傣族竹编</strong></span>
+              </a>
+            </div>
+          </aside>
+        </div>
+        <h1 id="painting-title" class="painting-sr">云南漫游 · 繁花</h1>
+        <div class="painting-guide">
+          <div class="painting-dock" role="toolbar" aria-label="画作浏览与入口">
+            <button type="button" id="painting-index-toggle" aria-expanded="false" aria-controls="painting-panel"><span aria-hidden="true">✦</span> 画中九景</button>
+            <button type="button" id="painting-pins-toggle" aria-pressed="false" title="显示或隐藏画中可点击星点">显示标点</button>
+            <div class="painting-dock-framing" role="group" aria-label="画面视野">
+              <button type="button" data-framing="fit" aria-pressed="true">装裱</button>
+              <button type="button" data-framing="fill" aria-pressed="false">满屏</button>
+            </div>
+            <a class="painting-enter-map" href="#yunnan">展开云南地图 ↗</a>
+          </div>
+          <div id="painting-panel" hidden>
+            <header>
+              <div><small>YUNNAN · NINE SCENES</small><h2>画中九景</h2></div>
+              <button id="painting-dismiss" type="button" aria-label="收起画中九景">×</button>
+            </header>
+            <a class="painting-map-link" href="#yunnan">从中央花丛进入云南十六州市总图 ↗</a>
+            <nav id="painting-index" class="painting-index" aria-label="九处画中风景">
+            <a href="#meili?spot=peaks"><small>梅里雪山</small><span>梅里群峰 ↗</span></a>
+            <a href="#erhai?scene=cangshan"><small>大理</small><span>苍山 · 感通 ↗</span></a>
+            <a href="#tengchong?spot=wetland"><small>腾冲</small><span>北海湿地 ↗</span></a>
+            <a href="#puer?spot=forest-flower"><small>普洱</small><span>景迈山古茶林 ↗</span></a>
+            <a href="#lijiang?spot=shuhe"><small>丽江</small><span>束河古镇 ↗</span></a>
+            <a href="#jianshui?spot=xianghuiqiao"><small>建水</small><span>乡会桥站 ↗</span></a>
+            <a href="#erhai?scene=longkan"><small>大理</small><span>龙龛码头 ↗</span></a>
+            <a href="#jinghong?spot=village"><small>景洪</small><span>曼掌村 ↗</span></a>
+            <a href="#kunming?spot=jacaranda"><small>昆明</small><span>教场中路 ↗</span></a>
+            </nav>
+          </div>
+        </div>
       </div>
-      <div class="front-foot">        <div hidden class="map-destination-note" id="province-selection" aria-live="polite" aria-atomic="true"><span class="map-note-emblem" aria-hidden="true">山水</span><div><span class="province-selection-status" id="province-selection-status">漫游已开放</span><strong id="province-selection-name">大理白族自治州</strong><p id="province-selection-copy">走进苍山洱海与白族村落。</p><a id="province-craft-source" class="province-craft-source" href="https://www.ihchina.cn/project_details/14304.html" target="_blank" rel="noopener noreferrer">白族扎染技艺 · 非遗资料 ↗</a></div><a href="#erhai" id="province-enter" aria-label="从云南地图进入大理洱海">↗</a><button type="button" id="province-reset" hidden>收起</button></div>
-        <details class="prefecture-directory"><summary>全部州、市 <span>8 个地级市 · 8 个自治州</span></summary><div class="prefecture-directory-grid" id="prefecture-directory"></div></details>
-        <div class="map-bottomline"><span>插画为艺术示意，非实景照片 · AI 辅助绘制</span><span>轮廓 Natural Earth · 州市分区示意 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></span></div>
-</div>
     </section>
-    <section id="erhai-page" class="erhai-page" aria-label="洱海景点探索" hidden>
-      <header class="lake-cover"><img src="assets/erhai-owner-open-water.jpg" alt="洱海近岸的浪向远处山岸铺开" width="1024" height="768" loading="lazy"><div><small>大理 · 湖岸手记</small><h1>沿着洱海走</h1><p>苍山在西，村落沿湖。先选一处想停留的岸边。</p><button type="button" data-shore-map>沿湖选点 ↓</button> <button type="button" data-shore-flight>飞越苍山洱海 ↗</button></div><a href="#erhai?view=album&amp;photo=2">站长实拍 · 查看原片 ↗</a></header>
+    <section hidden id="yunnan-page" class="yunnan-page" aria-label="云南目的地地图">
+      <div class="atlas-shell">
+        <header class="atlas-masthead">
+          <div class="atlas-mast-left">
+            <small>YUNNAN ATLAS · 云南十六州市图志</small>
+            <div class="atlas-mast-title">
+              <h1>云南山水间</h1>
+              <span class="atlas-mast-seal" aria-hidden="true">彩云<br>之南</span>
+            </div>
+            <p>沿着十六州市的山水轮廓，走进八处已开放的目的地，看雪山、湖岸、古镇与茶林。</p>
+          </div>
+          <aside class="atlas-mast-stats" aria-label="云南漫游概览">
+            <div><b>16</b><span>州与市</span></div>
+            <div><b>捌</b><span>已开放漫游</span></div>
+            <div><b>2026</b><span>实拍风物志</span></div>
+          </aside>
+        </header>
+
+        <section class="front-map" aria-label="云南十六州市">
+          <div class="front-caption">
+            <span>云南十六州市全景示意 · 点选朱砂地名直达漫游</span>
+            <span>◉ 朱砂红 · 八站已开放</span>
+          </div>
+          <div class="province-map" id="province-map"></div>
+          <div class="province-map-tools" role="group" aria-label="云南地图视野">
+            <span class="atlas-map-hint" id="province-map-help">八站已开放 · 点选地名进入漫游</span>
+            <button type="button" data-province-zoom="out" aria-label="缩小云南地图" aria-controls="province-map">−</button>
+            <output id="province-zoom-level" aria-live="polite">100%</output>
+            <button type="button" data-province-zoom="in" aria-label="放大云南地图" aria-controls="province-map">＋</button>
+            <button type="button" data-province-zoom="reset" aria-label="复位云南地图" aria-controls="province-map">全图</button>
+          </div>
+        </section>
+
+        <div hidden class="map-destination-note" id="province-selection" aria-live="polite" aria-atomic="true">
+          <span class="map-note-emblem" aria-hidden="true">山水</span>
+          <div>
+            <span class="province-selection-status" id="province-selection-status">漫游已开放</span>
+            <strong id="province-selection-name">大理白族自治州</strong>
+            <p id="province-selection-copy">走进苍山洱海与白族村落。</p>
+            <a id="province-craft-source" class="province-craft-source" href="https://www.ihchina.cn/project_details/14304.html" target="_blank" rel="noopener noreferrer">白族扎染技艺 · 非遗资料 ↗</a>
+          </div>
+          <a href="#erhai" id="province-enter" aria-label="从云南地图进入大理洱海">↗</a>
+          <button type="button" id="province-reset" hidden>收起</button>
+        </div>
+
+        <div class="atlas-brush" aria-hidden="true"></div>
+
+        <nav class="atlas-directory" aria-label="八个已开放目的地">
+          <div class="atlas-dir-head">
+            <div>
+              <small>EIGHT DESTINATIONS</small>
+              <h2>八站风物 · 实拍画卷</h2>
+            </div>
+            <p>每一站都有独立的地图、实拍影像与地方故事，点开即可漫游</p>
+          </div>
+          <div class="atlas-cards">
+            <a class="atlas-card" href="#erhai">
+              <div class="atlas-card-media"><img src="assets/erhai-owner-open-water.jpg" alt="大理洱海开阔湖面" loading="eager" decoding="async"><span>卷一</span></div>
+              <div class="atlas-card-body"><strong>大理</strong><small>苍山洱海 · 3D 地形与渔灯夜色</small><i>进入漫游 ↗</i></div>
+            </a>
+            <a class="atlas-card" href="#lijiang">
+              <div class="atlas-card-media"><img src="assets/lijiang/shuhe-owner-night.jpg" alt="丽江束河古镇夜景" loading="eager" decoding="async"><span>卷二</span></div>
+              <div class="atlas-card-body"><strong>丽江</strong><small>三座古镇、雪山与束河入夜</small><i>进入漫游 ↗</i></div>
+            </a>
+            <a class="atlas-card" href="#kunming">
+              <div class="atlas-card-media"><img src="assets/kunming/flower-bus-thumb.webp" alt="昆明教场中路蓝花楹" loading="eager" decoding="async"><span>卷三</span></div>
+              <div class="atlas-card-body"><strong>昆明</strong><small>蓝花楹街巷、滇池与春城日常</small><i>进入漫游 ↗</i></div>
+            </a>
+            <a class="atlas-card" href="#puer">
+              <div class="atlas-card-media"><img src="assets/field-notes/forest-flower-thumb.webp" alt="普洱景迈山古茶林" loading="eager" decoding="async"><span>卷四</span></div>
+              <div class="atlas-card-body"><strong>普洱</strong><small>景迈古茶林、咖啡山坡与古道</small><i>进入漫游 ↗</i></div>
+            </a>
+            <a class="atlas-card" href="#jianshui">
+              <div class="atlas-card-media"><img src="assets/field-notes/xianghuiqiao-thumb.webp" alt="建水米轨乡会桥站" loading="eager" decoding="async"><span>卷五</span></div>
+              <div class="atlas-card-body"><strong>建水</strong><small>临安古城、米轨火车与紫陶</small><i>进入漫游 ↗</i></div>
+            </a>
+            <a class="atlas-card" href="#jinghong">
+              <div class="atlas-card-media"><img src="assets/field-notes/manting-thumb.webp" alt="景洪曼听庭园" loading="eager" decoding="async"><span>卷六</span></div>
+              <div class="atlas-card-body"><strong>景洪</strong><small>曼听庭园、澜沧江夜与曼掌傣寨</small><i>进入漫游 ↗</i></div>
+            </a>
+            <a class="atlas-card" href="#tengchong">
+              <div class="atlas-card-media"><img src="assets/field-notes/wetland-thumb.webp" alt="腾冲北海湿地暮色" loading="eager" decoding="async"><span>卷七</span></div>
+              <div class="atlas-card-body"><strong>腾冲</strong><small>火山热海、北海湿地与和顺侨乡</small><i>进入漫游 ↗</i></div>
+            </a>
+            <a class="atlas-card" href="#meili">
+              <div class="atlas-card-media"><img src="assets/field-notes/first-light-thumb.webp" alt="梅里雪山卡瓦格博初照" loading="eager" decoding="async"><span>卷八</span></div>
+              <div class="atlas-card-body"><strong>梅里雪山</strong><small>德钦六重观山视角与日照金山</small><i>进入漫游 ↗</i></div>
+            </a>
+          </div>
+        </nav>
+
+        <div class="front-foot">
+          <details class="prefecture-directory"><summary>全部十六州、市名录 <span>8 个地级市 · 8 个自治州</span></summary><div class="prefecture-directory-grid" id="prefecture-directory"></div></details>
+          <div class="map-bottomline"><span>插画为艺术示意，非实景照片 · AI 辅助绘制</span><span>轮廓 Natural Earth · 州市分区示意 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></span></div>
+        </div>
+      </div>
+    </section>
+    <section id="puer-page" class="field-page" aria-label="普洱漫游" hidden></section>
+    <section id="jianshui-page" class="field-page" aria-label="建水漫游" hidden></section>
+    <section id="jinghong-page" class="field-page" aria-label="景洪漫游" hidden></section>
+    <section id="tengchong-page" class="field-page" aria-label="腾冲漫游" hidden></section>
+    <section id="meili-page" class="field-page" aria-label="梅里雪山漫游" hidden></section>
+    <section id="erhai-page" class="erhai-page city-expedition" aria-label="洱海景点探索" hidden>
+      <header class="fx-hero" aria-labelledby="erhai-hero-title">
+        <img src="assets/erhai-owner-open-water.jpg" alt="洱海近岸的浪向远处山岸铺开" width="1024" height="768">
+        <div class="fx-hero-topbar">
+          <a class="fx-hero-back" href="#yunnan">← 云南地图</a>
+          <nav class="fx-hero-tabs" aria-label="大理页面快捷导航">
+            <a href="#erhai" class="is-active" aria-current="page">总览</a>
+            <button type="button" data-shore-map>沿湖选点</button>
+            <button type="button" data-shore-flight>3D 飞越</button>
+            <a href="#erhai?view=album&amp;photo=2">站长实拍</a>
+            <a href="#erhai-culture">白族扎染</a>
+          </nav>
+        </div>
+        <span class="fx-seal-stamp" aria-hidden="true">大理<br>苍洱</span>
+        <div class="fx-hero-main">
+          <h1 id="erhai-hero-title" class="fx-vertical-title">沿着<br>洱海走</h1>
+          <div class="fx-hero-lede">
+            <span class="fx-hero-tag">卷一 · 大理白族自治州</span>
+            <p>苍山在西，白族村落沿湖排开。先在平面与立体山海之间选一处想停留的岸边。</p>
+            <div class="fx-hero-actions">
+              <button type="button" class="fx-btn fx-btn-primary" data-shore-flight>飞越苍山洱海 · 3D ↗</button>
+              <button type="button" class="fx-btn" data-shore-map>沿湖选点 ↓</button>
+            </div>
+          </div>
+        </div>
+        <aside class="fx-hero-data" aria-label="大理漫游概览">
+          <div><b>拾伍</b><span>沿湖与苍山景点</span></div>
+          <div><b>3D</b><span>立体地形与渔灯夜色</span></div>
+          <div><b>周城</b><span>白族扎染国家级非遗</span></div>
+        </aside>
+        <a class="fx-hero-credit" href="#erhai?view=album&amp;photo=2">站长实拍 · 查看原片 ↗</a>
+      </header>
+      <div class="city-body">
       <div class="explore-toolbar"><div><a href="#yunnan" class="breadcrumb">云南</a><span class="breadcrumb-separator">／</span><h2 tabindex="-1" id="shore-title">洱海湖岸地图</h2></div><button class="outline-button" id="itinerary-toggle">我的行程 <span id="itinerary-count">0</span></button></div>
       <div class="explore-controls" id="explore-controls"></div>
 
@@ -65,14 +318,53 @@
           <p class="heritage-footnote">白族扎染技艺于2006年列入第一批国家级非物质文化遗产名录。工坊体验的时长与收费请向店家确认。</p>
         </div>
       </section>
+      </div>
+      <section class="city-dark-strip" aria-label="更多远行目的地">
+        <div class="city-dark-strip-inner">
+          <h2>更多远行<span>MORE JOURNEYS</span></h2>
+          <div class="city-dark-row">
+            <a class="city-dark-tile" href="#lijiang"><img src="assets/lijiang/shuhe-owner-night.jpg" alt="" loading="lazy" decoding="async"><div><small>卷二 · 丽江</small><h3>束河入夜</h3></div></a>
+            <a class="city-dark-tile" href="#meili"><img src="assets/field-notes/first-light-thumb.webp" alt="" loading="lazy" decoding="async"><div><small>卷八 · 德钦</small><h3>梅里日照金山</h3></div></a>
+            <a class="city-dark-tile" href="#tengchong"><img src="assets/field-notes/wetland-thumb.webp" alt="" loading="lazy" decoding="async"><div><small>卷七 · 腾冲</small><h3>北海湿地</h3></div></a>
+            <a class="city-dark-tile" href="#jianshui"><img src="assets/field-notes/xianghuiqiao-thumb.webp" alt="" loading="lazy" decoding="async"><div><small>卷五 · 建水</small><h3>乡会桥米轨</h3></div></a>
+          </div>
+        </div>
+      </section>
     </section>
-    <section id="lijiang-page" class="lijiang-page" aria-label="丽江风景漫游" hidden>
-      <header class="night-cover"><div class="night-film">
-        <figure class="film-gate"><img src="assets/lijiang/shuhe-owner-night.jpg" width="768" height="1024" alt="束河古镇牌坊，金色灯光照亮木雕屋檐" loading="lazy"></figure>
-        <figure><img src="assets/lijiang/shuhe-owner-night-dining.jpg" width="1182" height="666" alt="临水木楼下坐着吃晚饭的人" loading="lazy"></figure>
-        <figure><img src="assets/lijiang/shuhe-owner-night-reflections.jpg" width="1024" height="768" alt="夜里沿岸店铺倒映在水中" loading="lazy"></figure></div>
-        <div class="night-caption"><div><small>丽江 · 站长实拍</small><h1>束河入夜</h1><p>过牌坊，沿着晚饭的灯火，走到水边。</p></div><a href="#lijiang?spot=shuhe&amp;view=shuhe-night&amp;step=0">开始夜游 ↗</a></div></header>
-      <nav class="lj-local-nav" aria-label="丽江页内导航"><div><button data-lj-jump="map">地图</button><button data-lj-jump="directory">景点</button><button data-lj-jump="saved">收藏 <span id="lj-nav-count">0</span></button></div><button class="lj-nav-current" data-lj-read><span id="lj-current-name">束河古镇</span><small>走近影像 ↗</small></button></nav><span id="lj-selection-live" class="lj-sr-only" role="status" aria-live="polite"></span>
+    <section id="lijiang-page" class="lijiang-page city-expedition" aria-label="丽江风景漫游" hidden>
+      <header class="fx-hero" aria-labelledby="lijiang-hero-title">
+        <img src="assets/lijiang/shuhe-owner-night-reflections.jpg" width="1024" height="768" alt="夜里束河古镇沿岸店铺倒映在水中">
+        <div class="fx-hero-topbar">
+          <a class="fx-hero-back" href="#yunnan">← 云南地图</a>
+          <nav class="fx-hero-tabs" aria-label="丽江页内导航">
+            <a href="#lijiang" class="is-active" aria-current="page">总览</a>
+            <button type="button" data-lj-jump="map">手绘地图</button>
+            <button type="button" data-lj-jump="directory">全部 10 处</button>
+            <button type="button" data-lj-jump="saved">收藏 <span id="lj-nav-count">0</span></button>
+            <button type="button" data-lj-read><span id="lj-current-name">束河古镇</span> ↗</button>
+          </nav>
+        </div>
+        <span class="fx-seal-stamp" aria-hidden="true">丽江<br>束河</span>
+        <div class="fx-hero-main">
+          <h1 id="lijiang-hero-title" class="fx-vertical-title">束河<br>入夜</h1>
+          <div class="fx-hero-lede">
+            <span class="fx-hero-tag">卷二 · 古镇与玉龙雪山</span>
+            <p>过牌坊，沿着晚饭的灯火走到水边。三座古镇、玉龙雪山与远方的两片高原湖泊，都在这一卷里。</p>
+            <div class="fx-hero-actions">
+              <a class="fx-btn fx-btn-primary" href="#lijiang?spot=shuhe&amp;view=shuhe-night&amp;step=0">▶ 开始束河夜游 ↗</a>
+              <button type="button" class="fx-btn" data-lj-jump="directory">选景点 · 10 处 ↓</button>
+            </div>
+          </div>
+        </div>
+        <aside class="fx-hero-data" aria-label="丽江漫游概览">
+          <div><b>拾</b><span>古镇、雪山与高原湖</span></div>
+          <div><b>五段</b><span>束河入夜站长实拍</span></div>
+          <div><b>两湖</b><span>泸沽湖与程海独立图</span></div>
+        </aside>
+        <span class="fx-hero-credit">丽江束河 · 站长实拍原片</span>
+      </header>
+      <div class="city-body">
+      <span id="lj-selection-live" class="lj-sr-only" role="status" aria-live="polite"></span>
       <section class="lj-chapters lj-theme-guide" aria-labelledby="lj-themes-title">
         <div class="lj-theme-intro">
           <h2 id="lj-themes-title">古镇、雪山与远方的湖</h2>
@@ -99,28 +391,53 @@
       <article class="lj-story" id="lj-story" aria-labelledby="lj-story-title"></article>
       <section class="lj-culture" aria-labelledby="lj-culture-title"><div><span class="lj-eyebrow">THE LIFE BEHIND THE LANDSCAPE</span><h2 id="lj-culture-title">山水之外，<br>还有生活。</h2></div><div><p>水流穿过街巷，木屋顺着山势排开。丽江古城的空间里，纳西文化与多种建筑传统相遇；白沙的壁画、束河的街巷，则把不同的地方记忆留了下来。走近一座古镇，也是在走近当地人的日常。</p><div class="lj-culture-chips"><button type="button" data-lj-spot="dayan">大研 · 水与城</button><button type="button" data-lj-spot="baisha">白沙 · 壁画与老街</button><button type="button" data-lj-spot="shuhe">束河 · 茶马往事</button></div><p><a href="https://whc.unesco.org/en/list/811/" target="_blank" rel="noopener noreferrer">了解丽江古城的文化遗产 ↗</a></p></div></section>
       <details class="lj-sources"><summary>丽江影像与资料来源</summary><div id="lj-sources"></div></details>
+      </div>
+      <section class="city-dark-strip" aria-label="更多远行目的地">
+        <div class="city-dark-strip-inner">
+          <h2>更多远行<span>MORE JOURNEYS</span></h2>
+          <div class="city-dark-row">
+            <a class="city-dark-tile" href="#erhai"><img src="assets/erhai-owner-open-water.jpg" alt="" loading="lazy" decoding="async"><div><small>卷一 · 大理</small><h3>苍山洱海</h3></div></a>
+            <a class="city-dark-tile" href="#meili"><img src="assets/field-notes/first-light-thumb.webp" alt="" loading="lazy" decoding="async"><div><small>卷八 · 德钦</small><h3>梅里日照金山</h3></div></a>
+            <a class="city-dark-tile" href="#kunming"><img src="assets/kunming/flower-bus-thumb.webp" alt="" loading="lazy" decoding="async"><div><small>卷三 · 昆明</small><h3>教场中路花街</h3></div></a>
+            <a class="city-dark-tile" href="#puer"><img src="assets/field-notes/forest-flower-thumb.webp" alt="" loading="lazy" decoding="async"><div><small>卷四 · 普洱</small><h3>景迈古茶林</h3></div></a>
+          </div>
+        </div>
+      </section>
     </section>
 
-    <section id="kunming-page" class="km-page" aria-label="昆明城市漫游" hidden>
-      <header class="km-hero">
-        <div class="km-hero-copy">
-          <p class="km-kicker">昆明 · 城市生活</p>
-          <h1>昆明</h1>
-          <p class="km-hero-lead">在春城，过一天。</p>
-          <p class="city-deck">从花树下的早班车，到老街边的咖啡店，再到人来人往的车站。</p><button type="button" class="km-primary" data-km-atlas>打开昆明地图 <span aria-hidden="true">↓</span></button>
+    <section id="kunming-page" class="km-page city-expedition" aria-label="昆明城市漫游" hidden>
+      <header class="fx-hero" aria-labelledby="kunming-hero-title">
+        <img src="assets/kunming/flower-bus.webp" width="1800" height="1013" alt="观光巴士驶过教场中路的蓝花楹花树">
+        <div class="fx-hero-topbar">
+          <a class="fx-hero-back" href="#yunnan">← 云南地图</a>
+          <nav class="fx-hero-tabs" aria-label="从哪里看昆明">
+            <a href="#kunming" class="is-active" aria-current="page">总览</a>
+            <a href="#kunming?spot=jacaranda" data-km-read="jacaranda">教场花街</a>
+            <button type="button" data-city-note="shopping" aria-controls="city-shopping" aria-expanded="false">老街与商圈</button>
+            <a href="#kunming?spot=dianchi" data-km-read="dianchi">滇池湖岸</a>
+            <button type="button" data-city-note="arrival" aria-controls="city-arrival" aria-expanded="false">交通抵达</button>
+          </nav>
         </div>
-        <figure class="km-hero-photo">
-          <a href="#kunming?spot=jacaranda" data-km-read="jacaranda" aria-label="看教场中路蓝花楹实拍">
-            <img src="assets/kunming/flower-bus.webp" srcset="assets/kunming/flower-bus-thumb.webp 640w, assets/kunming/flower-bus.webp 1800w"
-              sizes="(max-width: 760px) 95vw, 58vw" width="1800" height="1013" loading="lazy" decoding="async"
-              alt="观光巴士驶过教场中路的花树">
-            <span>教场中路 · 赏花参考 4—5 月 ↗</span>
-          </a>
-          <figcaption>2026 年 4 月 25 日实拍 · 花期随天气变化
-            <a href="https://commons.wikimedia.org/wiki/File:2026.04.25.140014_Touring_Bus_Jacarandas_Jiaochang_Street_Kunming_Yunnan_China.jpg" target="_blank" rel="noopener noreferrer">Hermann Luyken · CC0 ↗</a>
-          </figcaption>
-        </figure>
+        <span class="fx-seal-stamp" aria-hidden="true">昆明<br>春城</span>
+        <div class="fx-hero-main">
+          <h1 id="kunming-hero-title" class="fx-vertical-title">在春城<br>过一天</h1>
+          <div class="fx-hero-lede">
+            <span class="fx-hero-tag">卷三 · 昆明城市生活</span>
+            <p>从教场中路花树下的早班车，到昆明老街边的茶咖馆，再到滇池海埂与人来人往的车站。</p>
+            <div class="fx-hero-actions">
+              <button type="button" class="fx-btn fx-btn-primary km-primary" data-km-atlas>打开昆明地图 ↓</button>
+              <a class="fx-btn" href="#kunming?spot=jacaranda" data-km-read="jacaranda">看蓝花楹实拍 ↗</a>
+            </div>
+          </div>
+        </div>
+        <aside class="fx-hero-data" aria-label="昆明漫游概览">
+          <div><b>4–5<small>月</small></b><span>教场中路赏花参考</span></div>
+          <div><b>滇池</b><span>海埂湖岸与西山</span></div>
+          <div><b>三枢纽</b><span>昆明站 · 南站 · 长水机场</span></div>
+        </aside>
+        <a class="fx-hero-credit" href="https://commons.wikimedia.org/wiki/File:2026.04.25.140014_Touring_Bus_Jacarandas_Jiaochang_Street_Kunming_Yunnan_China.jpg" target="_blank" rel="noopener noreferrer">2026-04-25 实拍 · Hermann Luyken · CC0 ↗</a>
       </header>
+      <div class="city-body">
 
       <section class="city-guide" aria-labelledby="city-guide-title"><h2 id="city-guide-title">街区、商圈与抵达</h2><div class="city-tickets">
         <a href="#kunming?spot=old-street" data-km-read="old-street"><img src="assets/kunming/rooftops-thumb.webp" alt="" width="480" height="240" loading="lazy"><small>街区</small><strong>昆明老街</strong><span>看街巷里的日常 ↗</span></a>
@@ -143,8 +460,8 @@
                 </defs>
                 <image href="assets/kunming/dianchi-relief.webp" width="800" height="640" opacity=".74"/>
                 <rect x="185" width="615" height="405" fill="url(#arrival-graticule)"/>
-                <use href="#km-dianchi-outline" fill="#88b6ac" stroke="#e8efda" stroke-width="3" fill-rule="evenodd"/>
-                <use href="#km-dianchi-outline" fill="url(#arrival-ripples)" stroke="#668d82" stroke-width="1" fill-rule="evenodd"/>
+                <use href="#km-dianchi-outline" fill="#3a86a3" stroke="#faf6ec" stroke-width="3" fill-rule="evenodd"/>
+                <use href="#km-dianchi-outline" fill="url(#arrival-ripples)" stroke="#1f536e" stroke-width="1" fill-rule="evenodd"/>
                 <ellipse cx="429" cy="103" rx="38" ry="23" transform="rotate(-16 429 103)" fill="#d6b77b" fill-opacity=".29" stroke="#8c7958" stroke-dasharray="2 4"/>
                 <path d="M354 99h23l29 6" fill="none" stroke="#847d62" stroke-width="1.5"/>
                 <circle cx="428" cy="103" r="3" fill="#7c7054"/>
@@ -184,7 +501,7 @@
                 <svg class="km-geography" viewBox="0 0 800 640" preserveAspectRatio="none" aria-hidden="true">
                   <defs>
                     <linearGradient id="km-water" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
-                      <stop stop-color="#83b8ad"/><stop offset=".5" stop-color="#5b9992"/><stop offset="1" stop-color="#3d7977"/>
+                      <stop stop-color="#68b4cd"/><stop offset=".48" stop-color="#317996"/><stop offset="1" stop-color="#1d4f6e"/>
                     </linearGradient>
                     <pattern id="km-ripples" width="69" height="37" patternUnits="userSpaceOnUse">
                       <path d="M1 9q13 -4 25 0m15 18q9 -3 17 0" fill="none" stroke="#eaf7de" stroke-opacity=".21"/>
@@ -303,6 +620,7 @@
             <p>在文林街找个靠窗的位置，或给自己留一泡茶的时间。</p>
             <div class="km-tea-actions">
               <a id="km-tea-read" href="#kunming?spot=tea-coffee" data-km-read="tea-coffee">看看昆明的茶咖日常 ↗</a>
+              <a href="#puer?spot=coffee">去普洱，看咖啡生长的地方 ↗</a>
               <button type="button" data-km-save="tea-coffee">收藏 ＋</button>
             </div>
           </div>
@@ -314,6 +632,18 @@
         <div id="km-source-details"></div>
       </details>
       <footer class="km-footer"><a href="#yunnan">← 返回云南地图</a></footer>
+      </div>
+      <section class="city-dark-strip" aria-label="更多远行目的地">
+        <div class="city-dark-strip-inner">
+          <h2>更多远行<span>MORE JOURNEYS</span></h2>
+          <div class="city-dark-row">
+            <a class="city-dark-tile" href="#erhai"><img src="assets/erhai-owner-open-water.jpg" alt="" loading="lazy" decoding="async"><div><small>卷一 · 大理</small><h3>苍山洱海</h3></div></a>
+            <a class="city-dark-tile" href="#jianshui"><img src="assets/field-notes/xianghuiqiao-thumb.webp" alt="" loading="lazy" decoding="async"><div><small>卷五 · 建水</small><h3>乡会桥米轨</h3></div></a>
+            <a class="city-dark-tile" href="#jinghong"><img src="assets/field-notes/riverside-thumb.webp" alt="" loading="lazy" decoding="async"><div><small>卷六 · 景洪</small><h3>澜沧江夜色</h3></div></a>
+            <a class="city-dark-tile" href="#meili"><img src="assets/field-notes/first-light-thumb.webp" alt="" loading="lazy" decoding="async"><div><small>卷八 · 德钦</small><h3>梅里日照金山</h3></div></a>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
   <dialog id="map-focus-dialog" class="map-focus-dialog" aria-labelledby="map-focus-title"><header><div><small>DALI · EXPLORE</small><strong id="map-focus-title">把山海展开</strong></div><button data-close="map-focus-dialog" aria-label="退出展开地图">返回页面 ×</button></header></dialog>
@@ -326,7 +656,7 @@
   <dialog id="walk-dialog" class="walk-dialog" aria-label="大理古城慢游"><div id="walk-content"></div></dialog>
   <dialog id="scene-dialog" class="scene-dialog" aria-label="景点影像与相册"><div id="scene-content"></div></dialog>
   <dialog id="photo-dialog" class="photo-dialog" aria-label="完整景点影像"><div id="photo-content"></div></dialog>
-  <dialog id="credits-dialog" class="credits-dialog" aria-labelledby="credits-title"><div class="dialog-heading"><h2 id="credits-title">影像来源与创作说明</h2><button class="icon-button" data-close="credits-dialog" aria-label="关闭影像来源">×</button></div><p>本站影像包括精选实拍和AI生成的电影感艺术演绎。AI图片均单独标注，不代表现场天气、精确机位或当前景观。实拍保留原作者与许可；生成工具、日期及景观参考资料列于下方。</p><div id="credits-list"></div><p class="credits-map-note">地图：云南轮廓：Natural Earth（公有领域）；州、市分区与湖岸轮廓 © OpenStreetMap contributors（ODbL）。州市边界来自 geoBoundaries 3.0.0 的 2017 年 OSM 档案，名称按云南省民政厅名录核对，已简化为区域探索示意。景点位置与游览连线仅供探索。</p></dialog>
+  <dialog id="credits-dialog" class="credits-dialog" aria-labelledby="credits-title"><div class="dialog-heading"><h2 id="credits-title">影像来源与创作说明</h2><button class="icon-button" data-close="credits-dialog" aria-label="关闭影像来源">×</button></div><p>本站影像包括精选实拍和AI生成的电影感艺术演绎。AI图片均单独标注，不代表现场天气、精确机位或当前景观。实拍保留原作者与许可；生成工具、日期及景观参考资料列于下方。</p><p>首页油画《繁花》由 OpenAI ImageGen 生成于 2026 年 12 月 5 日，画中景物为艺术合成。</p><div id="credits-list"></div><p class="credits-map-note">地图：云南轮廓：Natural Earth（公有领域）；州、市分区与湖岸轮廓 © OpenStreetMap contributors（ODbL）。州市边界来自 geoBoundaries 3.0.0 的 2017 年 OSM 档案，名称按云南省民政厅名录核对，已简化为区域探索示意。景点位置与游览连线仅供探索。</p></dialog>
   <dialog id="itinerary-dialog" class="itinerary-dialog" aria-labelledby="itinerary-title"><div class="dialog-heading"><h2 id="itinerary-title">我的洱海行程</h2><button class="icon-button" data-close="itinerary-dialog" aria-label="关闭我的行程">×</button></div><div id="itinerary-content"></div></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
   <noscript><p class="noscript-note">请开启浏览器的 JavaScript，以使用地图、景点实景和行程选择。</p></noscript>

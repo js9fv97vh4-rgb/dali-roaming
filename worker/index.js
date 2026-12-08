@@ -1,6 +1,35 @@
 const PLACE_IDS=new Set(['fengyangyi','ancient-town','longkan','caicun','panxi','xizhou','wenbi','xiaoputuo','shuanglang','santasi','cangshan','jizhaoan','haishe','wase','zhoucheng']);
 const ENTRANCES=new Set(['airport','railway','highway']);
 const json=(data,status=200)=>Response.json(data,{status,headers:{'cache-control':'no-store'}});
+const MAX_BYTES=8192;
+
+async function readJourney(request){
+  const type=request.headers.get('content-type')?.split(';',1)[0].trim().toLowerCase();
+  if(type!=='application/json')return json({error:'需要 JSON 数据'},415);
+  if(!request.body)return json({error:'行程数据无效'},400);
+  const reader=request.body.getReader();
+  const bytes=new Uint8Array(MAX_BYTES);
+  let size=0;
+  try{
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      if(size+value.byteLength>MAX_BYTES){
+        await reader.cancel().catch(()=>{});
+        return json({error:'行程内容过长'},413);
+      }
+      bytes.set(value,size);
+      size+=value.byteLength;
+    }
+    const body=new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,size));
+    return validateJourney(JSON.parse(body));
+  }catch{
+    return json({error:'行程数据无效'},400);
+  }finally{
+    reader.releaseLock();
+  }
+}
+
 export function validateJourney(input){
   if(!input||typeof input!=='object'||Array.isArray(input))throw new Error('Invalid journey');
   for(const key of ['selected','destination'])if(input[key]!=null&&!PLACE_IDS.has(input[key]))throw new Error('Invalid place');
@@ -21,19 +50,21 @@ export default {
     try{
       if(request.method==='GET'){
         const row=await env.DB.prepare('SELECT payload, updated_at FROM journeys WHERE user_id = ?').bind(user).first();
-        return json({journey:row?JSON.parse(row.payload):null,updatedAt:row?.updated_at??null});
+        return json({journey:row?validateJourney(JSON.parse(row.payload)):null,updatedAt:row?.updated_at??null});
       }
       if(request.method==='PUT'){
         const origin=request.headers.get('origin');
         if(origin&&origin!==url.origin)return json({error:'请求来源不匹配'},403);
-        if(!request.headers.get('content-type')?.startsWith('application/json'))return json({error:'需要 JSON 数据'},415);
-        const body=await request.text();if(body.length>8192)return json({error:'行程内容过长'},413);
-        let value;try{value=validateJourney(JSON.parse(body));}catch{return json({error:'行程数据无效'},400);}
+        const value=await readJourney(request);
+        if(value instanceof Response)return value;
         const now=Date.now();
-        await env.DB.prepare('INSERT INTO journeys (user_id, payload, updated_at) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET payload = excluded.payload, updated_at = excluded.updated_at').bind(user,JSON.stringify(value),now).run();
+        const result=await env.DB.prepare('INSERT INTO journeys (user_id, payload, updated_at) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET payload = excluded.payload, updated_at = excluded.updated_at').bind(user,JSON.stringify(value),now).run();
+        if(!result.success)throw new Error('Write failed');
         return json({saved:true,updatedAt:now});
       }
       return json({error:'不支持此操作'},405);
-    }catch(error){console.error('Journey storage unavailable',error.message);return json({error:'保存暂时失败，请稍后重试；当前行程仍在页面中'},503);}
+    }catch{
+      return json({error:request.method==='GET'?'行程读取失败，请稍后重试':'保存暂时失败，请稍后重试；当前行程仍在页面中'},503);
+    }
   }
 };

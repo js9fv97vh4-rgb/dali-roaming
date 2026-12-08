@@ -315,13 +315,16 @@
       pin.setAttribute('aria-pressed', String(pin === button));
     }
   }
+  let cityNoteTrigger=null;
   page.addEventListener('click',event=>{
     const b=event.target.closest('[data-city-note],[data-city-close],[data-hub]');if(!b)return;
     if(b.dataset.hub){go({panel:'arrival',hub:b.dataset.hub});return;}
     const key=b.dataset.cityNote||b.closest('.city-note').id.slice(5);
     const opened=!!b.dataset.cityNote&&$('city-'+key).hidden;
+    if(opened)cityNoteTrigger=b;
     go(opened?{panel:key}:{});
-    (opened?$('city-'+key).querySelector('h3'):page.querySelector('[data-city-note="'+key+'"]')).focus();
+    const trigger=cityNoteTrigger?.dataset.cityNote===key?cityNoteTrigger:page.querySelector('[data-city-note="'+key+'"]');
+    (opened?$('city-'+key).querySelector('h3'):trigger).focus();
   });
   function zoomMap(action) {
     zoom = action === 'reset' ? 1 : Math.max(1, Math.min(1.8, (Math.round(zoom * 10) + (action === 'in' ? 2 : -2)) / 10));

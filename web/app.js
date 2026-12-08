@@ -94,11 +94,11 @@
     const routeSet=new Set([...orderedStops(),...candidate.along]);
     const route=routePoints();
     const lakePath=linePath(geometry.lake)+'Z';
-    $('lake-map').innerHTML=`<svg id="lake-svg" viewBox="${viewBox}" role="group" aria-label="洱海地图：点击景点查看影像，点击入口选择起点"><defs><clipPath id="lake-clip"><path d="${lakePath}"/></clipPath><linearGradient id="lake-fill" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#9cc7ba"/><stop offset=".5" stop-color="#5b9e9a"/><stop offset="1" stop-color="#487e86"/></linearGradient><pattern id="lake-current" width="43" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><path d="M2 12q6 -1.8 14 0m3 .2 4 .3m6 14q3 -.6 7 0" fill="none" stroke="#ecf2d9" stroke-width=".9" opacity=".46"/></pattern></defs>
-      <g aria-hidden="true" pointer-events="none"><image href="assets/shanshui/erhai-shaded-relief.webp" x="-73.6" y="-60" width="819" height="910" preserveAspectRatio="none"/><path class="lake-water" d="${lakePath}"/><g clip-path="url(#lake-clip)" fill="none"><path d="${lakePath}" stroke="#d8e4c1" stroke-width="9" opacity=".54"/><path d="${lakePath}" stroke="#edf1db" stroke-width="2.5"/><path d="${lakePath}" fill="url(#lake-current)"/></g></g>${renderLanterns()}<text class="lake-label" x="346" y="355" transform="rotate(-7 346 355)" text-anchor="middle">洱海</text><text class="lake-en-label" x="346" y="375" transform="rotate(-7 346 375)" text-anchor="middle">ERHAI LAKE</text><text class="mountain-label" x="162" y="385" writing-mode="vertical-rl">苍山</text>${route.length?`<path class="route-halo" d="${linePath(route)}"/><path class="route-line" d="${linePath(route)}"/>`:''}${places.map(p=>shorePin(p,routeSet)).join('')}${entrances.map(e=>{
+    $('lake-map').innerHTML=`<svg id="lake-svg" viewBox="${viewBox}" role="group" aria-label="洱海地图：点击景点查看影像，点击入口选择起点"><defs><clipPath id="lake-clip"><path d="${lakePath}"/></clipPath><linearGradient id="lake-fill" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#6dbad4"/><stop offset=".48" stop-color="#2f7896"/><stop offset="1" stop-color="#1b4d6d"/></linearGradient><pattern id="lake-current" width="43" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><path d="M2 12q6 -1.8 14 0m3 .2 4 .3m6 14q3 -.6 7 0" fill="none" stroke="#f6fbff" stroke-width=".95" opacity=".32"/></pattern></defs>
+      <g aria-hidden="true" pointer-events="none"><image class="erhai-relief-img" href="assets/shanshui/erhai-shaded-relief.webp" x="-73.6" y="-60" width="819" height="910" preserveAspectRatio="none"/><path class="lake-water" d="${lakePath}"/><g clip-path="url(#lake-clip)" fill="none"><path d="${lakePath}" stroke="#9ad0df" stroke-width="8" opacity=".42"/><path d="${lakePath}" stroke="#faf6ec" stroke-width="2.6"/><path d="${lakePath}" fill="url(#lake-current)"/></g></g>${renderLanterns()}<text class="lake-label" x="346" y="355" transform="rotate(-7 346 355)" text-anchor="middle">洱 海</text><text class="lake-en-label" x="346" y="375" transform="rotate(-7 346 375)" text-anchor="middle">ERHAI LAKE</text><text class="mountain-label" x="162" y="385" writing-mode="vertical-rl">苍 山</text>${route.length?`<path class="route-halo" d="${linePath(route)}"/><path class="route-line" d="${linePath(route)}"/>`:''}${places.map(p=>shorePin(p,routeSet)).join('')}${entrances.map(e=>{
       const [x,y]=project(e.coords);let dx=e.id==='airport'?27:e.id==='highway'?-27:27;
       return `<g class="map-entrance ${state.entrance===e.id?'active':''}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" role="button" tabindex="0" aria-label="从${e.name}开始" data-entrance="${e.id}"><rect x="${dx<0?-110:-22}" y="-23" width="135" height="46" style="fill:transparent;stroke:none"/><rect x="-17" y="-17" width="34" height="34" rx="8"/><g class="marker-icon" transform="translate(-11 -11) scale(.92)" stroke-linecap="round" stroke-linejoin="round">${iconPaths[e.icon]}</g><text x="${dx}" y="4" text-anchor="${dx<0?'end':'start'}">${state.entrance===e.id?e.short+' · 起点':e.short}</text></g>`;
-    }).join('')}<g class="shore-scale" transform="translate(150 695)" aria-hidden="true" pointer-events="none"><path d="M0 -4v4h63v-4" fill="none" stroke="#5d7467" stroke-width="1.4"/><text x="32" y="-9" text-anchor="middle" font-size="12" fill="#445e55">5 km</text></g><g transform="translate(607 189)"><path d="M0 18 5 0 10 18 5 14Z" fill="#668a8b"/><text x="5" y="-10" text-anchor="middle" class="map-compass">N</text></g></svg><div class="map-zoom-controls"><button data-zoom="in" aria-label="放大地图" ${ui.zoom>=2?'disabled':''}>＋</button><button data-zoom="out" aria-label="缩小地图" ${ui.zoom<=1?'disabled':''}>−</button><button data-zoom="reset" aria-label="显示全图">全图</button><button data-zoom="locate" aria-label="定位选中地点">定位</button></div>`;
+    }).join('')}<g class="shore-scale" transform="translate(150 695)" aria-hidden="true" pointer-events="none"><path d="M0 -4v4h63v-4" fill="none" stroke="#5b5853" stroke-width="1.4"/><text x="32" y="-9" text-anchor="middle" font-size="12" fill="#5b5853">5 km</text></g><g transform="translate(607 189)"><circle cx="5" cy="9" r="17" fill="#fffdf8" fill-opacity=".86" stroke="#b83a26" stroke-opacity=".35" stroke-width="1"/><path d="M0 17 5 0 10 17 5 13Z" fill="#b83a26"/><text x="5" y="-12" text-anchor="middle" class="map-compass">N</text></g></svg><div class="map-zoom-controls"><button data-zoom="in" aria-label="放大地图" ${ui.zoom>=2?'disabled':''}>＋</button><button data-zoom="out" aria-label="缩小地图" ${ui.zoom<=1?'disabled':''}>−</button><button data-zoom="reset" aria-label="显示全图">全图</button><button data-zoom="locate" aria-label="定位选中地点">定位</button></div>`;
     if(ref){
       const next=$('lake-map').querySelector('[data-'+ref+'="'+focused.dataset[ref]+'"]');
       (next?.disabled?$('lake-map').querySelector('[data-zoom="reset"]'):next)?.focus({preventScroll:true});
@@ -153,8 +153,9 @@
     $('lantern-dialog').showModal();document.body.classList.add('dialog-open');
   }
   function renderControls(){
+    const keepOpen=ui.chooseEntry || $('explore-controls').querySelector('.lake-views')?.open;
     const entry=entranceById[state.entrance];
-    $('explore-controls').innerHTML=`<div class="arrival-control">${entry?`<span class="arrival-current">${icon(entry.icon)}<strong>${entry.name}</strong></span><button class="plain-button" data-action="change-entry">更换入口</button>`:'<span class="arrival-label">从哪里出发？</span>'}${!entry||ui.chooseEntry?`<div class="arrival-options">${entrances.map(e=>`<button data-entrance="${e.id}" aria-pressed="${state.entrance===e.id}">${icon(e.icon)}<span>${e.short}</span></button>`).join('')}</div>`:''}</div><div class="explore-filter-row"><div class="region-tabs" aria-label="游览区域">${['west','east','all'].map(r=>`<button class="region-tab" aria-pressed="${state.region===r}" data-region="${r}">${regionName(r)}</button>`).join('')}</div><div class="lake-mood-controls"><button data-action="place-list">景点列表</button><details class="lake-views"><summary>更多视图</summary><div><button data-action="panorama">景点全景相册</button><button data-action="lantern-mode">洱海渔灯夜游</button></div></details><a class="culture-link" href="#erhai-culture">白族扎染 ↗</a></div></div>`;
+    $('explore-controls').innerHTML=`<div class="explore-filter-row"><div class="region-tabs" aria-label="游览区域">${['west','east','all'].map(r=>`<button class="region-tab" aria-pressed="${state.region===r}" data-region="${r}">${regionName(r)}</button>`).join('')}</div><div class="lake-mood-controls"><button data-action="place-list">景点列表</button><details class="lake-views" ${keepOpen?'open':''}><summary>入口与更多玩法</summary><div><div class="arrival-control">${entry?`<span class="arrival-current">${icon(entry.icon)}<strong>${entry.name}</strong></span><button class="plain-button" data-action="change-entry">更换入口</button>`:'<span class="arrival-label">从哪里出发？</span>'}${!entry||ui.chooseEntry?`<div class="arrival-options">${entrances.map(e=>`<button data-entrance="${e.id}" aria-pressed="${state.entrance===e.id}">${icon(e.icon)}<span>${e.short}</span></button>`).join('')}</div>`:''}</div><button data-action="panorama">景点全景相册</button><button data-action="lantern-mode">洱海渔灯夜游</button><a class="culture-link" href="#erhai-culture">白族扎染 ↗</a></div></details></div></div>`;
   }
   function renderSidebar(){
     const selected=byId[state.selected],target=byId[state.destination],entry=entranceById[state.entrance],candidate=suggestions();
@@ -337,7 +338,7 @@
   });
 
   $('itinerary-toggle').addEventListener('click',openItinerary);
-  for(const dialog of document.querySelectorAll('dialog:not(#lj-photo-dialog):not(#lj-walk-dialog):not(#km-photo-dialog):not(#credits-dialog):not(#saved-dialog)')){dialog.addEventListener('cancel',event=>{event.preventDefault();closeView();});dialog.addEventListener('close',()=>{if(dialog===sceneDialog)stopGallery();if(dialog.id==='walk-dialog')document.querySelector('.drawer-enter')?.focus({preventScroll:true});if(map3D&&['panorama-dialog','lantern-dialog','tour-dialog'].includes(dialog.id)&&!['panorama-dialog','lantern-dialog','tour-dialog'].some(id=>$(id).open)){map3D.mount($('lake-map'),'explore');map3D.setMotion(true);}if(!document.querySelector('dialog[open]'))document.body.classList.remove('dialog-open');});}
+  for(const dialog of document.querySelectorAll('dialog:not(#field-viewer):not(#lj-photo-dialog):not(#lj-walk-dialog):not(#km-photo-dialog):not(#credits-dialog):not(#saved-dialog)')){dialog.addEventListener('cancel',event=>{event.preventDefault();closeView();});dialog.addEventListener('close',()=>{if(dialog===sceneDialog)stopGallery();if(dialog.id==='walk-dialog')document.querySelector('.drawer-enter')?.focus({preventScroll:true});if(map3D&&['panorama-dialog','lantern-dialog','tour-dialog'].includes(dialog.id)&&!['panorama-dialog','lantern-dialog','tour-dialog'].some(id=>$(id).open)){map3D.mount($('lake-map'),'explore');map3D.setMotion(true);}if(!document.querySelector('dialog[open]'))document.body.classList.remove('dialog-open');});}
 
   document.addEventListener('error',event=>{
     const img=event.target;if(!(img instanceof HTMLImageElement)||img.dataset.fallback||img.dataset.photoManaged)return;
@@ -375,14 +376,18 @@
     flightRequested=true;flightButton.textContent='回到湖岸平面图';flightButton.setAttribute('aria-pressed','true');
     startAtlas();
   }
-  document.querySelector('[data-shore-flight]').onclick=()=>{
-    if(!flightRequested)fly();
-    $('lake-map').scrollIntoView({block:'center'});
-  };
+  document.querySelectorAll('[data-shore-flight]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      if(!flightRequested)fly();
+      $('lake-map').scrollIntoView({block:'center'});
+    });
+  });
   flightButton.onclick=()=>{if(atlasLoading){flat();return;}fly();};
   document.querySelector('[data-load-flat]').addEventListener('click',flat);
   document.querySelector('[data-load-retry]').onclick=()=>{flightRequested=true;startAtlas(1);};
-  document.querySelector('[data-shore-map]').onclick=()=>{$('shore-title').focus({preventScroll:true});$('shore-title').scrollIntoView({block:'start'});};
+  document.querySelectorAll('[data-shore-map]').forEach(button=>{
+    button.addEventListener('click',()=>{$('shore-title').focus({preventScroll:true});$('shore-title').scrollIntoView({block:'start'});});
+  });
 
   async function startAtlas(attempt=0){
     if(!flightRequested||atlasLoading||map3D)return;

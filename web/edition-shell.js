@@ -10,7 +10,12 @@
     erhai:['upgrade','heritage','map3d','immersion','roaming','atlas-theme'],
     lijiang:['lijiang','paper-map','atlas-theme'], kunming:['atlas-theme','kunming']
   };
-  const styleOrder = ['upgrade','heritage','map3d','immersion','landing','roaming','lijiang','paper-map','atlas-theme','kunming'];
+  for(const [id,station] of Object.entries(window.FIELD_GUIDE)){
+    names[id]=station.name;
+    places[id]=()=>window.FIELD_STATIONS?.[id].places;
+    cityStyles[id]=['field-stations'];
+  }
+  const styleOrder = ['upgrade','heritage','map3d','immersion','landing','roaming','lijiang','paper-map','atlas-theme','kunming','field-stations'];
   function resource(name,css=false) {
     const file = name + (css ? '.css' : '.js');
     if(loaded.has(file)) return loaded.get(file);
@@ -40,7 +45,10 @@
   };
   async function city(page) {
     const styles=Promise.all(cityStyles[page].map(name=>resource(name,true)));
-    if(page==='erhai'){
+    if(Object.hasOwn(window.FIELD_GUIDE,page)){
+      await group('field-journal',['field-data','image-credit','field-stations']);
+      if(page==='meili')await resource('meili-dawn');
+    }else if(page==='erhai'){
       await group('lake-data',['map-data','places','journey-core','gallery-data','photo-loader','lantern-data','town-story','image-credit','roaming-data','roaming','atlas-loading']);
       await resource('app');
     }else{
@@ -52,7 +60,8 @@
   }
   function currentPage(){
     const base=location.hash.slice(1).split('?')[0];
-    return base.startsWith('erhai')||base==='tour-collection'?'erhai':names[base]?base:'yunnan';
+    if(!base || base==='home')return 'home';
+    return base.startsWith('erhai')||base==='tour-collection'?'erhai':Object.hasOwn(names,base)?base:'yunnan';
   }
   // Keep the selection visible until the full preview comes into view.
   let dismissReceipt = () => {};
@@ -99,20 +108,35 @@
       link.media=cityStyles[page]?.includes(link.dataset.cityStyle)?'all':'not all';
     }
     document.body.dataset.page=page;
-    for(const id of ['yunnan',...Object.keys(names)])$(id+'-page').hidden=id!==page;
+    for(const id of ['home','yunnan',...Object.keys(names)])$(id+'-page').hidden=id!==page;
     document.querySelectorAll('[data-page-link]').forEach(a=>{const current=a.dataset.pageLink===page;a.classList.toggle('active',current);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-    document.title=(names[page]||'云南地图')+' · 云南漫游';
+    const destToggle=$('dest-menu-toggle'),destLabel=$('dest-menu-label');
+    if(destToggle&&destLabel){
+      const inCity=Object.hasOwn(names,page);
+      destLabel.textContent=inCity?names[page]:'八站漫游';
+      destToggle.classList.toggle('is-active',inCity);
+      document.querySelectorAll('[data-dest-link]').forEach(a=>{
+        const current=a.dataset.destLink===page;
+        a.classList.toggle('active',current);
+        if(current)a.setAttribute('aria-current','page');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    setDestMenu(false);
+    document.title=(page==='home'?'繁花':names[page]||'云南地图')+' · 云南漫游';
     const query=new URLSearchParams(location.hash.split('?')[1]);
     const credits=query.get('view')==='credits',savedOpen=query.get('saved')==='1';
     const v=DaliViews.parse(location.hash);
     for(const d of document.querySelectorAll('dialog[open]')){
+      if(d.id==='field-viewer'){if(changed)d.close();continue;}
       if(d.id==='saved-dialog'){if(!savedOpen)d.close();continue;}
       if( (d.id==='credits-dialog'&&!credits) || (page!=='lijiang'||v.modal!=='lijiang-photo')&&d.id==='lj-photo-dialog' || (page!=='lijiang'||v.modal!=='lijiang-walk')&&d.id==='lj-walk-dialog' || (page!=='kunming'||v.modal!=='kunming-photo')&&d.id==='km-photo-dialog' || page!=='erhai'&&!['credits-dialog','lj-photo-dialog','lj-walk-dialog','km-photo-dialog'].includes(d.id))d.close();
     }
     if(changed)window.scrollTo({top:0,behavior:'instant'});
     try {
-      if(page==='yunnan')await home();else if(!readyCities.has(page))await city(page);
-      if(credits){await group('credit-data',['places','gallery-data','lantern-data','lijiang-data','kunming-data','image-credit']);await resource('credits');}
+      if(page==='home')window.showPaintingHome();
+      else if(page==='yunnan')await home();else if(!readyCities.has(page))await city(page);
+      if(credits){await group('credit-data',['places','gallery-data','lantern-data','lijiang-data','kunming-data','field-data','image-credit']);await resource('credits');}
       if(token!==serial)return;
       if(page==='erhai')window.syncDaliView?.();
       else{
@@ -127,6 +151,17 @@
     }catch(error){if(token===serial){$('edition-retry').hidden=false;console.error('页面资源载入失败',error);}}
   }
   function notify(message){const el=$('edition-status');el.textContent=message;el.hidden=false;clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.hidden=true,3500);}
+  const destMenuToggle=$('dest-menu-toggle'),destMenuPanel=$('dest-menu-panel');
+  function setDestMenu(open,restoreFocus=false){
+    if(!destMenuToggle||!destMenuPanel)return;
+    destMenuPanel.hidden=!open;
+    destMenuToggle.setAttribute('aria-expanded',String(open));
+    if(!open&&restoreFocus)destMenuToggle.focus({preventScroll:true});
+  }
+  destMenuToggle?.addEventListener('click',()=>setDestMenu(destMenuPanel.hidden));
+  destMenuPanel?.addEventListener('click',e=>{if(e.target.closest('a'))setDestMenu(false);});
+  document.addEventListener('pointerdown',e=>{if(destMenuPanel&&!destMenuPanel.hidden&&!e.target.closest('.dest-menu'))setDestMenu(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&destMenuPanel&&!destMenuPanel.hidden)setDestMenu(false,true);});
   $('edition-retry').onclick=navigate;
   $('credits-button').onclick=()=>{const url=new URL(location.href);const [base,query='']=location.hash.split('?');const p=new URLSearchParams(query);p.set('view','credits');url.hash=(base||'#yunnan')+'?'+p;history.pushState({creditsFrom:location.hash||'#yunnan'},'',url);navigate();};
   function closeCredits(e){e.preventDefault();if(history.state?.creditsFrom){history.back();return;}const url=new URL(location.href);const [base,q]=url.hash.split('?');const p=new URLSearchParams(q);p.delete('view');url.hash=base+(p.size?'?'+p:'');history.replaceState(null,'',url);navigate();}
@@ -134,7 +169,16 @@
   $('credits-dialog').querySelector('[data-close]').addEventListener('click',closeCredits);
   document.querySelector('.skip-link').onclick=e=>{e.preventDefault();$('main').tabIndex=-1;$('main').focus();};
   const {get:saved,toggle}=TravelSaved;
+  function updateSavedBadge(){
+    const badge=$('header-saved-badge');
+    if(!badge)return;
+    const total=Object.keys(places).reduce((sum,city)=>sum+saved(city).size,0);
+    badge.textContent=String(total);
+    badge.hidden=total===0;
+  }
+  updateSavedBadge();
   window.addEventListener('savedchange',e=>{
+    updateSavedBadge();
     if(!e.detail.persistent)notify('本次收藏已更新，浏览器暂时无法保存。');
     if($('saved-dialog').open)fillSaved();
   });
@@ -159,7 +203,7 @@
   }
   async function showSaved(){
     if(!$('saved-dialog').open){$('saved-list').textContent='正在读取收藏…';$('saved-dialog').showModal();}
-    try{await Promise.all(Object.keys(places).filter(city=>saved(city).size&&!places[city]()).map(city=>resource(city==='erhai'?'places':city+'-data')));fillSaved();}catch{$('saved-list').textContent='收藏暂时无法读取，请关闭后重试。';}
+    try{await Promise.all(Object.keys(places).filter(city=>saved(city).size&&!places[city]()).map(city=>resource(window.FIELD_GUIDE[city]?'field-data':city==='erhai'?'places':city+'-data')));fillSaved();}catch{$('saved-list').textContent='收藏暂时无法读取，请关闭后重试。';}
   };
   document.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))document.body.classList.remove('dialog-open');},true);
   // Only single-finger horizontal swipes change a frame. Pinch and vertical scroll stay native.

@@ -7,6 +7,16 @@
   function parse(hash) {
     const [base, query = ''] = hash.replace(/^#/, '').split('?');
     const params = new URLSearchParams(query);
+    if (base === 'home' || base === '') return {page:'home',culture:false};
+    if (Object.hasOwn(globalThis.FIELD_GUIDE || {},base)){
+      const view={page:base,culture:false};
+      const place=globalThis.FIELD_STATIONS?.[base].places.find(p=>p.id===params.get('spot'));
+      if(place)view.spot=place.id;
+      if(base==='meili'&&place?.id==='feilai'&&['blue','sun'].includes(params.get('light')))view.light=params.get('light');
+      if(params.get('view')==='credits')view.modal='credits';
+      else if(place&&params.get('view')==='plate')view.modal='plate';
+      return view;
+    }
     if (base === 'kunming') {
       const view={page:'kunming',culture:false};
       const place=globalThis.KUNMING_DATA?.places.find(p=>p.id===params.get('spot'));
@@ -45,6 +55,12 @@
   }
   function format(view) {
     const params = new URLSearchParams();
+    if(Object.hasOwn(globalThis.FIELD_GUIDE || {},view.page)){
+      if(view.spot)params.set('spot',view.spot);
+      if(view.light)params.set('light',view.light);
+      if(['plate','credits'].includes(view.modal))params.set('view',view.modal);
+      return '#'+view.page+(params.size?'?'+params:'');
+    }
     if(view.page==='kunming'){
       if(view.spot)params.set('spot',view.spot);
       else if(view.panel){params.set('panel',view.panel);if(view.panel==='arrival'&&view.hub)params.set('hub',view.hub);}

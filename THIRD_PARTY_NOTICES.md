@@ -434,3 +434,42 @@
 ### 洱海湖岸地形图
 
 本地高程与街区数据着色为二维地形底图。地形 Mapzen / USGS，街区 © OpenStreetMap contributors。
+
+## 五站地方漫游影像 · 2026-12-01
+
+实拍等比缩放为 WebP，卡片局部裁切展示。插画提示词见 `web/assets/field-notes/prompts.json`。
+
+- 普洱 · 小凹子咖啡庄园 · 枝头的咖啡果与山坡 · OpenAI imagegen · 2026-12-01 · [创作参考](https://nync.yn.gov.cn/html/2024/zhoushilianbo-new_0226/404386.html)
+- 普洱 · 景迈山古茶林 · [景迈山古茶林中的一朵浅色花](https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7_%E6%99%AF%E8%BF%88%E5%B1%B1%E4%B9%8B%E5%8F%A4%E8%8C%B6%E6%9E%97%E4%B8%AD%E7%9A%84%E8%8A%B1%E6%9C%B5_01.jpg) · Liuxingy · 2025-01-16 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 普洱 · 翁基村 · [翁基村的屋顶与远山](https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7_%E6%99%AF%E8%BF%88%E5%B1%B1%E4%B9%8B%E7%BF%81%E5%9F%BA%E5%8F%A4%E5%AF%A8_03.jpg) · Liuxingy · 2025-01-16 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 建水 · 西门大板井 · [从石阶俯看西门大板井与汲水的人](https://commons.wikimedia.org/wiki/File:2025-02-07_Pubo_Spring_(Daban_Well),_Jianshui_%E5%BB%BA%E6%B0%B4%E6%BA%A5%E5%8D%9A%E6%B3%89%EF%BC%88%E5%A4%A7%E6%9D%BF%E4%BA%95%EF%BC%89_05.jpg) · 源義信 · 2025-02-07 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- 建水 · 秀英豆腐坊 · [建水秀英豆腐坊的临街门面](https://commons.wikimedia.org/wiki/File:%E5%BB%BA%E6%B0%B4%E5%8E%BF%E7%A7%80%E8%8B%B1%E8%B1%86%E8%85%90%E5%9D%8A_-_2025-04-29.jpg) · 瑞丽江的河水 · 2025-04-29 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 建水 · 碗窑村 · [碗窑村紫陶作坊的工作空间](https://commons.wikimedia.org/wiki/File:%E5%BB%BA%E6%B0%B4%E5%8E%BF%E7%A2%97%E7%AA%91%E6%9D%91%E7%B4%AB%E9%99%B6%E4%BD%9C%E5%9D%8A_-_2025-05-05.jpg) · 瑞丽江的河水 · 2025-05-05 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 景洪 · 曼掌村 · 傣家干栏式民居的檐下空间 · OpenAI imagegen · 2026-12-01 · [创作参考](https://paper.people.com.cn/rmrb/pc/content/202505/20/content_30074191.html)
+- 景洪 · 慢轮制陶 · 慢轮上以双手整理的陶罐 · OpenAI imagegen · 2026-12-01 · [创作参考](https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/yn/201507/t20150709_791855.html)
+- 景洪 · 竹编 · 未收口的竹篮与竹篾 · OpenAI imagegen · 2026-12-01 · [创作参考](https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/yn/201507/t20150709_791855.html)
+- 腾冲 · 双虹桥 · [和顺双虹桥与水面倒影](https://commons.wikimedia.org/wiki/File:%E5%92%8C%E9%A1%BA%E5%8F%A4%E9%95%87_-_%E5%8F%8C%E8%99%B9%E6%A1%A5_-_2023-08-02.jpg) · 瑞丽江的河水 · 2023-08-02 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 腾冲 · 洗衣亭 · [和顺水边的洗衣亭](https://commons.wikimedia.org/wiki/File:%E5%92%8C%E9%A1%BA%E5%8F%A4%E9%95%87_-_%E6%B4%97%E8%A1%A3%E4%BA%AD_-_2023-08-02.jpg) · 瑞丽江的河水 · 2023-08-02 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 腾冲 · 和顺图书馆 · [和顺图书馆入口](https://commons.wikimedia.org/wiki/File:Heshun_Library_in_Heshun,_Baoshan,_Yunnan,_China.jpg) · Huangdan2060 · 2022-09-14 · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- 梅里雪山 · 飞来寺观景台 · [从飞来寺观景台白塔远眺梅里雪山](https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_05.jpg) · 瑞丽江的河水 · 2025-05-10 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 梅里雪山 · 梅里群峰 · [梅里雪山连绵的雪峰与山谷](https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E5%85%A8%E6%99%AF_-_2025-05-10_03.jpg) · 瑞丽江的河水 · 2025-05-10 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 梅里雪山 · 卡瓦格博 · [光落在卡瓦格博的峰顶](https://commons.wikimedia.org/wiki/File:Kawagebo_peak.jpg) · Jacek Karczmarczyk · 2013-09-19 · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- 梅里雪山 · 飞来寺观景台 · [晨光前的白塔与山脊](https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_02.jpg) · 瑞丽江的河水 · 2025-05-10 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 梅里雪山 · 飞来寺观景台 · [晨光下的白塔与群峰](https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_06.jpg) · 瑞丽江的河水 · 2025-05-10 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+
+## 城市扩展实拍
+
+各幅作品以 WebP 等比缩放，列表局部裁切展示。
+
+- 那柯里茶马驿站 · [那柯里茶马古道遗址的石路](https://commons.wikimedia.org/wiki/File:%E9%82%A3%E6%9F%AF%E9%87%8C%E8%8C%B6%E9%A9%AC%E5%8F%A4%E9%81%93%E9%81%97%E5%9D%80_2025-01-25_02.jpg) · Kcx36 · 2025-01-25 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 太阳河森林公园 · [太阳河森林公园犀牛坪景区的林下植被](https://commons.wikimedia.org/wiki/File:%E6%99%AE%E6%B4%B1%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD%E7%8A%80%E7%89%9B%E5%9D%AA%E6%99%AF%E5%8C%BA_069.jpg) · 維基小霸王 · 拍摄日期未注明 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 建水文庙 · [建水文庙红墙间的圆门与庭树](https://commons.wikimedia.org/wiki/File:Jianshui_Confucian_Temple_-_P1360972.JPG) · User:Vmenkov · 2016-12-19 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 双龙桥 · [从岸边看双龙桥的桥阁与石拱](https://commons.wikimedia.org/wiki/File:%E5%8F%8C%E9%BE%99%E6%A1%A5_-_2025-05-04_14.jpg) · 瑞丽江的河水 · 2025-05-04 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 乡会桥站 · [乡会桥站停靠的窄轨列车](https://commons.wikimedia.org/wiki/File:%E5%BB%BA%E6%B0%B4%E5%8F%A4%E5%9F%8E%E5%B0%8F%E7%81%AB%E8%BD%A6_%E4%B9%A1%E4%BC%9A%E6%A1%A5%E7%AB%99_2025-08-14_01.jpg) · Kcx36 · 2025-08-14 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 团山村 · [团山村北寨门](https://commons.wikimedia.org/wiki/File:North_Gate_of_Tuanshan_(48685764036).jpg) · David Stanley from Nanaimo, Canada · 2019-04-28 · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- 曼听御花园 · [从水边望向曼听御花园的八角廊桥](https://commons.wikimedia.org/wiki/File:%E6%99%AF%E6%B4%AA_%E6%9B%BC%E5%90%AC%E5%85%AC%E5%9B%AD%E5%85%AB%E8%A7%92%E5%BB%8A%E6%A1%A5.jpg) · Liuxingy · 2025-01-13 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 澜沧江夜岸 · [从星光夜市望向夜里的澜沧江](https://commons.wikimedia.org/wiki/File:%E6%99%AF%E6%B4%AA_%E6%98%9F%E5%85%89%E5%A4%9C%E5%B8%82%E6%9C%9B%E5%A4%9C%E4%B9%8B%E6%BE%9C%E6%B2%A7%E6%B1%9F.jpg) · Liuxingy · 2025-01-12 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 星光夜市 · [星光夜市摊位上备好的小吃配料](https://commons.wikimedia.org/wiki/File:%E6%99%AF%E6%B4%AA_%E6%98%9F%E5%85%89%E5%A4%9C%E5%B8%82%E4%B9%8B%E5%B0%8F%E5%90%83%E9%85%8D%E6%96%99.jpg) · Liuxingy · 2025-01-12 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 火山公园 · [腾冲火山群中长满树木的火山口内壁](https://commons.wikimedia.org/wiki/File:Tengchong_Volcano_Cluster_14.jpg) · STW932 · 2022-08-09 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 热海 · [热海泉池上方升起的水汽](https://commons.wikimedia.org/wiki/File:Rehai,_Tengchong_03.jpg) · Kcx36 · 2013-08-04 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 北海湿地 · [北海湿地的暮色与水面倒影](https://commons.wikimedia.org/wiki/File:The_sunset_in_Beihai_Wetland,_Tengchong,_China.jpg) · Windmemories · 2014-01-29 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)

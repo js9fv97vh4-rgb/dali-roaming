@@ -20,12 +20,12 @@
       <li>双击这个文件夹中的 <strong>启动云南漫游.command</strong>。</li>
       <li>它会从当前文件夹启动预览，并自动在浏览器中打开。新启动服务时，请保留终端窗口。</li>
     </ol>
-    <a class="enter" id="preview-link" href="http://127.0.0.1:8765/#yunnan">预览已经启动？打开完整网站 ↗</a>
+    <a class="enter" id="preview-link" href="http://127.0.0.1:8765/#home">预览已经启动？打开完整网站 ↗</a>
     <p class="note">也可以在此文件夹的终端运行 <code>npm run open</code>。需要 Node.js 20 或更新版本，无需安装项目依赖。</p>
     <noscript><p><a href="web/index.html">通过网站服务访问时，点击这里进入网页</a></p></noscript>
   </main>
   <script>
-    document.getElementById('preview-link').href='http://127.0.0.1:8765/'+(location.hash||'#yunnan');
+    document.getElementById('preview-link').href='http://127.0.0.1:8765/'+(location.hash||'#home');
   </script>
 </body>
 </html>

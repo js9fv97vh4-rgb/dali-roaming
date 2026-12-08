@@ -1,6 +1,7 @@
 /* Preserve the original per-city keys and keep the Dali itinerary independent. */
 (() => {
   const storageKeys={erhai:'yunnan-erhai-saved-v1',lijiang:'yunnan-lijiang-saved-v1',kunming:'yunnan-kunming-saved-v1'};
+  for(const id of Object.keys(window.FIELD_GUIDE || {}))storageKeys[id]='yunnan-'+id+'-saved-v1';
   const sets=new Map();
   function restore(set,raw){
     const ids=JSON.parse(raw||'[]');

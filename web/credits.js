@@ -10,6 +10,10 @@ window.showMediaCredits = () => {
   for(const p of LIJIANG_DATA.places)add('丽江',p.name,p.photos);
   for(const photo of KUNMING_DATA.cityPhotos)add('昆明',photo.location,[photo]);
   for(const p of KUNMING_DATA.places)add('昆明',p.name,p.photos);
+  for(const station of Object.values(window.FIELD_STATIONS || {})){
+    for(const place of station.places)add(station.name,place.name,[place.photo]);
+    if(station.lightStudy)add(station.name,'飞来寺观景台',station.lightStudy);
+  }
   const filters=document.createElement('div');filters.className='credit-filters';
   function field(label){
     const wrap=document.createElement('label');wrap.textContent=label+' ';
@@ -17,7 +21,7 @@ window.showMediaCredits = () => {
   }
   const city=field('目的地'),spot=field('地点'),kind=field('影像');
   function options(select,values){select.replaceChildren(...values.map(v=>new Option(v,v)));}
-  options(city,['全部','大理','丽江','昆明']);options(kind,['全部','实拍摄影','AI生成 · 艺术演绎']);
+  options(city,['全部',...new Set(records.map(r=>r.city))]);options(kind,['全部','实拍摄影','AI生成 · 艺术演绎']);
   const output=document.createElement('div');host.append(filters,output);
   const art=document.createElement('p');art.textContent='地图中的青绿山水、页边山岚及扎染纹理由 OpenAI imagegen 辅助创作。丽江漫游主题插画由 OpenAI imagegen 于 2026 年 11 月 25 日生成。湖面灯影为模拟效果。';host.append(art);
   function show(){
