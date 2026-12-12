@@ -14,6 +14,7 @@
     "package": "node scripts/package.mjs",
     "package:pages": "node scripts/package.mjs --pages",
     "build:share": "node scripts/share-pages.mjs",
+    "test:atlas": "node scripts/atlas-test.mjs",
     "test:e2e": "node tests/roaming-browser.cjs"
   },
   "dependencies": {

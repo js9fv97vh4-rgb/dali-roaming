@@ -11,7 +11,7 @@ window.enableProvinceViewport = host => {
     svg.setAttribute('viewBox',view.join(' '));
     host.classList.toggle('is-zoomed',zoom>1);
     status.value=Math.round(zoom*100)+'%';
-    hint.textContent=zoom>1?'拖动看细节 · 方向键移动 · 全图复位':'点地名看地区';
+    hint.textContent=zoom>1?'拖动看细节 · 方向键移动 · 全图复位':'放大后可拖动地图';
     for(const button of controls)button.disabled=button.dataset.provinceZoom==='out'?zoom===1:button.dataset.provinceZoom==='in'?zoom===3:false;
   }
   function reset(){base=media.matches?[-112,0,940,960]:[-112,0,940,665];view=[...base];zoom=1;paint();}

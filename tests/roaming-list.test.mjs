@@ -48,13 +48,13 @@ test('reading progress deduplicates stories, counts 8 letters separately and ign
   const blocked=client();blocked.localStorage.setItem=()=>{throw Error('storage blocked');};
   blocked.TravelJournal.mark('river');assert(blocked.TravelJournal.progress().read.has('river'));
 });
-test('all 101 possible personal entries round-trip without writing a recipient’s bookmarks',()=>{
+test('all 133 possible personal entries round-trip without writing a recipient’s bookmarks',()=>{
   const c=client(),list=c.RoamingList,saved=c.TravelSaved;
   for(const [k,get] of Object.entries(c.places))for(const p of get())saved.toggle(k,p.id);
   for(const [k,n] of Object.entries(c.JOURNEY_COUNTS))for(let i=0;i<n;i++)saved.toggle('stories',k+'/'+i);
   saved.toggle('stories','meili/dawn');
   const items=list.collect(saved.get,c.places,{}),encoded=list.encode(items);
-  assert.equal(items.length,101);assert(encoded.length<2000);
+  assert.equal(items.length,133);assert(encoded.length<2000);
   const receiver=client(),ids=receiver.RoamingList.decode(encoded);
   const received=receiver.RoamingList.collect(city=>ids.get(city),receiver.places,{});
   assert.equal(list.encode(received),encoded);
@@ -75,7 +75,7 @@ test('shared URLs never render unchecked labels or links and omit private UI sta
 test('each static share page has crawler-visible metadata, a local cover and a fixed same-site redirect',async()=>{
   const {DaliViews,RoamingList}=client();
   const dirs=(await readdir('web/share',{withFileTypes:true})).filter(d=>d.isDirectory());
-  assert.equal(dirs.length,90);
+  assert.equal(dirs.length,130);
   for(const {name} of dirs){
     const html=await readFile('web/share/'+name+'/index.html','utf8');
     for(const key of ['title','description','url','image'])assert.match(html,new RegExp('property="og:'+key+'" content="[^"]+"'));

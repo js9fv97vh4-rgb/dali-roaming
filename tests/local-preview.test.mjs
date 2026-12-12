@@ -31,6 +31,7 @@ test('a preview is reused only if its HTML, JS, stylesheet and map data match th
   const current=async(_port,file)=>readFile(path.join(projectRoot,'web',file));
   assert.equal(await inspectPreview(8765,current),'matching');
   assert.equal(await inspectPreview(8765,async(port,file)=>file==='app.js'?Buffer.from('old project'):current(port,file)),'other');
+  assert.equal(await inspectPreview(8765,async(port,file)=>file==='atlas-north.js'?Buffer.from('old atlas'):current(port,file)),'other');
   assert.equal(await inspectPreview(8765,async()=>Buffer.from('unrelated website')),'other');
   assert.equal(await inspectPreview(8765,async()=>null),'other');
   assert.equal(await inspectPreview(8765,async()=>'unused'),'unused');

@@ -28,7 +28,7 @@ window.createProvinceAtlas = (geometry, data) => {
     return `M${start} ${y}C${bend} ${y+(side?8:-8)} ${tx+(side?42:-42)} ${ty-12} ${tx} ${ty}`;
   }
   host.classList.add('province-atlas');
-  host.innerHTML = `<svg viewBox="-112 0 940 665" role="group" tabindex="0" aria-describedby="province-map-help" aria-label="云南16个州、市分区地图；点击已开放地区的地名进入八站漫游；其他地名可阅读地理短笺">
+  host.innerHTML = `<svg viewBox="-112 0 940 665" role="group" tabindex="0" aria-describedby="province-map-help" aria-label="云南16个州、市分区地图；点区域预览，点地名进入漫游">
     ${PaperAtlas.defs('province-paper')}<defs>
       <pattern id="prefecture-grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#738c8b" stroke-opacity=".1"/></pattern>
       <clipPath id="prefecture-clip">${outline}</clipPath>
@@ -40,8 +40,7 @@ window.createProvinceAtlas = (geometry, data) => {
     <g class="province-shadow" transform="translate(0 7)" aria-hidden="true">${outline}</g>
     <g class="prefecture-base" aria-hidden="true">${outline}</g>
     <g clip-path="url(#prefecture-clip)">${regions.map((r,i) => {
-      const destination=destinations[r.id],tag=destination?'a':'g';
-      return `<${tag} class="prefecture-region" data-prefecture="${r.id}" ${destination?`href="${destination.href}" data-destination="${r.id}"`:'role="button" aria-pressed="false"'} tabindex="-1" aria-label="${destination?'进入':'查看'}${escape(r.name)}${destination?'漫游':''}"><title>${escape(r.name)}</title><path class="prefecture-area" d="${r.path}" fill="${palette[i%palette.length]}" fill-rule="evenodd"/></${tag}>`;
+      return `<g class="prefecture-region" data-prefecture="${r.id}" role="button" aria-pressed="false" tabindex="-1" aria-label="预览${escape(r.name)}"><title>${escape(r.name)}</title><path class="prefecture-area" d="${r.path}" fill="${palette[i%palette.length]}" fill-rule="evenodd"/></g>`;
     }).join('')}</g>
     <g class="province-paper-scenery" aria-hidden="true" pointer-events="none" clip-path="url(#prefecture-clip)">
       <image class="atlas-painting" href="assets/shanshui/yunnan.webp" x="60.6794" y="60.7707" width="598.6412" height="571.1405" preserveAspectRatio="none"/>
@@ -51,16 +50,27 @@ window.createProvinceAtlas = (geometry, data) => {
     </g>
     <g class="province-points" aria-hidden="true" pointer-events="none">${regions.map(r=>`<circle cx="${r.label[0]}" cy="${r.label[1]}" r="${destinations[r.id]?4.5:2}" fill="${destinations[r.id]?'#b54f32':'#a1a1aa'}" stroke="#ffffff" stroke-width="1.4"/>`).join('')}</g>
     <g class="province-leaders" aria-hidden="true" pointer-events="none">${labels.map(label=>`<g class="province-leader ${destinations[label.region.id]?'is-open':''}" data-leader="${label.region.id}"><path class="desktop-leader" d="${leader(label)}" marker-end="url(#province-pen-arrow)"/><path class="mobile-leader" d="${leader(label,true)}" marker-end="url(#province-pen-arrow)"/></g>`).join('')}</g>
-    ${labels.map(({region:r,x,y,mobileY})=> {
-      const style=`style="--label-x:${x}px;--label-y:${y}px;--mobile-y:${mobileY}px"`;
-      return destinations[r.id]
-        ? window.provinceDestinationLink(r.id,[x,y],mobileY,destinations[r.id])
-        : `<g class="prefecture-label atlas-outside-label" ${style} data-prefecture="${r.id}" role="button" tabindex="0" aria-label="查看${escape(r.name)}，地理短笺" aria-pressed="false"><rect class="prefecture-label-hit" x="-80" y="-30" width="160" height="60" rx="3"/><text text-anchor="middle" dominant-baseline="central">${escape(r.short)}</text><text class="province-status-inline" y="34" text-anchor="middle" aria-hidden="true">读短笺</text></g>`;
-    }).join('')}
+    ${labels.map(({region:r,x,y,mobileY})=>window.provinceDestinationLink(r.id,[x,y],mobileY,destinations[r.id])).join('')}
   </svg>`;
-  directory.innerHTML = regions.map(r => destinations[r.id]
-    ? `<a href="${destinations[r.id].href}" data-destination="${r.id}"><span>${escape(r.short)}</span><small>进入${escape(destinations[r.id].name)} ↗</small></a>`
-    : `<button type="button" data-prefecture="${r.id}" aria-pressed="false"><span>${escape(r.short)}</span><small>读短笺</small></button>`).join('');
+  directory.innerHTML=regions.map(r=>`<a href="${destinations[r.id].href}" data-destination="${r.id}"><span>${escape(r.short)}</span><small>进入${escape(destinations[r.id].name)} ↗</small></a>`).join('');
+  const cards=document.querySelector('.atlas-cards');
+  for(const id of Object.keys(ATLAS_VOLUMES)){
+    const station=FIELD_STATIONS[id],photo=atlasCover(station).photo;
+    const {volume,name,theme}=FIELD_GUIDE[id];
+    cards.insertAdjacentHTML('beforeend',`<a class="atlas-card" href="#${id}">
+      <div class="atlas-card-media"><img src="${escape(photo.thumb)}" alt="${escape(photo.caption)}" loading="lazy" decoding="async"><span>卷${volume}${photo.mediaType==='ai'?' · AI 演绎':''}</span></div>
+      <div class="atlas-card-body"><strong>${name}</strong><small>${escape(theme)}</small><i>进入漫游 ↗</i></div></a>`);
+  }
+  const filters=document.querySelector('.volume-filters');
+  const groups=[['全部',Object.values(destinations).map(d=>d.href.slice(1))],...ATLAS_GROUPS];
+  filters.innerHTML=groups.map(([label,ids],i)=>`<button type="button" data-group="${i}" aria-pressed="${i===0}">${label} <small>${ids.length}</small></button>`).join('');
+  filters.addEventListener('click',event=>{
+    const button=event.target.closest('[data-group]');
+    if(!button)return;
+    filters.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+    const ids=groups[button.dataset.group][1];
+    for(const card of cards.children)card.hidden=!ids.includes(card.hash.slice(1));
+  });
 
   function select(id) {
     document.getElementById("province-selection").hidden=false;
@@ -72,21 +82,21 @@ window.createProvinceAtlas = (geometry, data) => {
       button.setAttribute('aria-pressed', String(selected));
     }
     document.querySelectorAll('[data-leader]').forEach(line=>line.classList.toggle('is-selected',line.dataset.leader===id));
-    const destination=destinations[id],open=!!destination;
-    document.getElementById('province-map-help').textContent=open?'八站已开放 · 点选地名进入漫游':region.short+' · 地理短笺';
+    const destination=destinations[id];
+    document.getElementById('province-map-help').textContent=region.name+' · 预览';
+    const thumb=document.getElementById('province-thumb');
+    const cover=cards.querySelector('a[href="'+destination.href+'"] img');
+    thumb.src=cover.src;thumb.alt=cover.alt;
     const craft=crafts[id];
     craftSource.hidden=!craft;
     if(craft){craftSource.href=craft.url;craftSource.innerHTML=`<img src="assets/atlas-art/${craft.art}.webp" alt="" width="66" height="44" loading="lazy"><span>${craft.name} · 非遗资料 ↗</span>`;}
-    const topics=['大山包的冬候鸟','罗平的金色田垄','普者黑的水巷','抚仙湖的蓝','元谋的土林','凤庆的一盏滇红','芒市的树与塔','两山之间，一条江'];
-    const i=NOTE_REGIONS.indexOf(id);
     document.getElementById('province-selection-name').textContent=region.name;
-    document.getElementById('province-selection-status').textContent=open?'影像漫游':region.kind+' · 地理短笺';
-    document.getElementById('province-selection-copy').textContent=open?destination.copy:topics[i];
+    document.getElementById('province-selection-status').textContent='影像漫游';
+    document.getElementById('province-selection-copy').textContent=destination.copy;
     const enter=document.getElementById('province-enter');
-    enter.hidden=false;enter.href=open?destination.href:DaliViews.format({page:'stories',story:'notes',step:i});
-    enter.textContent=open?'进入'+destination.name+' ↗':'阅读短笺 ↗';
-    enter.setAttribute('aria-label',open?'进入'+destination.name+'漫游':'阅读'+region.short+'地理短笺');
-    document.getElementById('province-reset').hidden=open;
+    enter.href=destination.href;enter.textContent='进入'+destination.name+' ↗';
+    enter.setAttribute('aria-label','进入'+destination.name+'漫游');
+    document.getElementById('province-reset').hidden=false;
     const panel=document.getElementById('province-selection');
     panel.classList.remove('is-unopened');
     const bounds=panel.getBoundingClientRect();
@@ -107,7 +117,7 @@ window.createProvinceAtlas = (geometry, data) => {
     document.getElementById('province-selection').hidden=true;
     document.querySelectorAll('[data-prefecture].is-selected,[data-leader].is-selected').forEach(el=>{el.classList.remove('is-selected');if(el.hasAttribute('aria-pressed'))el.setAttribute('aria-pressed','false');});
     host.querySelector('svg').focus({preventScroll:true});
-    document.getElementById('province-map-help').textContent='点地名看地区';
+    document.getElementById('province-map-help').textContent='放大后可拖动地图';
   });
   host.addEventListener('keydown',e=>{const b=e.target.closest('[role="button"]');if(b&&['Enter',' '].includes(e.key)){e.preventDefault();select(b.dataset.prefecture);}});
   const craftSource=document.getElementById('province-craft-source');

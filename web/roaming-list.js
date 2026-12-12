@@ -4,7 +4,13 @@ window.RoamingList=(()=>{
   function decode(raw){
     const ids=new Map();
     if(!raw||raw.length>4096)return ids;
-    for(const token of raw.split('~')){
+    // In large lists only, group identifiers by destination to avoid repeating the city key.
+    const tokens=raw.startsWith('!')?raw.slice(1).split('~').flatMap(group=>{
+      const [city,ids,extra]=group.split(':');
+      if(!ids||extra!==undefined||(!cityIds.includes(city)&&city!=='stories'))return [];
+      return ids.split(',').map(id=>city+'.'+id);
+    }):raw.split('~');
+    for(const token of tokens){
       const match=/^([a-z]+)\.([a-z0-9-]+(?:\/[a-z0-9]+)?)$/.exec(token);
       if(!match)continue;
       const [,city,id]=match;
@@ -14,7 +20,16 @@ window.RoamingList=(()=>{
     }
     return ids;
   }
-  function encode(items){return items.map(item=>item.city+'.'+item.id).join('~');}
+  function encode(items){
+    const simple=items.map(item=>item.city+'.'+item.id).join('~');
+    if(simple.length<=1700)return simple;
+    const groups=new Map();
+    for(const {city,id} of items){
+      if(!groups.has(city))groups.set(city,[]);
+      groups.get(city).push(id);
+    }
+    return '!'+[...groups].map(([city,ids])=>city+':'+ids.join(',')).join('~');
+  }
   function collect(get,places,names){
     const items=[];
     for(const city of cityIds){

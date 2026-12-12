@@ -54,10 +54,10 @@ test('sunrise can be bookmarked separately and never replaces the Feilai gallery
   assert.equal(blue.width*sun.height,sun.width*blue.height);
 });
 
-test('eight field letters complement the eight atlas destinations without gaps or duplicates',()=>{
+test('eight field letters link to their corresponding atlas destinations',()=>{
   const regions=new Set(['kunming','lijiang','dali',...Object.values(scope.FIELD_GUIDE).map(s=>s.region)]);
   for(const s of books.notes.steps){
-    assert.ok(!regions.has(s.region));regions.add(s.region);
+    assert.ok(regions.has(s.region));assert.equal(s.target,"#"+s.region);
     const area=scope.DALI_PREFECTURES.regions.find(r=>r.id===s.region);
     assert.ok(area.name.includes(s.label));
     assert.ok(art.chart(s.region).includes(area.name));

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>云南漫游 · 双视口验收</title>
+<style>
+body{font:15px/1.6 system-ui;margin:12px;color:#254338}pre{white-space:pre-wrap;margin:0;max-height:160px;overflow:auto}
+button{padding:9px}iframe{display:block;border:0}main{overflow:auto}
+</style>
+<h1>十六州市 · 浏览器验收</h1>
+<button id="run">运行手机和桌面检查</button> <output id="status">仅在独立本机测试服务中运行</output>
+<pre></pre><main></main>
+<script type="module">
+const run=document.querySelector('button'),status=document.querySelector('output'),log=document.querySelector('pre');
+const assert=(ok,text)=>{if(!ok)throw Error(text)};
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const until=async(fn,msg)=>{
+  const start=performance.now();
+  while(!fn()){if(performance.now()-start>6000)throw Error(msg);await delay(24);}
+};
+const write=line=>{log.textContent+=line+'\n';log.scrollTop=log.scrollHeight;};
+async function check(width,height,part){
+  const frame=document.createElement('iframe');
+  frame.width=width;frame.height=height;frame.title='验收视口';
+  frame.src='../web/#yunnan';
+  document.querySelector('main').replaceChildren(frame);
+  const w=frame.contentWindow,q=s=>frame.contentDocument.querySelector(s);
+  const all=s=>[...frame.contentDocument.querySelectorAll(s)];
+  const shown=s=>q(s)?.getClientRects().length;
+  const click=s=>{const el=q(s);assert(el&&shown(s)&&!el.disabled,'无法点击 '+s);if(typeof el.click==='function')el.click();
+    else el.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true,view:w}));
+  };
+  const ready=async s=>{
+    await until(()=>shown(s),w.location.hash+' 等待 '+s);
+    await delay(45);
+    const d=frame.contentDocument.documentElement;
+    assert(d.scrollWidth<=width+1,w.location.hash+' 页面宽度 '+d.scrollWidth);
+    assert(!shown('#edition-retry'),'页面资源失败');
+  };
+  const errors=[];
+  await ready('#province-map svg');
+  w.addEventListener('error',e=>{if(e.message||e.target?.src?.startsWith(location.origin))errors.push(e.message||e.target.src);},true);
+  w.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+  assert(all('#province-map .province-destination').length===16,'地图地名');
+  const links=all('.atlas-card').map(a=>a.getAttribute('href'));
+  assert(new Set(links).size===16,'画卷数量');
+  if(part===0){
+    click('#dest-menu-toggle');await ready('#dest-menu-panel');
+    assert(all('[data-dest-link]').length===16,'菜单');
+    const rect=q('#dest-menu-panel').getBoundingClientRect();
+    assert(rect.left>=-1&&rect.right<=width+1&&rect.bottom<=height+1,'菜单超界 '+JSON.stringify(rect));
+    click('#dest-menu-toggle');
+    for(const b of all('.volume-filters button')){
+      b.click();assert(all('.atlas-card:not([hidden])').length===Number(b.querySelector('small').textContent),'筛选');
+    }
+    click('[data-group="0"]');
+    for(const region of all('.prefecture-region')){
+      region.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+      assert(shown('#province-selection')&&links.includes(q('#province-enter').hash),'省图预览');
+    }
+    click('#province-reset');
+    for(const img of all('.atlas-card img')){img.loading='eager';await img.decode();}
+    write(width+'px · 菜单、16 个预览与筛选通过');
+  }
+  // Start a fresh browsing context per batch to keep rapid history updates below browser limits.
+  for(const link of [links.slice(0,8),links.slice(8,12),links.slice(12)][part]){
+    const id=link.slice(1),scope=link+'-page ',lab=scope+'.atlas-lab ';
+    status.textContent=width+'px · '+id;
+    click('#province-map a[href="'+link+'"]');
+    if(!shown(link+'-page'))await until(()=>shown(link+'-page'),link);
+    if(links.indexOf(link)<8){
+      await ready(({erhai:'#lake-svg',kunming:'.km-pin',lijiang:'#lj-map .paper-spot'})[id]||scope+'.fx-hero');
+    }else{
+      await ready(lab+'button');
+      await q(scope+'.fx-hero > img').decode();
+      click(scope+'.fx-hero .fx-btn-primary');await until(()=>w.location.hash.endsWith('view=explore'),'专属互动跳转');
+      await delay(70);
+      const stage=q(scope+'.atlas-lab');
+      assert(stage.scrollWidth<=stage.clientWidth+1,link+' 模块超宽 '+stage.scrollWidth);
+      if(id==='nujiang'){
+        for(const b of all(lab+'button')){b.click();await delay(55);assert(b.getAttribute('aria-pressed')==='true','怒江 '+b.textContent);}
+      }else if(id==='yuxi'){
+        click(lab+'.an-stops button:last-child');
+        assert(q(lab+'output').textContent.includes('158.9'),'湖深');
+        click(lab+'nav button:last-child');assert(shown(lab+'.an-past'),'化石页');
+      }else if(id==='dehong'){
+        click(lab+'.ys-film [data-ys-step="1"]');click(lab+'.ys-lens');assert(shown(lab+'.ys-glass'),'德宏放大镜');
+      }else if(id==='lincang'){
+        click(lab+'.ys-steps [data-ys-step="3"]');click(lab+'.ys-advance');assert(shown(lab+'.ys-poured'),'临沧开汤');
+      }else{
+        for(const b of all(lab+'.lf-buttons button')){b.click();assert(b.getAttribute('aria-pressed')==='true',id+' 阶段切换');}
+        const range=q(lab+'input');if(range){range.value='35';range.dispatchEvent(new w.Event('input'));assert(range.getAttribute('aria-valuetext'),'滑杆');}
+      }
+      const paths=all(scope+'.field-card').map(a=>a.hash);
+      assert(paths.length===4,'章节数量');
+      for(const path of paths){
+        w.location.hash=path;
+        await ready(scope+'[data-field-save]');
+        await until(()=>q(scope+'.field-tab.is-active')?.hash===path,path+' 章节');
+        const img=q(scope+'.field-enlarge img');await img.decode();
+        click(scope+'[data-field-save]');
+        assert(q(scope+'[data-field-save]').getAttribute('aria-pressed')==='true','收藏');
+        click('#saved-button');await ready('#saved-dialog .saved-item button');
+        assert(all('.saved-item a').some(a=>a.hash===path),'收藏链接 '+path);
+        click('#saved-dialog .saved-item button');click('#saved-close');
+        await until(()=>!shown('#saved-dialog')&&w.location.hash===path,'移除收藏');
+        click(scope+'a.field-enlarge');await ready('#field-viewer[open] img');
+        await q('#field-viewer img').decode();click('#field-viewer [data-close-plate]');
+        await until(()=>!shown('#field-viewer')&&w.location.hash===path,'全幅返回');
+      }
+    }
+    w.location.hash='#yunnan';await ready('#province-map svg');
+  }
+  assert(!errors.length,errors.join(' | '));
+  if(part<2)return;
+  status.textContent=width+'px · 地理短笺';
+  write(width+'px · 16 站、8 组互动、32 个图册与收藏通过');
+  click('[data-page-link="stories"]');await ready('.jr-issue');
+  click('.jr-post');await ready('.jr-notes');
+  for(let i=0;i<8;i++){
+    click('[data-pick="'+i+'"]');
+    const link=q('.jr-deeper').hash;
+    assert(links.slice(8).includes(link),'短笺目标');
+    click('.jr-deeper');await ready(link+'-page .atlas-return');click(link+'-page .atlas-return');
+    await ready('.jr-notes [data-pick="'+i+'"][aria-pressed=true]');
+  }
+  assert(!errors.length,errors.join(' | '));write(width+'px · 八封短笺双向跳转通过，未发现脚本异常');
+}
+run.disabled=location.hostname!=='127.0.0.1'||location.port!=='18768';
+run.onclick=async()=>{
+  run.disabled=true;log.textContent='';
+  try{for(const size of [[375,812],[1440,900]])for(let part=0;part<3;part++)await check(...size,part);status.textContent='全部通过';}
+  catch(e){status.textContent='失败 · '+status.textContent;write(e.stack||String(e));}
+  finally{run.disabled=false;}
+};
+</script>
+</html>

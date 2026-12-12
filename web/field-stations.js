@@ -1,4 +1,4 @@
-/* Unified Ink Expedition (①+④ 水墨大片) editorial system for the 5 Field Stations. */
+/* Unified Ink Expedition (①+④ 水墨大片) editorial system for regional stations. */
 (() => {
   const escape = value => String(value).replace(/[&<>"']/g, char =>
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
@@ -72,6 +72,7 @@
 
   const feature={puer:'coffee',jianshui:'rail',jinghong:'river',tengchong:'earth',meili:'dawn'};
   function featureLink(page,place){
+    if(FIELD_GUIDE[page].module)return '#'+page+'?view=explore';
     if(page==='meili')return '#meili?view=dawn';
     const chapters={
       jianshui:['shuanglong','xianghuiqiao','tuanshan'],
@@ -81,7 +82,7 @@
     const step=chapters[page]?.indexOf(place);
     return DaliViews.format({page:'stories',story:feature[page],step});
   }
-  const featureName=page=>page==='meili'?'等一场日照金山':JOURNEY_NAMES[feature[page]];
+  const featureName=page=>FIELD_GUIDE[page].experience||(page==='meili'?'等一场日照金山':JOURNEY_NAMES[feature[page]]);
   const dawn = [['blue','蓝调','山谷仍沉在冷蓝阴影里'],['','初照','第一缕暖光落上雪脊'],['sun','明亮','晨光铺满群峰与白塔']];
 
   function image(photo, small=false) {
@@ -136,7 +137,12 @@
   }
 
   function moreJourneysBand(currentPage) {
-    const list = crossJourneys.filter(j => j.page !== currentPage).slice(0, 4);
+    const order=Object.keys(ATLAS_VOLUMES),index=order.indexOf(currentPage);
+    const onward=order.slice(index+1).concat(order.slice(0,index+1)).filter(id=>id!==currentPage).slice(0,2).map(id=>{
+      const p=atlasCover(FIELD_STATIONS[id]),guide=FIELD_GUIDE[id];
+      return {page:id,vol:'卷'+guide.volume+' · '+guide.name,name:p.name,img:p.photo.thumb};
+    });
+    const list = [...onward,...crossJourneys.filter(j => j.page !== currentPage).slice(0,2)];
     return `<section class="fx-strip" aria-label="更多远行目的地">
       <div class="fx-strip-inner">
         <h2>更多远行<span>MORE JOURNEYS</span></h2>
@@ -170,7 +176,7 @@
           <div class="fx-hero-actions">
             <a class="fx-btn fx-btn-primary" href="${featureLink(page)}">${featureName(page)} ↗</a>
             ${page==='meili'?'':'<button type="button" class="fx-btn" data-scroll-stage>展开全卷 ↓</button>'}
-            <a class="fx-btn" href="${url(page, leadPlace.id)}">走近${escape(leadPlace.name)} ↗</a>
+            ${FIELD_GUIDE[page].module?'':`<a class="fx-btn" href="${url(page, leadPlace.id)}">走近${escape(leadPlace.name)} ↗</a>`}
           </div>
         </div>
       </div>
@@ -379,6 +385,26 @@
 
   function overviewMarkup(page, station) {
     if (page === 'meili') return meiliOverviewMarkup(station);
+    const guide=FIELD_GUIDE[page];
+    if(guide.module){
+      const head=atlasCover(station),i=NOTE_REGIONS.indexOf(page);
+      const meta={vtitle:guide.vtitle,seal:guide.name+'<br>漫游',subtitle:station.lead,
+        vol:'卷'+guide.volume+' · '+guide.name+'　/　'+station.en,
+        stats:[['肆','漫游章节'],[guide.name,guide.theme],['短笺',JOURNEY_STEPS.notes[i]+'风物']]};
+      return `<div class="fx-expedition atlas-expedition">
+        ${heroSection(page,station,meta,head)}
+        <div class="atlas-lab" data-lab="${page}" tabindex="-1"></div>
+        <div class="field-wrap fx-body">
+          <section class="field-section" aria-labelledby="field-grid-title-${page}">
+            <div class="field-section-head">
+              <div><small>CHAPTERS　/　${escape(station.en)}</small><h2 id="field-grid-title-${page}">${guide.name}四景</h2></div>
+              <a class="atlas-return" href="${DaliViews.format({page:'stories',story:'notes',step:i})}">读${guide.name}地理短笺 ↗</a>
+            </div>
+            <div class="field-grid" data-count="4">${station.places.map((p,n)=>cardMarkup(page,p,n)).join('')}</div>
+          </section>
+          <footer class="field-foot"><p>${escape(station.geo)}</p><a href="#yunnan">返回云南地图 ↗</a></footer>
+        </div>${moreJourneysBand(page)}</div>`;
+    }
     const meta = stationMeta[page] || {
       vol: station.name, vtitle: station.name, seal: station.name, subtitle: station.geo,
       lead: station.places[0].id, stats: [[String(station.places.length), '漫游章节']]
@@ -438,11 +464,25 @@
     </div>`;
   }
 
+  let lab;
+  function releaseLab(){lab?.abort();lab=null;}
   function paint(page, station, place, light) {
+    releaseLab();
     const host = section(page);
     if (!place) {
       host.innerHTML = overviewMarkup(page, station);
       bindOverviewActions(host, page, station);
+      const target=host.querySelector('[data-lab]');
+      if(target){
+        lab=new AbortController();
+        const mount={landforms:window.mountLandforms,north:window.mountNorth,south:window.mountSouth}[FIELD_GUIDE[page].module];
+        mount(target,page,station,lab.signal);
+        host.querySelector('.fx-btn-primary').addEventListener('click',e=>{
+          if(DaliViews.parse(location.hash).explore&&!e.ctrlKey&&!e.metaKey){
+            e.preventDefault();target.scrollIntoView({block:'start'});
+          }
+        });
+      }
       return;
     }
 
@@ -533,6 +573,7 @@
   let unmountDawn = () => {};
 
   window.addEventListener('hashchange', () => {
+    if(lab&&DaliViews.parse(location.hash).page!==activePage){releaseLab();activePage='';}
     if (activePage === 'meili' && DaliViews.parse(location.hash).page !== 'meili') {
       unmountDawn();
       activePage = '';
@@ -541,7 +582,7 @@
 
   function sync() {
     const view = DaliViews.parse(location.hash), station = window.FIELD_STATIONS[view.page];
-    if (!station) { unmountDawn(); activePage = ''; activeSpot = ''; if (viewer.open) viewer.close(); return; }
+    if (!station) { releaseLab();unmountDawn(); activePage = ''; activeSpot = ''; if (viewer.open) viewer.close(); return; }
     const place = station.places.find(p => p.id === view.spot);
     const light = view.light || '';
     const changed = activePage !== view.page || activeSpot !== (place?.id || '') || activeLight !== light;
@@ -567,6 +608,11 @@
       }
     }
 
+    if(view.explore&&!document.querySelector('dialog[open]')&&!location.hash.includes('saved=')){
+      const target=section(activePage).querySelector('[data-lab]');
+      target?.scrollIntoView({block:'start',behavior:'instant'});
+      target?.focus({preventScroll:true});
+    }
     if(view.page==='meili'&&!place){
       const host=section('meili'),back=host.querySelector('.fx-hero-back');
       const fromStories=view.dawn&&view.from==='stories';

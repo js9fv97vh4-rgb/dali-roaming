@@ -20,10 +20,11 @@
     if (base === 'home' || base === '') return {page:'home',culture:false};
     if (Object.hasOwn(globalThis.FIELD_GUIDE || {},base)){
       const view={page:base,culture:false};
-      const place=globalThis.FIELD_STATIONS?.[base].places.find(p=>p.id===params.get('spot'));
+      const place=globalThis.FIELD_STATIONS?.[base]?.places.find(p=>p.id===params.get('spot'));
       if(place)view.spot=place.id;
       if(base==='meili'&&place?.id==='feilai'&&['blue','sun'].includes(params.get('light')))view.light=params.get('light');
       if(params.get('view')==='credits')view.modal='credits';
+      else if(!place&&FIELD_GUIDE[base].module&&params.get('view')==='explore')view.explore=true;
       else if(base==='meili'&&!place&&params.get('view')==='dawn'){
         view.dawn=true;
         if(params.get('from')==='stories')view.from='stories';
@@ -79,6 +80,7 @@
     if(view.page==='meili'&&view.dawn)return '#meili?view=dawn'+(view.from==='stories'?'&from=stories':'');
     if(Object.hasOwn(globalThis.FIELD_GUIDE || {},view.page)){
       if(view.spot)params.set('spot',view.spot);
+      if(view.explore&&!view.spot&&FIELD_GUIDE[view.page].module)params.set('view','explore');
       if(view.light)params.set('light',view.light);
       if(['plate','credits'].includes(view.modal))params.set('view',view.modal);
       return '#'+view.page+(params.size?'?'+params:'');

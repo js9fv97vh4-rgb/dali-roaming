@@ -1,0 +1,89 @@
+/* Field studies share the station's print margin. The illustrations use a 9:5 plate. */
+.lf-study {
+  max-width:1320px;
+  margin:auto;
+  padding:clamp(32px,4.5vw,60px) clamp(14px,4.5vw,56px) 0;
+  --lf-ink:#213d39;
+  --lf-gold:#efd5a1;
+}
+.lf-chuxiong{--lf-ink:#4a3026}
+.lf-qujing{--lf-ink:#323e27;--lf-gold:#f5db76}
+.lf-zhaotong{--lf-ink:#233844}
+.lf-study :where(h2,h3,p){margin:0}
+.lf-study>header,.lf-study>footer {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px 18px;
+}
+.lf-study>header {margin-bottom:18px}
+.lf-study small {color:var(--accent);font:600 11px/1.7 var(--font-sans);letter-spacing:.15em}
+.lf-study h2{font:500 clamp(26px,3vw,42px)/1.3 var(--font-serif);letter-spacing:.065em;margin-top:5px}
+.lf-study>header p{font:400 14px/1.75 var(--font-sans);color:var(--ink-soft)}
+.lf-spread {
+  display:grid;
+  grid-template-columns:minmax(0,1.75fr) minmax(324px,1fr);
+  background:var(--lf-ink);
+  color:#fdfaf2;
+}
+.lf-plate{display:grid;align-items:center;min-width:0;position:relative}
+.lf-plate svg{display:block;width:100%;height:auto}
+.lf-editor {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(16px,2vw,34px);
+}
+.lf-buttons{display:flex;gap:3px}
+.lf-buttons button{
+  position:relative;
+  padding:4px 0;
+  flex:1;
+  min-width:0;
+  min-height:44px;
+  border:0;
+  border-bottom:1px solid #ffffff59;
+  color:inherit;
+  background:transparent;
+  font:500 14px/1.6 var(--font-sans);
+  white-space:nowrap;
+}
+.lf-buttons button:hover{background:#fff1}
+.lf-buttons button[aria-pressed=true]{color:var(--lf-gold);background:#fff1;border-color:var(--lf-gold);box-shadow:inset 0 -2px var(--lf-gold)}
+.lf-buttons button:focus-visible{outline:2px solid var(--lf-gold);outline-offset:-2px}
+.lf-editor input{accent-color:var(--lf-gold);margin:0;width:100%;height:44px;cursor:ew-resize}
+.lf-editor input:focus-visible{outline:2px solid var(--lf-gold)}
+.lf-copy{margin-top:clamp(18px,2.2vw,36px);min-height:185px}
+.lf-zhaotong .lf-copy{min-height:245px}
+.lf-editor .lf-count{font:500 12px/1.6 var(--font-sans);letter-spacing:.11em;color:var(--lf-gold)}
+.lf-copy h3{font:500 clamp(21px,1.9vw,30px)/1.5 var(--font-serif);letter-spacing:.045em;margin:6px 0 10px}
+.lf-copy p{font:400 15px/1.9 var(--font-serif);color:#f5f2e9}
+.lf-copy .lf-tip{font:400 13px/1.75 var(--font-sans);color:var(--lf-gold);border-top:1px solid #ffffff42;padding-top:12px;margin-top:14px}
+.lf-study>footer,.lf-credit {font:400 12px/1.7 var(--font-sans);color:var(--ink-soft);padding:13px 0;border-bottom:1px solid var(--rule)}
+.lf-study>footer span{display:flex;flex-wrap:wrap;gap:8px 16px}
+.lf-study a{text-decoration:underline;text-underline-offset:4px}
+.lf-study a:hover{color:var(--accent)}
+.lf-credit{overflow-wrap:anywhere}
+.lf-credit summary{cursor:pointer}
+.lf-credit div{margin-top:8px}
+.lf-diptych{position:relative;width:100%;aspect-ratio:9/5;overflow:hidden}
+.lf-diptych img,.lf-diptych input{position:absolute;inset:0;margin:0;width:100%;height:100%;object-fit:cover}
+.lf-diptych img+img{clip-path:inset(0 calc(100% - var(--lf-share)) 0 0)}
+.lf-diptych input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.lf-diptych:focus-within{outline:3px solid var(--lf-gold);outline-offset:-4px}
+.lf-join{position:absolute;top:0;bottom:0;left:var(--lf-share);width:2px;background:#fff;box-shadow:0 0 6px #0008;pointer-events:none}
+.lf-join b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fcf6e9;color:#14231f;width:46px;height:46px;border-radius:50%;text-align:center;font:500 20px/46px var(--font-sans);white-space:nowrap;box-shadow:0 0 14px #0003}
+@media(max-width:970px){
+  .lf-spread{grid-template-columns:minmax(0,1fr)}
+  .lf-copy,.lf-zhaotong .lf-copy{min-height:0;margin-top:16px}
+  .lf-copy p{line-height:1.75}
+  .lf-editor{padding:8px clamp(14px,4vw,36px) 22px}
+  .lf-study>footer{align-items:start;gap:6px}
+}
+@media(max-width:390px){
+  .lf-buttons button{font-size:13px}
+  .lf-copy h3{margin:3px 0 6px}
+  .lf-study small{letter-spacing:.1em}
+}

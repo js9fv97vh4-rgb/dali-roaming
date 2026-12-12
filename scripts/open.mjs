@@ -6,7 +6,9 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 
 export const projectRoot=fileURLToPath(new URL('../',import.meta.url));
 const identityFiles=['index.html','app.js','edition-shell.js','edition.css','prefecture-data.js','province-atlas.js',
-  'journeys.js','journeys.css','journey-entry.css','travel-journal.js','roaming-list.js','ambience.js','field-stations.js','view-routes.js'];
+  'journeys.js','journeys.css','journey-entry.css','travel-journal.js','roaming-list.js','ambience.js','field-stations.js','view-routes.js',
+  'field-data.js','field-guide.js','field-stations.css','province-viewport.js',
+  ...['north','landforms','south'].flatMap(name=>['js','css'].map(ext=>'atlas-'+name+'.'+ext))];
 
 function request(port,file){
   return new Promise(resolve=>{

@@ -1,8 +1,8 @@
 # 云南漫游
 
-从云南地图出发，走进不同目的地的山水与地方生活。本地版本开放大理、丽江、昆明、普洱、建水、景洪、腾冲与梅里雪山；线上内容以最近一次发布为准。
+沿着山脉、江河和古道，走进云南十六州市。省图和顶栏都可以进入全部目的地，也可以在「十六卷山河」按四个片区筛选。
 
-从《繁花》画卷选择一处风景，也可以点「主题漫游」进入互动目录。云南地图中，朱红地名通往八站影像漫游，青墨地名可展开八篇地理短笺。
+从《繁花》画卷选择一处风景，也可以点「主题漫游」进入互动目录。在地图上点区域预览，点地名直达。八封地理短笺保留原有链接，每封可继续深入相应州市。
 
 ## 主题漫游
 
@@ -38,7 +38,7 @@
 
 本地新增：地图加载时先显示约 90 KB 的真实三维预览图，配合分阶段进度与剩余时间估算；机场、高铁站和自驾入口加入程序生成的立体示意模型。只有进入洱海时才加载三维引擎。
 
-- 云南 16 州市分区地图，含八站影像漫游和八篇地理短笺。
+- 云南 16 州市分区地图，含十六站影像漫游和八封地理短笺。
 - 苍山洱海 3D 地形地图：拖动旋转、缩放、四种预设视角，完整衔接全景照片和渔灯夜色。
 - 机场、大理站、自驾示例入口；海西、海东与全部景点筛选。
 - 15 处景点、全景照片地图、主图艺术字、多图相册与完整照片查看。
@@ -160,6 +160,19 @@ GitHub Pages 仅发布静态页面；`worker/` 不会执行，也不是独立的
 景点相册现区分实拍与 AI 艺术演绎。详情及删留清单见 [影像更新记录](docs/IMAGE_REVIEW_2026-11-02.md)，当前作者、许可与生成资料见 [影像来源](THIRD_PARTY_NOTICES.md)。
 
 2026-11-03：修复站长原片展示与手机相册，更新云杉坪AI影像；详见 [修复记录](docs/PHOTO_FIXES_2026-11-03.md)。
+
+## 新增八卷
+
+每卷提供四处风物、一组互动和一封可往返阅读的地理短笺。32 张实拍原作的来源及许可见站内署名与 THIRD_PARTY_NOTICES.md。山形、湖深、地貌和工艺插图用于解释概念，部分照片记录了较早的建设阶段。
+
+| 片区 | 互动入口 |
+| --- | --- |
+| 滇中 | [玉溪测深尺](https://js9fv97vh4-rgb.github.io/dali-roaming/web/#yuxi?view=explore)、[楚雄土林](https://js9fv97vh4-rgb.github.io/dali-roaming/web/#chuxiong?view=explore) |
+| 滇西北 | [怒江海拔画卷](https://js9fv97vh4-rgb.github.io/dali-roaming/web/#nujiang?view=explore) |
+| 滇西南 | [德宏观察镜](https://js9fv97vh4-rgb.github.io/dali-roaming/web/#dehong?view=explore)、[临沧滇红制作](https://js9fv97vh4-rgb.github.io/dali-roaming/web/#lincang?view=explore) |
+| 滇东与东南 | [昭通候鸟月历](https://js9fv97vh4-rgb.github.io/dali-roaming/web/#zhaotong?view=explore)、[曲靖花田物候](https://js9fv97vh4-rgb.github.io/dali-roaming/web/#qujing?view=explore)、[文山远近对照](https://js9fv97vh4-rgb.github.io/dali-roaming/web/#wenshan?view=explore) |
+
+运行 `npm run test:atlas`，打开终端显示的本机地址，点击「运行手机和桌面检查」。脚本在独立端口 18768 中以 375 和 1440 像素宽度验证分区、地图跳转、互动、收藏、全幅看图与短笺往返。使用 Ctrl+C 关闭测试服务。
 
 ## 五站地方漫游
 

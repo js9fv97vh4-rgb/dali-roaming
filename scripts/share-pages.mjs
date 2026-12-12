@@ -16,14 +16,14 @@ function add(hash,title,description,src){
   pages.set(slug,{hash,title:title+' · 云南漫游',description,src});
 }
 const cover='assets/fanhua-cover.webp';
-add('#home','繁花','从一幅花街长卷出发，穿过八座目的地，翻开十七篇云南故事。',cover);
+add('#home','繁花','从一幅花街长卷出发，走遍十六州市，翻开十七篇云南故事。',cover);
 add('#yunnan','云南地图','从十六个州市中找到下一站，走入洱海、古城、茶山和雪峰。','assets/atlas-art/mountain.webp');
 add('#stories','主题漫游','搭建水米轨，手冲普洱咖啡，沿着澜沧江走过一天。六站体验、三篇跨城随笔、八封地理短笺。',books.rail.cover.src);
 add('#stories?list=','云南漫游单','打开这份旅行收藏，一起读故事、逛云南。喜欢的地点和章节可以加入自己的漫游单。',cover);
 add('#meili?view=dawn&from=stories','梅里雪山 · 等一场日照金山','在光影模拟里拨开山谷的云雾，再对照同一天的雪峰实拍。','assets/field-notes/peaks.webp');
 for(const book of Object.values(books)){
   if(book.id==='notes'){
-    book.steps.forEach((step,i)=>add(DaliViews.format({page:'stories',story:'notes',step:i}),step.label+' · '+step.title,step.body,'assets/atlas-art/mountain.webp'));
+    book.steps.forEach((step,i)=>add(DaliViews.format({page:'stories',story:'notes',step:i}),step.label+' · '+step.title,step.body,scope.atlasCover(FIELD_STATIONS[step.region]).photo.src));
   }else add('#stories?story='+book.id,book.name,book.line,book.cover.src);
 }
 const stations={
@@ -36,6 +36,7 @@ const heroes={erhai:'assets/shuanglang-blue-lake.webp',lijiang:'assets/ai-202611
   puer:'assets/field-notes/wengji.webp',jianshui:'assets/field-notes/shuanglong.webp',jinghong:books.river.cover.src,
   tengchong:books.earth.cover.src,meili:'assets/field-notes/first-light.webp'};
 for(const [id,station] of Object.entries(stations)){
+  heroes[id]??=scope.atlasCover(station).photo.src;
   add('#'+id,station.name,station.lead,heroes[id]);
   for(const p of station.places){
     const photos=p.photo?[p.photo]:p.photos||scope.DALI_GALLERIES[p.id]||[];

@@ -224,7 +224,12 @@ body[data-page] .site-header .brand-symbol {
   top: calc(100% + 10px);
   left: 50%;
   transform: translateX(-50%);
-  width: min(500px, calc(100vw - 24px));
+  width: min(760px, calc(100vw - 24px));
+  translate: var(--dest-offset,0px) 0;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: calc(100dvh - 108px);
   padding: 16px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--rule);
@@ -259,6 +264,10 @@ body[data-page] .site-header .brand-symbol {
   gap: 8px;
 }
 
+.dest-menu-grid h3{display:flex;justify-content:space-between;align-items:center;color:#913d27;font:600 15px/1.6 var(--font-serif);margin:0 5px 8px}
+.dest-menu-grid h3 span{font:italic 13px Georgia;color:#806d55}
+.dest-menu-grid a+a{margin-top:5px}
+.dest-menu-grid section{min-width:0}
 .dest-menu-grid a {
   display: grid;
   gap: 3px;
@@ -1163,6 +1172,10 @@ body.flat-atlas .lake-water { fill: url(#lake-fill); stroke: #1e5270; stroke-wid
 .km-tea-cover .km-photo-origin { left: 10px; right: auto; bottom: 10px; top: auto; }
 .city-tickets [data-city-note="arrival"] img { object-position: 63% 54%; }
 .lj-chapters.lj-theme-guide { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr); align-items: center; gap: clamp(16px, 3vw, 44px); }
+@media (max-width: 960px) {
+  .lj-chapters.lj-theme-guide { grid-template-columns: minmax(0, 1fr); }
+  .lj-theme-guide .lj-route-options { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+}
 .lj-theme-intro h2 { text-wrap: balance; }
 .lj-theme-guide .lj-route strong { white-space: nowrap; }
 .lj-theme-intro img { display: block; width: 100%; max-width: 240px; height: auto; }
@@ -1221,7 +1234,10 @@ body.flat-atlas .lake-water { fill: url(#lake-fill); stroke: #1e5270; stroke-wid
     transform: none;
     width: min(360px, calc(100vw - 24px));
   }
-  .dest-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dest-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr));gap:16px 9px }
+  .dest-menu-grid a {padding:7px}
+  .dest-menu-grid strong{font-size:14px}
+  .dest-menu-grid small{font-size:11px}
   .night-cover .night-film { height: 260px; grid-template-columns: 1.25fr 1fr; }
   .night-cover .night-caption { padding: 17px; align-items: start; flex-wrap: wrap; }
   .night-caption p { font-size: 13px; }
@@ -2053,3 +2069,16 @@ body[data-page="kunming"],
 
 
 
+
+.volume-filters{display:flex;flex-wrap:wrap;gap:6px 18px;margin:2px 0 22px}
+.volume-filters button{font:500 15px var(--font-serif);padding:10px 2px;background:none;color:var(--ink-soft);border:none;border-bottom:2px solid transparent;cursor:pointer}
+.volume-filters small{font:12px Georgia;color:inherit}
+.volume-filters button[aria-pressed=true],.volume-filters button:hover{color:var(--accent);border-color:currentColor}
+#province-thumb{object-fit:cover;flex:none}
+#province-map .prefecture-region{cursor:pointer}
+#province-map .prefecture-region.is-selected path{fill:#cd7451}
+@media(max-width:600px){
+  .volume-filters{gap:3px 14px}
+  .volume-filters button{font-size:14px}
+  #province-selection #province-thumb{width:100%;height:128px}
+}

@@ -74,7 +74,7 @@ window.JourneyBook=(()=>{
     ['芒市的树与塔','在芒市看树包塔，从塔尖往下找，树根与砖石交织。树在生长，塔也在场，时间在这里留下两种纹理。','https://www.ynxc.gov.cn/html/2025/whxdfocus_0416/3022933.html'],
     ['两山之间，一条江','高黎贡山和碧罗雪山之间，怒江奔流而下。在省图上找一找这片狭长的地域，想象站在谷底朝上望去，天空会剩多宽。','https://www.eco.gov.cn/news_info/40495.html']
   ];
-  books.notes={city:'云南十六州市',tag:'FIELD LETTERS',line:'在省图上，找到另八片山水。',steps:notes.map(([title,body,reference],i)=>({title,body,reference,target:'#yunnan',stamp:JOURNEY_STEPS.notes[i],region:NOTE_REGIONS[i]}))};
+  books.notes={city:'云南十六州市',tag:'FIELD LETTERS',line:'在省图上，找到另八片山水。',steps:notes.map(([title,body,reference],i)=>({title,body,reference,target:'#'+NOTE_REGIONS[i],stamp:JOURNEY_STEPS.notes[i],region:NOTE_REGIONS[i]}))};
   for(const [id,b] of Object.entries(books)){
     b.id=id;b.name=JOURNEY_NAMES[id];
     b.steps.forEach((s,i)=>{s.label=JOURNEY_STEPS[id][i];s.stamp??=b.city+' · '+s.label;});

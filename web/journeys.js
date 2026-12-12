@@ -26,7 +26,7 @@
       <section class="jr-trail"><div class="jr-sub"><div><small>ACROSS YUNNAN</small><h2>跨城三篇</h2></div><p>沿一道光、一双手，或一缕香气，换一座城。</p></div>
         <div class="jr-three">${['light','hands','taste'].map((k,i)=>tile(k,i)).join('')}</div>
       </section>
-      <a class="jr-post" href="${url('notes')}"><small>FIELD LETTERS　/　08　 <span data-notes-status></span></small><strong>八方地理短笺</strong><span>从大山包到怒江，沿省图翻阅　↗</span></a>
+      <a class="jr-post" href="${url('notes')}"><small>FIELD LETTERS　/　08　 <span data-notes-status></span></small><strong>八方地理短笺</strong><span>从大山包到怒江，读短笺进地方　↗</span></a>
     </div>`;
     reflect=()=>{
       const {read,marked,total,notes}=TravelJournal.progress();
@@ -220,7 +220,7 @@
       if(location.hash!==nextHash&&!location.hash.includes('saved=')&&!location.hash.includes('view=credits'))history.replaceState(history.state,'',nextHash);
       picks.forEach((p,j)=>p.setAttribute('aria-pressed',String(i===j)));
       $('.jr-text').innerHTML=`<small>${num(i)}　/　${String(list.length).padStart(2,'0')}　　 ${s.stamp}</small><h2>${s.title}</h2><p>${s.body}</p>`;
-      const link=$('.jr-deeper');link.href=s.target;link.textContent=key==='notes'?'展开云南地图 ↗':s.target==='#jinghong'?'走进景洪 ↗':s.target==='#kunming'?'走进昆明 ↗':(s.target.includes('story=coffee')?'试试手冲':s.target.includes('view=dawn')?'看日出模拟':s.target.includes('view=night')?'进入渔灯夜游':s.target.includes('shuhe-night')?'走进束河夜游':'读地方故事')+' ↗';
+      const link=$('.jr-deeper');link.href=s.target;link.textContent=key==='notes'?'深入漫游 '+s.label+' ↗':s.target==='#jinghong'?'走进景洪 ↗':s.target==='#kunming'?'走进昆明 ↗':(s.target.includes('story=coffee')?'试试手冲':s.target.includes('view=dawn')?'看日出模拟':s.target.includes('view=night')?'进入渔灯夜游':s.target.includes('shuhe-night')?'走进束河夜游':'读地方故事')+' ↗';
       $('[data-next]').textContent=i===list.length-1?'回到开篇 ↺':(key==='rail'?'直接到下一站':isEssay?'下一站':'下一页')+' →';
       show(s.photo);label();
       rail?.reset(i);

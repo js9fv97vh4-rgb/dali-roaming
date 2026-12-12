@@ -31,6 +31,29 @@ window.FIELD_GUIDE = {
   }
 };
 
+// Atlas order is independent of the permanent letter and bookmark identifiers.
+window.ATLAS_VOLUMES={
+  nujiang:['怒江','九','峡谷与村落','沿峡谷读海拔','north','山河','入谷'],
+  yuxi:['玉溪','十','抚仙湖与古海','潜入抚仙湖','north','湖海','溯源'],
+  wenshan:['文山','十一','峰林与荷塘','水边的两种尺度','landforms','峰林','水巷'],
+  qujing:['曲靖','十二','罗平与花田','罗平花田物候','landforms','金色','峰丛'],
+  chuxiong:['楚雄','十三','土林与古镇','土林怎样长出来','landforms','土林','岁月'],
+  zhaotong:['昭通','十四','湿地与候鸟','黑颈鹤越冬月历','landforms','乌蒙','鹤影'],
+  dehong:['德宏','十五','佛塔与边城','芒市观察镜','south','芒市','塔影'],
+  lincang:['临沧','十六','滇红与佤山','一叶滇红','south','茶山','佤乡']
+};
+for(const [region,[name,volume,theme,experience,module,line1,line2]] of Object.entries(window.ATLAS_VOLUMES)){
+  window.FIELD_GUIDE[region]={name,region,label:name,theme,volume,experience,module,vtitle:line1+'<br>'+line2};
+}
+// Keep the image on the cover independent of the reading order.
+window.atlasCover=station=>station.places.find(place=>place.id===station.cover)||station.places[0];
+window.ATLAS_GROUPS=[
+  ['滇中',['kunming','yuxi','chuxiong']],
+  ['滇西北',['erhai','lijiang','meili','nujiang']],
+  ['滇西南',['tengchong','dehong','lincang','puer','jinghong']],
+  ['滇东与东南',['zhaotong','qujing','wenshan','jianshui']]
+];
+
 // These keys, not the translated names, form the public URLs and bookmark IDs.
 window.JOURNEY_NAMES={rail:'开往旧时光的米轨列车',coffee:'一杯咖啡的旅程',river:'澜沧江的一天',earth:'火山之下',seasons:'春城四季',light:'追光',hands:'一双手的云南',taste:'云南的味道',notes:'八方地理短笺'};
 window.JOURNEY_STEPS={

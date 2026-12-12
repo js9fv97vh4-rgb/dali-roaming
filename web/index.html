@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3ee">
-  <meta name="description" content="从云南地图走进大理、丽江、昆明、普洱、建水、景洪、腾冲与梅里雪山。看山水、逛街巷，在鲜花、湖光与茶咖之间认识云南的日常。">
+  <meta name="description" content="从云南十六州市的地图出发，探访怒江峡谷、抚仙湖与梅里雪山。看山水、逛街巷，在鲜花、湖光与茶咖之间认识云南的日常。">
   <!-- share metadata -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="云南漫游">
   <meta property="og:title" content="繁花 · 云南漫游">
-  <meta property="og:description" content="从一幅花街长卷出发，穿过八座目的地，翻开十七篇云南故事。">
+  <meta property="og:description" content="从一幅花街长卷出发，走遍十六州市，翻开十七篇云南故事。">
   <meta property="og:url" content="https://js9fv97vh4-rgb.github.io/dali-roaming/web/">
   <meta property="og:image" content="https://js9fv97vh4-rgb.github.io/dali-roaming/web/assets/fanhua-cover.webp">
   <meta property="og:image:alt" content="繁花 · 云南漫游">
@@ -22,16 +22,16 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23163c43'/%3E%3Cpath d='M12 42Q24 30 34 39T54 36M12 50Q24 38 34 47T54 44' fill='none' stroke='%23a9d4db' stroke-width='4'/%3E%3Cpath d='m32 9 4 9 10 1-8 7 2 10-8-5-9 5 2-10-7-7 10-1z' fill='%23e16a54'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="edition.css" id="edition-style">
+  <link rel="stylesheet" href="edition.css?v=atlas16" id="edition-style">
   <link rel="stylesheet" href="painting.css">
   <link rel="stylesheet" href="journey-entry.css">
-  <script src="field-guide.js" defer></script>
-  <script src="view-routes.js" defer></script>
+  <script src="field-guide.js?v=atlas16" defer></script>
+  <script src="view-routes.js?v=atlas16" defer></script>
   <script src="travel-saved.js" defer></script>
   <script src="travel-journal.js" defer></script>
-  <script src="roaming-list.js" defer></script>
+  <script src="roaming-list.js?v=atlas16" defer></script>
   <script src="painting.js" defer></script>
-  <script src="edition-shell.js" defer></script>
+  <script src="edition-shell.js?v=atlas16" defer></script>
 </head>
 <body data-page="home" class="flat-atlas">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -43,24 +43,15 @@
       <a href="#stories" class="nav-link" data-page-link="stories">主题漫游</a>
       <div class="dest-menu">
         <button type="button" class="dest-menu-toggle" id="dest-menu-toggle" aria-expanded="false" aria-controls="dest-menu-panel" aria-haspopup="true">
-          <span id="dest-menu-label">八站漫游</span>
+          <span id="dest-menu-label">十六州市</span>
           <span class="dest-caret" aria-hidden="true">▾</span>
         </button>
-        <div class="dest-menu-panel" id="dest-menu-panel" hidden role="region" aria-label="全部八个目的地">
+        <div class="dest-menu-panel" id="dest-menu-panel" hidden role="region" aria-label="十六州市目的地">
           <div class="dest-menu-head">
-            <span>八个已开放目的地</span>
+            <span>十六州市漫游</span>
             <a href="#yunnan" data-close-dest-menu>查看十六州市全图 ↗</a>
           </div>
-          <div class="dest-menu-grid">
-            <a href="#erhai" data-dest-link="erhai"><strong>大理</strong><small>苍山洱海</small></a>
-            <a href="#lijiang" data-dest-link="lijiang"><strong>丽江</strong><small>古镇与雪山</small></a>
-            <a href="#kunming" data-dest-link="kunming"><strong>昆明</strong><small>花街与湖岸</small></a>
-            <a href="#puer" data-dest-link="puer"><strong>普洱</strong><small>茶山与古道</small></a>
-            <a href="#jianshui" data-dest-link="jianshui"><strong>建水</strong><small>古城与米轨</small></a>
-            <a href="#jinghong" data-dest-link="jinghong"><strong>景洪</strong><small>江岸与傣寨</small></a>
-            <a href="#tengchong" data-dest-link="tengchong"><strong>腾冲</strong><small>火山与侨乡</small></a>
-            <a href="#meili" data-dest-link="meili"><strong>梅里雪山</strong><small>德钦观山</small></a>
-          </div>
+          <div class="dest-menu-grid"></div>
         </div>
       </div>
     </nav>
@@ -196,23 +187,23 @@
               <h1>云南山水间</h1>
               <span class="atlas-mast-seal" aria-hidden="true">彩云<br>之南</span>
             </div>
-            <p>八站影像漫游，八篇地理短笺。点选地名，读一方水土。</p>
+            <p>沿山脉、江河与古道，走进云南十六州市。</p>
           </div>
           <aside class="atlas-mast-stats" aria-label="云南漫游概览">
-            <div><b>16</b><span>州与市</span></div>
-            <div><b>捌</b><span>影像漫游</span></div>
+            <div><b>肆</b><span>山河分区</span></div>
+            <div><b>拾陆</b><span>影像漫游</span></div>
             <div><b>捌</b><span>地理短笺</span></div>
           </aside>
         </header>
 
         <section class="front-map" aria-label="云南十六州市">
           <div class="front-caption">
-            <span>云南十六州市全景示意 · 点选朱砂地名直达漫游</span>
-            <span>朱红 · 影像　青墨 · 短笺</span>
+            <span>云南十六州市全景示意</span>
+            <span>点区域预览 · 点地名直达</span>
           </div>
           <div class="province-map" id="province-map"></div>
           <div class="province-map-tools" role="group" aria-label="云南地图视野">
-            <span class="atlas-map-hint" id="province-map-help">点选地名进入漫游或阅读短笺</span>
+            <span class="atlas-map-hint" id="province-map-help">放大后可拖动地图</span>
             <button type="button" data-province-zoom="out" aria-label="缩小云南地图" aria-controls="province-map">−</button>
             <output id="province-zoom-level" aria-live="polite">100%</output>
             <button type="button" data-province-zoom="in" aria-label="放大云南地图" aria-controls="province-map">＋</button>
@@ -221,7 +212,7 @@
         </section>
 
         <div hidden class="map-destination-note" id="province-selection" aria-live="polite" aria-atomic="true">
-          <span class="map-note-emblem" aria-hidden="true">山水</span>
+          <img id="province-thumb" alt="" width="116" height="78">
           <div>
             <span class="province-selection-status" id="province-selection-status">漫游已开放</span>
             <strong id="province-selection-name">大理白族自治州</strong>
@@ -235,14 +226,15 @@
         <nav class="trail-ribbon" aria-label="跨城主题漫游"><a href="#stories">主题漫游 ↗</a><a href="#stories?story=light">追光</a><a href="#stories?story=hands">一双手的云南</a><a href="#stories?story=taste">云南的味道</a></nav>
         <div class="atlas-brush" aria-hidden="true"></div>
 
-        <nav class="atlas-directory" aria-label="八个已开放目的地">
+        <nav class="atlas-directory" aria-label="十六州市漫游">
           <div class="atlas-dir-head">
             <div>
-              <small>EIGHT DESTINATIONS</small>
-              <h2>八站风物 · 实拍画卷</h2>
+              <small>SIXTEEN DESTINATIONS</small>
+              <h2>十六卷山河</h2>
             </div>
             <p>跟着地图与照片走，也可以从一段故事出发。</p>
           </div>
+          <div class="volume-filters" role="group" aria-label="按片区筛选画卷"></div>
           <div class="atlas-cards">
             <a class="atlas-card" href="#erhai">
               <div class="atlas-card-media"><img src="assets/erhai-owner-open-water.jpg" alt="大理洱海开阔湖面" loading="eager" decoding="async"><span>卷一</span></div>

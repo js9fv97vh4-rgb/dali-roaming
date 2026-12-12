@@ -501,3 +501,55 @@
 - 腾冲 · 腾冲火山地质博物馆 · [火山地质博物馆展柜中的火山岩标本](https://commons.wikimedia.org/wiki/File:Tengchong_volcanic_rock_04.jpg) · STW932 · 2022-08-09 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - 昆明 · 斗南花市 · [七月的斗南花市，俯看大厅里的花摊与通道](https://commons.wikimedia.org/wiki/File:%E6%98%86%E6%98%8E%E6%96%97%E5%8D%97%E8%8A%B1%E5%8D%89%E5%B8%82%E5%9C%BA02.jpg) · 瑞丽江的河水 · 2018-07-05 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - 昆明 · 湖岸秋色 · [昆明湖岸，红褐色的树冠连成一线，一条木船划过水面](https://unsplash.com/photos/a-boat-traveling-down-a-river-next-to-a-forest-VI21e31h7-U) · Ivan Xu · 原作标注为秋季，未注明拍摄日期，发布于 2024-01-20 · [Unsplash License](https://unsplash.com/license)
+
+### 怒江、玉溪实拍影像
+
+以下影像来自 Wikimedia Commons，等比转换为 WebP 并生成缩略图，页面按画幅取景。改编沿用各幅原作所列许可。
+
+- 怒江 · 怒江第一湾 · [冬雪覆盖怒江第一湾的田地，半山横着一带白云](https://commons.wikimedia.org/wiki/File:1.the_first_bend_of_Nu_river.jpg) · Claire liy · 2014-02-08 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 怒江 · 老姆登村 · [老姆登村的水塘与沿坡错落的民居](https://commons.wikimedia.org/wiki/File:%E8%80%81%E5%A7%86%E7%99%BB_-_2024-06-01.jpg) · 瑞丽江的河水 · 2024-06-01 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 怒江 · 丙中洛 · [丙中洛谷地里的云雾、阳光与淡淡的彩色光环](https://commons.wikimedia.org/wiki/File:3.the_light_of_Buddha_in_Bingzhongluo.jpg) · Claire liy · 2014-02-08 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 怒江 · 独龙江藤桥 · [二〇一四年，独龙江急流上的藤桥](https://commons.wikimedia.org/wiki/File:B.the_cane_bridge.jpg) · Claire liy · 2014-02-08 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 玉溪 · 抚仙湖 · [抚仙湖的蓝色水面与对岸连绵的山脊](https://commons.wikimedia.org/wiki/File:20251216_Fuxian_Hu_%28145106%29.jpg) · Yumeto · 2025-12-16 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 玉溪 · 禄充与笔架山 · [俯瞰禄充的湖湾、村落与岸边的小船](https://commons.wikimedia.org/wiki/File:%E6%8A%9A%E4%BB%99%E6%B9%96_%E7%A6%84%E5%85%85%E9%A3%8E%E6%99%AF%E5%8C%BA_2018-06-21.jpg) · Chensiyuan · 2018-06-21 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 玉溪 · 孤山岛 · [抚仙湖南部的孤山岛与远岸山色](https://commons.wikimedia.org/wiki/File:Gushan_in_Fuxian_Lake.jpg) · Zhangmoon618 · 2013-01-23 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 玉溪 · 澄江化石地 · [澄江化石地世界自然遗产博物馆展出的 Mafangscolex sinensis 化石](https://commons.wikimedia.org/wiki/File:Mafangscolex_sinensis%2C_Chengjiang_biota.jpg) · Woudloper · 2025-06-06 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+
+## 文山与曲靖 · 实拍影像
+
+以下照片按原比例缩放为 WebP，并生成缩略图。各图保留原作所列许可，页面按画幅取景。
+
+- 文山 · 青龙山观景台 · [青龙山远眺普者黑，薄雾下的湖岸与村庄](https://commons.wikimedia.org/wiki/File:Puzhehei_in_Yunnan,_China.jpg) · Zhangmoon618 · 2014-06-17 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 文山 · 普者黑荷塘 · [八月的普者黑荷塘，白花与粉色花苞浮出绿叶](https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%8D%97_%E6%99%AE%E8%80%85%E9%BB%91%E8%8D%B7%E8%8A%B1_-_panoramio.jpg) · Nyx Ning · 2014-08-05 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 文山 · 普者黑湖畔村落 · [普者黑湖畔的村落、田地与跨水小桥](https://commons.wikimedia.org/wiki/File:Puzhehei_Lake_in_Qiubei_County_%283974315868%29.jpg) · P. Feiereisen / SuSanA Secretariat · 2009-08-29 · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- 文山 · 坝美水洞 · [坝美洞口岩壁下，彩色小船靠在石阶旁](https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%8D%97_%E5%9D%9D%E7%BE%8E%E6%B4%9E%E5%8F%A3_-_panoramio.jpg) · Nyx Ning · 2014-08-06 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 曲靖 · 罗平峰丛 · [罗平的孤峰与黄绿相间的花田](https://commons.wikimedia.org/wiki/File:Luoping_-_panoramio.jpg) · Anders Johnson · 2014-03-08 · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- 曲靖 · 罗平花田 · [油菜花沿罗平的山间梯田铺开，远山笼在薄雾里](https://commons.wikimedia.org/wiki/File:Canola_field_in_Luoping.JPG) · Fanghong · 2013-02-23 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 曲靖 · 九龙瀑布群 · [九龙瀑布群的层层跌水与碧色水潭](https://commons.wikimedia.org/wiki/File:Jiulong_waterfalls_in_Luoping,_Yunnan,_China.jpg) · Zhangmoon618 · 2014-02-17 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 曲靖 · 多依河 · [多依河浅滩的弧形跌水与树影](https://commons.wikimedia.org/wiki/File:Duoyi_River_-_panoramio_%287%29.jpg) · Anders Johnson · 2014-03-09 · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+
+### 昭通与楚雄影像
+
+以下照片依原作许可等比缩放并转为 WebP，页面按视口取景，衍生图沿用各自的许可。拍摄日期以原作文件页为准。
+
+- 昭通 · 大山包鸡公山 · [大山包鸡公山，日光照进两壁之间的深谷](https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%B1%B1%E5%8C%85_%E9%B8%A1%E5%85%AC%E5%B1%B1_-_panoramio.jpg) · hilloo · 2011-04-05 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 昭通 · 跳墩河黑颈鹤 · [十二月，跳墩河水库旁的草甸与越冬黑颈鹤](https://commons.wikimedia.org/wiki/File:%E8%B7%B3%E5%A2%A9%E6%B2%B3%E6%B0%B4%E5%BA%93_%E9%BB%91%E9%A2%88%E9%B9%A4_-_panoramio.jpg) · hilloo · 2009-12-18 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 昭通 · 大海子 · [大海子三月的水湾，远岸聚着黑颈鹤](https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%B5%B7%E5%AD%90_%E9%BB%91%E9%A2%88%E9%B9%A4_-_panoramio_-_hilloo.jpg) · hilloo · 2009-03-21 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 昭通 · 清官亭 · [昭阳清官亭，青绿色的池面托起重檐](https://commons.wikimedia.org/wiki/File:%E6%B8%85%E5%AE%98%E4%BA%AD_-_panoramio.jpg) · hilloo · 2008-02-24 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 楚雄 · 物茂土林 · [元谋物茂土林，一列土柱在斜阳里投下深影](https://commons.wikimedia.org/wiki/File:%E5%85%83%E8%B0%8B%E7%89%A9%E8%8C%82%E5%9C%9F%E6%9E%97_01.jpg) · Kcx36 · 2017-01-29 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 楚雄 · 黑井古镇 · [从飞来寺俯瞰黑井镇与龙川江河谷](https://commons.wikimedia.org/wiki/File:%E9%BB%91%E4%BA%95%E9%95%87_2017-01-31_02.jpg) · Kcx36 · 2017-01-31 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 楚雄 · 武家大院 · [黑井武家大院正门，挑檐下的木构与雕饰](https://commons.wikimedia.org/wiki/File:%E9%BB%91%E4%BA%95%E6%AD%A6%E5%AE%B6%E5%A4%A7%E9%99%A2_%E5%A4%A7%E9%97%A8_2026-01-15_01.jpg) · Kcx36 · 2026-01-15 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 楚雄 · 彝乡合舞 · [二〇〇九年六月，楚雄广场上围圈跳舞的人们](https://commons.wikimedia.org/wiki/File:%E6%A5%9A%E9%9B%84%E6%B0%91%E6%97%8F%E8%88%9E_-_panoramio.jpg) · 空之境界 · 2009-06-28 · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+
+### 德宏与临沧摄影
+
+照片等比缩放并转为 WebP，页面按视口裁切，改编沿用原作许可。
+
+- 德宏 · 勐焕大金塔 · [勐焕大金塔正门与两侧的金色护栏](https://commons.wikimedia.org/wiki/File:%E5%8B%90%E7%84%95%E5%A4%A7%E9%87%91%E5%A1%94_-_2023-07-31_02.jpg) · 瑞丽江的河水 · 2023-07-31 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 德宏 · 勐焕银塔 · [2013 年建设中的勐焕银塔，白色塔尖下露出灰色拱门](https://commons.wikimedia.org/wiki/File:%E8%8A%92%E5%B8%82%E5%8B%90%E7%84%95%E5%A4%A7%E9%93%B6%E5%A1%94.jpg) · 瑞丽江的河水 · 2013-08-07 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 德宏 · 树包塔 · [芒市树包塔近景，榕树根须沿塔身垂落](https://commons.wikimedia.org/wiki/File:%E8%8A%92%E5%B8%82%E6%A0%91%E5%8C%85%E5%A1%94_-_%E5%B1%80%E9%83%A8_-_2023-07-30.jpg) · 瑞丽江的河水 · 2023-07-30 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 德宏 · 傣族古镇 · [芒市傣族古镇入夜，灯笼映在湿润的街面上](https://commons.wikimedia.org/wiki/File:%E8%8A%92%E5%B8%82%E5%82%A3%E6%97%8F%E5%8F%A4%E9%95%87_-_%E5%86%85%E9%83%A8_-_2023-08-03.jpg) · 瑞丽江的河水 · 2023-08-03 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 临沧 · 凤庆茶厂旧址 · [从空中俯瞰凤庆茶厂老厂区的院落与厂房](https://commons.wikimedia.org/wiki/File:%E5%87%A4%E5%BA%86%E8%8C%B6%E5%8E%82%E8%80%81%E5%8E%82%E5%8C%BA%E6%97%A7%E5%9D%80_-_%E8%88%AA%E6%8B%8D_-_2024-10-12_04.jpg) · 瑞丽江的河水 · 2024-10-12 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 临沧 · 凤庆滇红茶博物馆 · [凤庆滇红茶博物馆陈列的三筒式手揉机与历史照片](https://commons.wikimedia.org/wiki/File:%E5%87%A4%E5%BA%86%E6%BB%87%E7%BA%A2%E8%8C%B6%E5%8D%9A%E7%89%A9%E9%A6%86-%E4%B8%89%E7%AD%92%E5%BC%8F%E6%89%8B%E6%8F%89%E6%9C%BA.jpg) · 瑞丽江的河水 · 2024-10-12 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 临沧 · 沧源崖画 · [沧源崖画 1 号点，浅色岩壁上隐约可见的红色图案](https://commons.wikimedia.org/wiki/File:%E6%B2%A7%E6%BA%90%E5%B4%96%E7%94%BB1%E5%8F%B7%E7%82%B9_-_2024-10-15_04.jpg) · 瑞丽江的河水 · 2024-10-15 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 临沧 · 翁丁老寨 · [2024 年航拍，重建后的翁丁老寨掩映在林间](https://commons.wikimedia.org/wiki/File:%E7%BF%81%E4%B8%81%E8%80%81%E5%AF%A8_-_%E8%88%AA%E6%8B%8D_-_2024-10-15_01.jpg) · 瑞丽江的河水 · 2024-10-15 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)

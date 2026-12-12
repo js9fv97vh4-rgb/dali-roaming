@@ -1,6 +1,7 @@
 /* Load each destination on first use. All resources are local classic scripts. */
 (() => {
   const $ = id => document.getElementById(id);
+  const version = new URL(document.currentScript.src).search;
   const loaded = new Map();
   const readyCities=new Set();
   const pendingGroups = new Map();
@@ -13,12 +14,25 @@
   };
   for(const [id,station] of Object.entries(window.FIELD_GUIDE)){
     names[id]=station.name;
-    places[id]=()=>window.FIELD_STATIONS?.[id].places;
+    places[id]=()=>window.FIELD_STATIONS?.[id]?.places;
     cityStyles[id]=['field-stations'];
+    if(station.module){
+      cityStyles[id].push('atlas-'+station.module);
+      const section=document.createElement('section');
+      section.id=id+'-page';section.hidden=true;section.className='field-page';
+      section.setAttribute('aria-label',station.name+'漫游');
+      $('meili-page').before(section);
+    }
   }
-  const styleOrder = ['upgrade','heritage','map3d','immersion','landing','roaming','lijiang','paper-map','atlas-theme','kunming','field-stations','journeys','journey-coffee','journey-geology'];
+  const titles={erhai:'大理',jianshui:'红河 · 建水',jinghong:'版纳 · 景洪',meili:'迪庆 · 梅里',tengchong:'保山 · 腾冲'};
+  const hints={erhai:'苍山洱海',lijiang:'古镇与雪山',kunming:'花街与湖岸',jinghong:'江岸与傣寨',puer:'茶山与古道'};
+  $('dest-menu-panel').querySelector('.dest-menu-grid').innerHTML=ATLAS_GROUPS.map(([label,ids])=>
+    `<section><h3>${label} <span>0${ids.length}</span></h3>${ids.map(id=>
+      `<a href="#${id}" data-dest-link="${id}"><strong>${titles[id]||names[id]}</strong><small>${hints[id]||FIELD_GUIDE[id].theme}</small></a>`).join('')}</section>`
+  ).join('');
+  const styleOrder = ['upgrade','heritage','map3d','immersion','landing','roaming','lijiang','paper-map','atlas-theme','kunming','field-stations','atlas-north','atlas-landforms','atlas-south','journeys','journey-coffee','journey-geology'];
   function resource(name,css=false) {
-    const file = name + (css ? '.css' : '.js');
+    const file = name + (css ? '.css' : '.js') + version;
     if(loaded.has(file)) return loaded.get(file);
     const promise = new Promise((resolve,reject) => {
       const el = document.createElement(css?'link':'script');
@@ -41,7 +55,7 @@
     return pendingGroups.get(key);
   }
   const home=async()=>{
-    await group('atlas',['map-data','prefecture-data','paper-map','province-viewport','province-atlas']);
+    await group('atlas',['field-data','map-data','prefecture-data','paper-map','province-viewport','province-atlas']);
     if(!$('province-map').firstElementChild)window.createProvinceAtlas(window.DALI_MAP,window.DALI_PREFECTURES);
   };
   async function city(page) {
@@ -51,6 +65,8 @@
       await resource('journeys');
     }else if(Object.hasOwn(window.FIELD_GUIDE,page)){
       await group('field-journal',['field-data','image-credit','field-stations']);
+      const module=FIELD_GUIDE[page].module;
+      if(module)await resource('atlas-'+module);
       if(page==='meili')await group('sunrise',['ambience','meili-dawn']);
     }else if(page==='erhai'){
       await group('lake-data',['map-data','places','journey-core','gallery-data','photo-loader','lantern-data','town-story','image-credit','roaming-data','roaming','atlas-loading']);
@@ -118,7 +134,7 @@
     const destToggle=$('dest-menu-toggle'),destLabel=$('dest-menu-label');
     if(destToggle&&destLabel){
       const inCity=Object.hasOwn(names,page);
-      destLabel.textContent=inCity?names[page]:'八站漫游';
+      destLabel.textContent=inCity?names[page]:'十六州市';
       destToggle.classList.toggle('is-active',inCity);
       document.querySelectorAll('[data-dest-link]').forEach(a=>{
         const current=a.dataset.destLink===page;
@@ -160,9 +176,16 @@
   function setDestMenu(open,restoreFocus=false){
     if(!destMenuToggle||!destMenuPanel)return;
     destMenuPanel.hidden=!open;
+    if(open){
+      destMenuPanel.style.setProperty('--dest-offset','0px');
+      const box=destMenuPanel.getBoundingClientRect();
+      destMenuPanel.style.setProperty('--dest-offset',Math.min(innerWidth-box.right-12,Math.max(0,12-box.left))+'px');
+      destMenuPanel.scrollTop=0;
+    }
     destMenuToggle.setAttribute('aria-expanded',String(open));
     if(!open&&restoreFocus)destMenuToggle.focus({preventScroll:true});
   }
+  window.addEventListener('resize',()=>{if(!destMenuPanel.hidden)setDestMenu(true);});
   destMenuToggle?.addEventListener('click',()=>setDestMenu(destMenuPanel.hidden));
   destMenuPanel?.addEventListener('click',e=>{if(e.target.closest('a'))setDestMenu(false);});
   document.addEventListener('pointerdown',e=>{if(destMenuPanel&&!destMenuPanel.hidden&&!e.target.closest('.dest-menu'))setDestMenu(false);});
