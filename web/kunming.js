@@ -155,11 +155,14 @@
   function renderStory() {
     const place = byId.get(selected);
     const [photo, ...photos] = place.photos;
+    const season={jacaranda:0,dounan:1,cuihu:3}[place.id];
+    const entry=season===undefined?'':`<a class="chapter-invite" href="${DaliViews.format({page:'stories',story:'seasons',step:season})}"><span>昆明 · 四季篇</span><b>${JOURNEY_STEPS.seasons[season]} ↗</b></a>`;
     story.innerHTML = `
       <div class="km-story-heading">
         <span>${esc(place.label)}</span>
         <button type="button" data-km-dismiss aria-label="关闭${esc(place.name)}详情">收起 ×</button>
       </div>
+      ${entry}
       <div class="km-story-grid">
         <figure>
           ${media(photo, {badge:true,control:`<button type="button" class="km-media-action" data-km-frame="0">查看完整影像 ↗</button>`})}

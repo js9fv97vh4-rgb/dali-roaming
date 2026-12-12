@@ -14,6 +14,7 @@ window.showMediaCredits = () => {
     for(const place of station.places)add(station.name,place.name,[place.photo]);
     if(station.lightStudy)add(station.name,'飞来寺观景台',station.lightStudy);
   }
+  for(const photo of Object.values(JOURNEY_PHOTOS))add(photo.city,photo.location,[photo]);
   const filters=document.createElement('div');filters.className='credit-filters';
   function field(label){
     const wrap=document.createElement('label');wrap.textContent=label+' ';

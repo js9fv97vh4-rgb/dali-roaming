@@ -28,7 +28,7 @@ window.createProvinceAtlas = (geometry, data) => {
     return `M${start} ${y}C${bend} ${y+(side?8:-8)} ${tx+(side?42:-42)} ${ty-12} ${tx} ${ty}`;
   }
   host.classList.add('province-atlas');
-  host.innerHTML = `<svg viewBox="-112 0 940 665" role="group" tabindex="0" aria-describedby="province-map-help" aria-label="云南16个州、市分区地图；点击已开放地区的地名进入八站漫游；其他地名可查看开放状态">
+  host.innerHTML = `<svg viewBox="-112 0 940 665" role="group" tabindex="0" aria-describedby="province-map-help" aria-label="云南16个州、市分区地图；点击已开放地区的地名进入八站漫游；其他地名可阅读地理短笺">
     ${PaperAtlas.defs('province-paper')}<defs>
       <pattern id="prefecture-grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#738c8b" stroke-opacity=".1"/></pattern>
       <clipPath id="prefecture-clip">${outline}</clipPath>
@@ -55,12 +55,12 @@ window.createProvinceAtlas = (geometry, data) => {
       const style=`style="--label-x:${x}px;--label-y:${y}px;--mobile-y:${mobileY}px"`;
       return destinations[r.id]
         ? window.provinceDestinationLink(r.id,[x,y],mobileY,destinations[r.id])
-        : `<g class="prefecture-label atlas-outside-label" ${style} data-prefecture="${r.id}" role="button" tabindex="0" aria-label="查看${escape(r.name)}，尚未开放漫游" aria-pressed="false"><rect class="prefecture-label-hit" x="-80" y="-30" width="160" height="60" rx="3"/><text text-anchor="middle" dominant-baseline="central">${escape(r.short)}</text><text class="province-status-inline" y="34" text-anchor="middle" aria-hidden="true">尚未开放</text></g>`;
+        : `<g class="prefecture-label atlas-outside-label" ${style} data-prefecture="${r.id}" role="button" tabindex="0" aria-label="查看${escape(r.name)}，地理短笺" aria-pressed="false"><rect class="prefecture-label-hit" x="-80" y="-30" width="160" height="60" rx="3"/><text text-anchor="middle" dominant-baseline="central">${escape(r.short)}</text><text class="province-status-inline" y="34" text-anchor="middle" aria-hidden="true">读短笺</text></g>`;
     }).join('')}
   </svg>`;
   directory.innerHTML = regions.map(r => destinations[r.id]
     ? `<a href="${destinations[r.id].href}" data-destination="${r.id}"><span>${escape(r.short)}</span><small>进入${escape(destinations[r.id].name)} ↗</small></a>`
-    : `<button type="button" data-prefecture="${r.id}" aria-pressed="false"><span>${escape(r.short)}</span><small>尚未开放</small></button>`).join('');
+    : `<button type="button" data-prefecture="${r.id}" aria-pressed="false"><span>${escape(r.short)}</span><small>读短笺</small></button>`).join('');
 
   function select(id) {
     document.getElementById("province-selection").hidden=false;
@@ -73,18 +73,24 @@ window.createProvinceAtlas = (geometry, data) => {
     }
     document.querySelectorAll('[data-leader]').forEach(line=>line.classList.toggle('is-selected',line.dataset.leader===id));
     const destination=destinations[id],open=!!destination;
-    document.getElementById('province-map-help').textContent=open?'八站已开放 · 点选地名进入漫游':region.short+' · 尚未开放漫游';
+    document.getElementById('province-map-help').textContent=open?'八站已开放 · 点选地名进入漫游':region.short+' · 地理短笺';
     const craft=crafts[id];
     craftSource.hidden=!craft;
     if(craft){craftSource.href=craft.url;craftSource.innerHTML=`<img src="assets/atlas-art/${craft.art}.webp" alt="" width="66" height="44" loading="lazy"><span>${craft.name} · 非遗资料 ↗</span>`;}
-    const introductions={kunming:'从一座城的街巷出发，认识滇中的日常。',qujing:'把下一段旅程，留给滇东的山野与城镇。',yuxi:'下一次，慢慢走近湖泊与村落。',baoshan:'越过山地，把目光投向滇西。',zhaotong:'沿着滇东北的山路，想象下一段出发。',lijiang:'在雪山与古城之间，留一个下次见的约定。',puer:'把脚步放慢，期待一段茶山旅程。',lincang:'下一站，想去山间的村落坐一坐。',chuxiong:'走近滇中的山地，期待更多地方故事。',honghe:'下一段旅程，留给梯田与村落。',wenshan:'向滇东南出发，期待山水之间的生活。',xishuangbanna:'让下一段旅程，带一点热带的绿意。',dehong:'下一次，把目光投向云南西边。',nujiang:'沿着峡谷，想象一段更深的山地旅程。',diqing:'往更高的地方，寻找下一段风景。'};
+    const topics=['大山包的冬候鸟','罗平的金色田垄','普者黑的水巷','抚仙湖的蓝','元谋的土林','凤庆的一盏滇红','芒市的树与塔','两山之间，一条江'];
+    const i=NOTE_REGIONS.indexOf(id);
     document.getElementById('province-selection-name').textContent=region.name;
-    document.getElementById('province-selection-status').textContent=open?'漫游已开放':region.kind+' · 漫游尚未开放';
-    document.getElementById('province-selection-copy').textContent=open?destination.copy:(introductions[id]||'把下一段旅程，留给这里。')+'';
-    document.getElementById('province-enter').hidden=!open;
-    if(open){document.getElementById('province-enter').href=destination.href;document.getElementById('province-enter').textContent='进入'+destination.name+' ↗';document.getElementById('province-enter').setAttribute('aria-label','进入'+destination.name+'漫游');}
+    document.getElementById('province-selection-status').textContent=open?'影像漫游':region.kind+' · 地理短笺';
+    document.getElementById('province-selection-copy').textContent=open?destination.copy:topics[i];
+    const enter=document.getElementById('province-enter');
+    enter.hidden=false;enter.href=open?destination.href:DaliViews.format({page:'stories',story:'notes',step:i});
+    enter.textContent=open?'进入'+destination.name+' ↗':'阅读短笺 ↗';
+    enter.setAttribute('aria-label',open?'进入'+destination.name+'漫游':'阅读'+region.short+'地理短笺');
     document.getElementById('province-reset').hidden=open;
-    document.getElementById('province-selection').classList.toggle('is-unopened', !open);
+    const panel=document.getElementById('province-selection');
+    panel.classList.remove('is-unopened');
+    const bounds=panel.getBoundingClientRect();
+    if(bounds.bottom>innerHeight||bounds.top<100)panel.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
   function highlight(id) {
     document.querySelectorAll('[data-leader]').forEach(line=>line.classList.toggle('is-hovered',line.dataset.leader===id));

@@ -47,6 +47,7 @@
     home.classList.remove('hinting');
     const show = home.classList.toggle('pins-hidden');
     pinsToggle.setAttribute('aria-pressed', String(!show));
+    pinsToggle.textContent=show?'显示景点':'隐藏景点';
   });
   document.getElementById('painting-dismiss').addEventListener('click', () => setPanel(false, true));
   for (const button of modes) button.addEventListener('click', () => {

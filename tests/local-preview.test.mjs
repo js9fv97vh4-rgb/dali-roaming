@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,access,constants} from 'node:fs/promises';
 import vm from 'node:vm';
 import path from 'node:path';
-import {inspectPreview,projectRoot} from '../scripts/open.mjs';
+import {inspectPreview,projectRoot,choosePreview} from '../scripts/open.mjs';
 
 const firstScript=html=>html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
@@ -34,4 +34,10 @@ test('a preview is reused only if its HTML, JS, stylesheet and map data match th
   assert.equal(await inspectPreview(8765,async()=>Buffer.from('unrelated website')),'other');
   assert.equal(await inspectPreview(8765,async()=>null),'other');
   assert.equal(await inspectPreview(8765,async()=>'unused'),'unused');
+});
+
+test('preview launcher reuses an active matching origin even if a lower port is unused',async()=>{
+  assert.deepEqual(await choosePreview(async port=>port===8766?'matching':'unused'),{port:8766,running:true});
+  assert.deepEqual(await choosePreview(async port=>port===8765?'other':'unused'),{port:8766,running:false});
+  await assert.rejects(choosePreview(async()=>'other'),/端口/);
 });

@@ -11,13 +11,17 @@
     "start": "node scripts/serve.mjs web",
     "open": "node scripts/open.mjs",
     "preview": "node scripts/serve.mjs dist/client",
-    "package": "node scripts/package.mjs"
+    "package": "node scripts/package.mjs",
+    "package:pages": "node scripts/package.mjs --pages",
+    "build:share": "node scripts/share-pages.mjs",
+    "test:e2e": "node tests/roaming-browser.cjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2"
   },
   "devDependencies": {
-    "drizzle-kit": "0.31.10"
+    "drizzle-kit": "0.31.10",
+    "playwright": "^1.62.1"
   },
   "description": "大理漫游：地图、风景、渔灯与白族扎染的互动旅行网页",
   "license": "MIT",

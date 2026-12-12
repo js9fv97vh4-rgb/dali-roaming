@@ -473,3 +473,31 @@
 - 火山公园 · [腾冲火山群中长满树木的火山口内壁](https://commons.wikimedia.org/wiki/File:Tengchong_Volcano_Cluster_14.jpg) · STW932 · 2022-08-09 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - 热海 · [热海泉池上方升起的水汽](https://commons.wikimedia.org/wiki/File:Rehai,_Tengchong_03.jpg) · Kcx36 · 2013-08-04 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - 北海湿地 · [北海湿地的暮色与水面倒影](https://commons.wikimedia.org/wiki/File:The_sunset_in_Beihai_Wetland,_Tengchong,_China.jpg) · Windmemories · 2014-01-29 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+
+## 主题漫游与晨光对照
+
+主题页沿用原始影像记录。逐幅署名、拍摄或报道时间、授权与原作链接可在「影像与资料」或「看原幅」中查看。斗南花市、周城拆花及洱海渔灯的外链原图未随项目重新分发。地理短笺沿用省图底图和行政区边界，逐篇列出参考资料。
+
+梅里群峰的动态调色与云雾叠加、飞来寺蓝调和明亮两帧的缩放裁切均以瑞丽江的河水于 2025-05-10 拍摄的原作为基础。上述照片及其改编影像按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 共享，原作链接见梅里雪山章节。地热剖面和断网渔灯插图由前端程序绘制，列车轮声由 Web Audio 合成。
+
+
+### 主题漫游新增摄影
+
+原片经等比缩放后转为 WebP，页面按视口裁切。建水各镜头为不同日期和机位的实拍组照。咖啡工艺照片只说明各阶段，不作为普洱当地拍摄记录，烘焙深浅以画面明暗与色温作示意。改编沿用各幅原作所列许可。
+
+- 建水 · 双龙桥站 · [双龙桥站旁向远处延伸的米轨](https://commons.wikimedia.org/wiki/File:Jianshui_-_Shuanglongqiao_Station_-_P1370328.JPG) · Vmenkov · 2016-12-20 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 建水 · 乡会桥 · [从空中看乡会桥的三孔石拱和远山](https://commons.wikimedia.org/wiki/File:%E4%B9%A1%E4%BC%9A%E6%A1%A5_-_%E8%88%AA%E6%8B%8D_-_2025-05-04_02.jpg) · 瑞丽江的河水 · 2025-05-04 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 建水 · 乡会桥站 · [乡会桥站列车的木座椅与两侧车窗](https://commons.wikimedia.org/wiki/File:20251217_Interior_of_the_train_at_the_Xianghuiqiao_Railway_Station.jpg) · Yumeto · 2025-12-17 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 建水 · 团山村 · [从上空看团山村的巷道与瓦屋](https://commons.wikimedia.org/wiki/File:%E5%9B%A2%E5%B1%B1%E6%9D%91_-_%E8%88%AA%E6%8B%8D_-_2025-05-04_01.jpg) · 瑞丽江的河水 · 2025-05-04 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 咖啡工艺 · 咖啡果 · [枝头成熟的阿拉比卡咖啡果](https://commons.wikimedia.org/wiki/File:Coffee_arabica_cherry.jpg) · Roger Burger · 2019-01-31 · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0)
+- 咖啡工艺 · 咖啡生豆 · [木桌上装着咖啡生豆的白盘与布袋](https://commons.wikimedia.org/wiki/File:Coffee_beans_unroasted.jpg) · Isai Symens · 2014-08-01 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 咖啡工艺 · 咖啡烘焙 · [烘焙后咖啡豆表面的纹理](https://commons.wikimedia.org/wiki/File:Roasted_Coffee_Beans_Texture.jpg) · freestock.ca · 2007-01-31 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- 咖啡工艺 · 手冲咖啡 · [从上方看细口壶与手冲滤杯](https://commons.wikimedia.org/wiki/File:Manual_drip_(pour-over)_coffee.jpg) · Kim Sanso · 2017-01-10 · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0)
+- 景洪 · 西双版纳傣族园 · [傣族园树荫下的庭院与屋檐](https://commons.wikimedia.org/wiki/File:Jinghong_Xishuangbanna_Daizu_Yuan_20250809_093008.jpg) · Zhangzhugang · 2025-08-09 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 景洪 · 澜沧江 · [暮色中的景洪江面与桥灯](https://commons.wikimedia.org/wiki/File:Sipsongpanna.jpg) · Chlukoe · 2015-03-07 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 腾冲 · 热海 · [热海泉池的水面与蒸汽](https://commons.wikimedia.org/wiki/File:Rehai_24.jpg) · STW932 · 2022-08-09 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 腾冲 · 热海 · [热海沿着岩面流下的水与水汽](https://commons.wikimedia.org/wiki/File:Rehai_23.jpg) · STW932 · 2022-08-09 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 建水 · 乡会桥段 · [蒙宝铁路建水乡会桥段，两侧田野与远山](https://commons.wikimedia.org/wiki/File:%E8%92%99%E5%AE%9D%E9%93%81%E8%B7%AF_-_%E5%BB%BA%E6%B0%B4%E4%B9%A1%E4%BC%9A%E6%A1%A5%E6%AE%B5_-_2025-05-04_01.jpg) · 瑞丽江的河水 · 2025-05-04 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 腾冲 · 腾冲火山地质博物馆 · [火山地质博物馆展柜中的火山岩标本](https://commons.wikimedia.org/wiki/File:Tengchong_volcanic_rock_04.jpg) · STW932 · 2022-08-09 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 昆明 · 斗南花市 · [七月的斗南花市，俯看大厅里的花摊与通道](https://commons.wikimedia.org/wiki/File:%E6%98%86%E6%98%8E%E6%96%97%E5%8D%97%E8%8A%B1%E5%8D%89%E5%B8%82%E5%9C%BA02.jpg) · 瑞丽江的河水 · 2018-07-05 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- 昆明 · 湖岸秋色 · [昆明湖岸，红褐色的树冠连成一线，一条木船划过水面](https://unsplash.com/photos/a-boat-traveling-down-a-river-next-to-a-forest-VI21e31h7-U) · Ivan Xu · 原作标注为秋季，未注明拍摄日期，发布于 2024-01-20 · [Unsplash License](https://unsplash.com/license)

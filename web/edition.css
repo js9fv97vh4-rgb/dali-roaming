@@ -936,6 +936,22 @@ body[data-page="yunnan"] {
 }
 
 .saved-item a:hover { color: var(--accent); }
+#saved-dialog .saved-actions{display:flex;flex-wrap:wrap;gap:8px}
+#saved-dialog .saved-actions button{padding-inline:11px}
+#saved-dialog #share-list:enabled{background:#284d41;color:#fffaf0;border-color:#284d41}
+#saved-dialog button{flex-shrink:0;white-space:nowrap}
+#saved-stories:not(:empty){border-top:1px solid var(--rule);margin-top:18px}
+#saved-list:empty + #saved-stories{border:0;margin-top:0}
+#saved-dialog .saved-item a{overflow-wrap:anywhere}
+#saved-dialog button:disabled{opacity:.55;cursor:default}
+#list-feedback{font-size:13px;line-height:1.65;color:var(--accent);margin:12px 0}
+#share-link{box-sizing:border-box;width:100%;padding:10px;border:1px solid var(--rule);background:var(--surface);font:14px/1.5 var(--font-sans)}
+@media(max-width:480px){
+  #saved-dialog{padding:18px 14px}
+  #saved-dialog .saved-item a{font-size:14px;line-height:1.6}
+  #saved-dialog .saved-actions{gap:6px}
+  #saved-dialog .saved-actions button{font-size:12px;padding-inline:8px;min-height:40px}
+}
 
 .credit-filters {
   justify-content: start;
@@ -2034,3 +2050,6 @@ body[data-page="kunming"],
   .fx-hero-data div { border-right: 0; border-left: 2px solid var(--accent); padding: 0 0 0 10px; }
   .fx-seal-stamp { display: none; }
 }
+
+
+

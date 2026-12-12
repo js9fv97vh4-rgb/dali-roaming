@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 test('every scenic gallery is complete and declares local or external photo rights',async()=>{
   const ctx={window:{}};vm.createContext(ctx);
-  for(const name of ['places','gallery-data','lantern-data','map-data','lijiang-data','kunming-data','field-data'])vm.runInContext(await fs.readFile(`web/${name}.js`,'utf8'),ctx);
+  for(const name of ['places','gallery-data','lantern-data','map-data','lijiang-data','kunming-data','field-data','journey-photos'])vm.runInContext(await fs.readFile(`web/${name}.js`,'utf8'),ctx);
   assert.equal(ctx.window.DALI_PLACES.length,15);
   const manifest=JSON.parse(await fs.readFile('asset-sources.json','utf8'));
   const local=new Map(manifest.photos.map(p=>[p.src,p]));
@@ -64,6 +64,22 @@ test('every scenic gallery is complete and declares local or external photo righ
       await fs.access('web/'+photo.thumb);
       visited.add(photo.src);
     }
+  }
+  for(const photo of Object.values(ctx.window.JOURNEY_PHOTOS)){
+    assert.deepEqual(local.get(photo.src),JSON.parse(JSON.stringify(photo)));
+    assert.equal(photo.mediaType,'photo');
+    if(photo.license==='Unsplash License'){
+      assert.match(photo.source,/^https:\/\/unsplash\.com\/photos\//);
+      assert.equal(photo.licenseUrl,'https://unsplash.com/license');
+    }else{
+      assert.match(photo.source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      assert.match(photo.licenseUrl,/^https:\/\/creativecommons\.org\//);
+    }
+    for(const size of ['src','thumb','preview']){
+      const file=await fs.readFile('web/'+photo[size]);
+      assert.equal(file.toString('ascii',8,12),'WEBP');
+    }
+    visited.add(photo.src);
   }
   assert.equal(visited.size,local.size+remote.size);
   const declared=new Set(manifest.photos.flatMap(p=>[p.src,p.thumb,p.preview].filter(Boolean)).concat([manifest.originalArt.src,manifest.homepageArt.src,manifest.map.preview.src]));

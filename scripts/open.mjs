@@ -5,7 +5,8 @@ import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 
 export const projectRoot=fileURLToPath(new URL('../',import.meta.url));
-const identityFiles=['index.html','app.js','edition-shell.js','edition.css','prefecture-data.js','province-atlas.js'];
+const identityFiles=['index.html','app.js','edition-shell.js','edition.css','prefecture-data.js','province-atlas.js',
+  'journeys.js','journeys.css','journey-entry.css','travel-journal.js','roaming-list.js','ambience.js','field-stations.js','view-routes.js'];
 
 function request(port,file){
   return new Promise(resolve=>{
@@ -54,17 +55,23 @@ async function start(port){
   return child;
 }
 
+// Reuse the same origin so reading history and bookmarks remain visible across restarts.
+export async function choosePreview(inspect=inspectPreview){
+  let available;
+  for(let port=8765;port<=8775;port++){
+    const state=await inspect(port);
+    if(state==='matching')return {port,running:true};
+    if(state==='unused')available??=port;
+  }
+  if(!available)throw new Error('8765–8775 端口均已占用，请关闭不用的预览后再试。');
+  return {port:available,running:false};
+}
+
 async function main(){
   if(Number(process.versions.node.split('.')[0])<20)throw new Error('请使用 Node.js 20 或更新版本。');
   const noOpen=process.argv.includes('--no-open');
-  let child=null,port;
-  for(port=8765;port<=8775;port++){
-    const state=await inspectPreview(port);
-    if(state==='matching')break;
-    if(state==='unused'){child=await start(port);break;}
-    console.log(`端口 ${port} 正在提供其他内容，跳过该端口。`);
-  }
-  if(port>8775)throw new Error('8765–8775 端口均已占用，请关闭不用的预览后再试。');
+  const {port,running}=await choosePreview();
+  const child=running?null:await start(port);
   const url=`http://127.0.0.1:${port}/#home`;
   console.log(`\n当前项目：${projectRoot}\n打开网站：${url}`);
   if(!noOpen)openBrowser(url);

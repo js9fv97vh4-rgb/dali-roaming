@@ -7,6 +7,16 @@
   function parse(hash) {
     const [base, query = ''] = hash.replace(/^#/, '').split('?');
     const params = new URLSearchParams(query);
+    if(base==='stories'){
+      const story=params.get('story'), counts=globalThis.JOURNEY_COUNTS;
+      const view={page:'stories',culture:false};
+      if(counts && Object.hasOwn(counts,story)){
+        view.story=story;
+        const step=Number(params.get('step'));
+        view.step=Number.isInteger(step)&&step>=0&&step<counts[story]?step:0;
+      }
+      return view;
+    }
     if (base === 'home' || base === '') return {page:'home',culture:false};
     if (Object.hasOwn(globalThis.FIELD_GUIDE || {},base)){
       const view={page:base,culture:false};
@@ -14,6 +24,10 @@
       if(place)view.spot=place.id;
       if(base==='meili'&&place?.id==='feilai'&&['blue','sun'].includes(params.get('light')))view.light=params.get('light');
       if(params.get('view')==='credits')view.modal='credits';
+      else if(base==='meili'&&!place&&params.get('view')==='dawn'){
+        view.dawn=true;
+        if(params.get('from')==='stories')view.from='stories';
+      }
       else if(place&&params.get('view')==='plate')view.modal='plate';
       return view;
     }
@@ -55,6 +69,14 @@
   }
   function format(view) {
     const params = new URLSearchParams();
+    if(view.page==='stories'){
+      if(view.story && Object.hasOwn(globalThis.JOURNEY_COUNTS||{},view.story)){
+        params.set('story',view.story);
+        if(view.step>0)params.set('step',view.step);
+      }
+      return '#stories'+(params.size?'?'+params:'');
+    }
+    if(view.page==='meili'&&view.dawn)return '#meili?view=dawn'+(view.from==='stories'?'&from=stories':'');
     if(Object.hasOwn(globalThis.FIELD_GUIDE || {},view.page)){
       if(view.spot)params.set('spot',view.spot);
       if(view.light)params.set('light',view.light);
@@ -83,6 +105,7 @@
     return '#' + (view.culture ? 'erhai-culture' : view.page || 'erhai') + (params.size ? '?' + params : '');
   }
   function parent(view) {
+    if(view.page==='meili'&&view.dawn)return {page:view.from==='stories'?'stories':'yunnan',culture:false};
     if(view.modal==='album')return {page:'erhai',culture:view.culture};
     if(view.page==='kunming')return {page:'kunming',...(view.spot?{spot:view.spot}:{})};
     if(view.page==='lijiang')return {page:'lijiang',...(view.spot?{spot:view.spot}:{})};

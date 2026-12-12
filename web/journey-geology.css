@@ -1,0 +1,25 @@
+/* The drawing is an optional layer. Keep its position when switching back to the photograph. */
+.jr-earth .jr-stage{height:auto;aspect-ratio:5/3}
+.jr-earth .jr-tools{background:#263d3b}
+.jr-earth .geo-section{display:none;position:absolute;inset:0;width:100%;height:100%;background:#f5f1e5}
+.jr-earth .show-section .geo-section{display:block}
+.jr-earth .show-section :is(.jr-photo,.jr-zoom,.jr-label){display:none}
+.jr-earth .geo-section text{font:600 23px var(--font-sans);letter-spacing:1px;paint-order:stroke;stroke:#f5f1e5;stroke-width:5px;stroke-linejoin:round}
+.jr-earth .geo-section .geo-note{font:500 17px var(--font-sans);fill:#635f54}
+/* Each segment has unit path length. At the chapter stops 46%, 85% and 100% it is fully traced. */
+.geo-section .geo-down{stroke-dashoffset:clamp(0,calc(1 - var(--depth,0) / .46),1)}
+.geo-section .geo-warm{stroke-dashoffset:clamp(0,calc((.85 - var(--depth,0)) / .39),1)}
+.geo-section .geo-up{stroke-dashoffset:clamp(0,calc((1 - var(--depth,0)) / .15),1)}
+.geo-section .geo-heat{opacity:clamp(.1,calc((var(--depth,0) - .46) / .39),1)}
+@media (prefers-reduced-motion:no-preference){
+  .geo-route path{transition:stroke-dashoffset .16s ease-out}
+  .geo-section .geo-heat{transition:opacity .16s ease-out}
+}
+@media (max-width:1050px){
+  .jr-earth .geo-section text{font-size:27px}
+  .jr-earth .geo-section .geo-note{font-size:20px}
+}
+@media (max-width:540px){
+  .jr-earth .geo-section text{font-size:33px}
+  .jr-earth .geo-section .geo-note{font-size:24px}
+}

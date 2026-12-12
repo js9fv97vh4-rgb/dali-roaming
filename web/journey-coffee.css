@@ -1,0 +1,28 @@
+.jr-coffee .jr-tools{background:#382c25}
+.jr-coffee .jr-visual{background:#30261f;container-type:size}
+.jr-coffee .jr-coffee-controls :is(button,input){min-height:44px}
+.jr-coffee .jr-coffee-controls :is(button,output,span){white-space:nowrap}
+.jr-coffee .jr-coffee-controls output{font-variant-numeric:tabular-nums}
+.jr-coffee .jr-coffee-controls input{width:0;flex:1}
+.jr-coffee .jr-coffee-controls button[aria-disabled=true]{cursor:progress}
+.jr-coffee .jr-coffee-controls:has(progress){display:grid;grid-template-columns:1fr auto auto;row-gap:9px}
+.jr-coffee .jr-coffee-controls progress{grid-column:1/-1;margin:0;height:3px}
+
+/* Anchor the ring to the same point as the cover crop, including tall screens. */
+.jr-coffee [data-frame="0"] .jr-photo:not(.jr-previous){object-position:50% 57.5%!important}
+.jr-coffee .jr-cherry{display:none}
+.jr-coffee [data-frame="0"].ready:not(.failed) .jr-cherry{
+  display:block;position:absolute;z-index:2;left:50%;top:57.5%;transform:translate(-50%,-50%);
+  width:60px;width:max(48px,15.5cqw,20.67cqh);aspect-ratio:1;border-radius:50%;
+  border:1.5px solid #fff9e6e0!important;box-shadow:0 0 5px #2c160a99,inset 0 0 5px #2c160a66;
+}
+.jr-coffee .jr-cherry::after{
+  content:"";position:absolute;inset:-1px;border:1px solid #fff7d8;border-radius:50%;
+  animation:jr-pick 2.4s ease-out 2 forwards;opacity:0;
+}
+.jr-coffee .jr-cherry:hover,.jr-coffee .jr-cherry:focus-visible{box-shadow:0 0 0 5px #fff9e646!important}
+@keyframes jr-pick{0%{opacity:.85}72%,100%{opacity:0;transform:scale(1.45)}}
+.jr-coffee [data-frame="2"].ready .jr-photo:not(.jr-previous){
+  filter:brightness(var(--roast-light,1)) sepia(var(--roast-warmth,0));
+  transition:opacity .55s,filter .12s linear
+}

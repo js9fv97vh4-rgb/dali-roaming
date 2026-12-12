@@ -7,6 +7,7 @@
   const places = {erhai:() => window.DALI_PLACES, lijiang:() => window.LIJIANG_DATA?.places, kunming:() => window.KUNMING_DATA?.places};
   const names = {erhai:'大理', lijiang:'丽江', kunming:'昆明'};
   const cityStyles = {
+    stories:['journeys','journey-coffee','journey-geology'],
     erhai:['upgrade','heritage','map3d','immersion','roaming','atlas-theme'],
     lijiang:['lijiang','paper-map','atlas-theme'], kunming:['atlas-theme','kunming']
   };
@@ -15,7 +16,7 @@
     places[id]=()=>window.FIELD_STATIONS?.[id].places;
     cityStyles[id]=['field-stations'];
   }
-  const styleOrder = ['upgrade','heritage','map3d','immersion','landing','roaming','lijiang','paper-map','atlas-theme','kunming','field-stations'];
+  const styleOrder = ['upgrade','heritage','map3d','immersion','landing','roaming','lijiang','paper-map','atlas-theme','kunming','field-stations','journeys','journey-coffee','journey-geology'];
   function resource(name,css=false) {
     const file = name + (css ? '.css' : '.js');
     if(loaded.has(file)) return loaded.get(file);
@@ -45,9 +46,12 @@
   };
   async function city(page) {
     const styles=Promise.all(cityStyles[page].map(name=>resource(name,true)));
-    if(Object.hasOwn(window.FIELD_GUIDE,page)){
+    if(page==='stories'){
+      await group('story-data',['ambience','field-data','image-credit','kunming-data','lijiang-data','gallery-data','lantern-data','map-data','prefecture-data','journey-photos','journey-book','journey-art','journey-rail','journey-coffee']);
+      await resource('journeys');
+    }else if(Object.hasOwn(window.FIELD_GUIDE,page)){
       await group('field-journal',['field-data','image-credit','field-stations']);
-      if(page==='meili')await resource('meili-dawn');
+      if(page==='meili')await group('sunrise',['ambience','meili-dawn']);
     }else if(page==='erhai'){
       await group('lake-data',['map-data','places','journey-core','gallery-data','photo-loader','lantern-data','town-story','image-credit','roaming-data','roaming','atlas-loading']);
       await resource('app');
@@ -60,6 +64,7 @@
   }
   function currentPage(){
     const base=location.hash.slice(1).split('?')[0];
+    if(base==='stories')return base;
     if(!base || base==='home')return 'home';
     return base.startsWith('erhai')||base==='tour-collection'?'erhai':Object.hasOwn(names,base)?base:'yunnan';
   }
@@ -108,7 +113,7 @@
       link.media=cityStyles[page]?.includes(link.dataset.cityStyle)?'all':'not all';
     }
     document.body.dataset.page=page;
-    for(const id of ['home','yunnan',...Object.keys(names)])$(id+'-page').hidden=id!==page;
+    for(const id of ['home','yunnan','stories',...Object.keys(names)])$(id+'-page').hidden=id!==page;
     document.querySelectorAll('[data-page-link]').forEach(a=>{const current=a.dataset.pageLink===page;a.classList.toggle('active',current);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     const destToggle=$('dest-menu-toggle'),destLabel=$('dest-menu-label');
     if(destToggle&&destLabel){
@@ -123,9 +128,9 @@
       });
     }
     setDestMenu(false);
-    document.title=(page==='home'?'繁花':names[page]||'云南地图')+' · 云南漫游';
+    document.title=(page==='home'?'繁花':page==='stories'?'主题漫游':names[page]||'云南地图')+' · 云南漫游';
     const query=new URLSearchParams(location.hash.split('?')[1]);
-    const credits=query.get('view')==='credits',savedOpen=query.get('saved')==='1';
+    const credits=query.get('view')==='credits',savedOpen=query.get('saved')==='1'||(page==='stories'&&query.has('list'));
     const v=DaliViews.parse(location.hash);
     for(const d of document.querySelectorAll('dialog[open]')){
       if(d.id==='field-viewer'){if(changed)d.close();continue;}
@@ -136,7 +141,7 @@
     try {
       if(page==='home')window.showPaintingHome();
       else if(page==='yunnan')await home();else if(!readyCities.has(page))await city(page);
-      if(credits){await group('credit-data',['places','gallery-data','lantern-data','lijiang-data','kunming-data','field-data','image-credit']);await resource('credits');}
+      if(credits){await group('credit-data',['places','gallery-data','lantern-data','lijiang-data','kunming-data','field-data','journey-photos','image-credit']);await resource('credits');}
       if(token!==serial)return;
       if(page==='erhai')window.syncDaliView?.();
       else{
@@ -145,7 +150,7 @@
         window.dispatchEvent(new Event('destinationchange'));
       }
       if(credits){window.showMediaCredits();if(!$('credits-dialog').open)$('credits-dialog').showModal();}
-      if(savedOpen)await showSaved();
+      if(savedOpen)await showSaved(page==='stories'?query.get('list'):null,token);
       document.body.classList.toggle('dialog-open',!!document.querySelector('dialog[open]'));
       $('edition-retry').hidden=true;
     }catch(error){if(token===serial){$('edition-retry').hidden=false;console.error('页面资源载入失败',error);}}
@@ -172,7 +177,7 @@
   function updateSavedBadge(){
     const badge=$('header-saved-badge');
     if(!badge)return;
-    const total=Object.keys(places).reduce((sum,city)=>sum+saved(city).size,0);
+    const total=Object.keys(places).reduce((sum,city)=>sum+saved(city).size,[...saved('stories')].filter(journeyBookmark).length);
     badge.textContent=String(total);
     badge.hidden=total===0;
   }
@@ -182,28 +187,76 @@
     if(!e.detail.persistent)notify('本次收藏已更新，浏览器暂时无法保存。');
     if($('saved-dialog').open)fillSaved();
   });
+  let shared=null,items=[];
+  const feedback=$('list-feedback'),shareLink=$('share-link');
   function fillSaved(){
-    const list=$('saved-list');list.replaceChildren();
-    for(const [city,get] of Object.entries(places)){
-      const items=(get()||[]).filter(p=>saved(city).has(p.id));if(!items.length)continue;
-      const title=document.createElement('h3');title.textContent=names[city];list.append(title);
-      for(const p of items){
-        const row=document.createElement('div');row.className='saved-item';const link=document.createElement('a');link.textContent=p.name+' ↗';link.href='#'+city+'?'+(city==='erhai'?'scene':'spot')+'='+p.id;
-        link.onclick=()=>{
-          $('saved-dialog').close();
-          if(city==='lijiang'||city==='kunming')requestAnimationFrame(()=>{
-            const active=DaliViews.parse(location.hash),story=$(city==='lijiang'?'lj-story':'km-story');
-            if(active.spot===p.id&&story&&!story.hidden){story.scrollIntoView({block:'start'});story.querySelector('[tabindex="-1"]')?.focus({preventScroll:true});}
-          });
-        };
-        const b=document.createElement('button');b.textContent='移除';b.setAttribute('aria-label','移除'+p.name+'的收藏');b.onclick=()=>{toggle(city,p.id);(list.querySelector('button')||$('saved-close')).focus();};row.append(link,b);list.append(row);
-      }
+    const list=$('saved-list'),shelf=$('saved-stories');
+    list.replaceChildren();shelf.replaceChildren();
+    items=RoamingList.collect(shared?city=>shared.get(city):saved,places,names);
+    $('share-list').disabled=$('export-list').disabled=!items.length;
+    shareLink.hidden=true;
+    feedback.textContent=shared?'这是对方分享的漫游单。点「收藏」才会加入你的漫游单。':'';
+    if(!items.length){
+      list.textContent=shared?'没有找到可打开的条目，请检查链接是否完整。':'在景点详情或主题漫游里点「收藏」，下次就能从这里接着走。';
+      return;
     }
-    if(!list.childElementCount)list.textContent='还没有收藏。在景点详情点「收藏」，就能在这里找回来。';
+    let last;
+    for(const {city,id,group,name,href} of items){
+      const parent=city==='stories'?shelf:list;
+      if(city!==last){
+        const h=document.createElement('h3');h.textContent=group;parent.append(h);last=city;
+      }
+      const row=document.createElement('div'),link=document.createElement('a'),b=document.createElement('button');
+      row.className='saved-item';link.href=href;link.textContent=name+' ↗';
+      link.onclick=()=>{
+        $('saved-dialog').close();
+        if(city==='lijiang'||city==='kunming')requestAnimationFrame(()=>{
+          const active=DaliViews.parse(location.hash),story=$(city==='lijiang'?'lj-story':'km-story');
+          if(active.spot===id&&story&&!story.hidden){story.scrollIntoView({block:'start'});story.querySelector('[tabindex="-1"]')?.focus({preventScroll:true});}
+        });
+      };
+      b.disabled=!!shared&&saved(city).has(id);
+      b.textContent=shared?(b.disabled?'已收藏':'收藏'):'移除';
+      b.setAttribute('aria-label',b.textContent+name);
+      b.onclick=()=>{
+        if(!shared||!saved(city).has(id))toggle(city,id);
+        (parent.querySelector('button:enabled')||$('saved-close')).focus({preventScroll:true});
+      };
+      row.append(link,b);parent.append(row);
+    }
   }
-  async function showSaved(){
-    if(!$('saved-dialog').open){$('saved-list').textContent='正在读取收藏…';$('saved-dialog').showModal();}
-    try{await Promise.all(Object.keys(places).filter(city=>saved(city).size&&!places[city]()).map(city=>resource(window.FIELD_GUIDE[city]?'field-data':city==='erhai'?'places':city+'-data')));fillSaved();}catch{$('saved-list').textContent='收藏暂时无法读取，请关闭后重试。';}
+  async function showSaved(raw,token){
+    shared=raw===null?null:RoamingList.decode(raw);
+    $('saved-title').textContent=shared?'分享的云南漫游单':'我的云南漫游单';
+    $('share-page').hidden=!!shared;
+    $('share-list').disabled=$('export-list').disabled=true;
+    shareLink.hidden=true;feedback.textContent='';$('saved-stories').replaceChildren();
+    $('saved-list').textContent='正在读取收藏…';
+    if(!$('saved-dialog').open){$('saved-dialog').showModal();$('saved-dialog').scrollTop=0;}
+    try{
+      await Promise.all(Object.keys(places).filter(city=>(shared?shared.has(city):saved(city).size)&&!places[city]())
+        .map(city=>resource(window.FIELD_GUIDE[city]?'field-data':city==='erhai'?'places':city+'-data')));
+      if(token===serial)fillSaved();
+    }catch{if(token===serial)$('saved-list').textContent='收藏暂时无法读取，请关闭后重试。';}
+  }
+  async function copyLink(list){
+    const url=RoamingList.link(list);
+    shareLink.value=url;shareLink.hidden=false;
+    const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname)?'本机预览链接，仅限这台设备打开。':'';
+    try{
+      await navigator.clipboard.writeText(url);
+      feedback.textContent='链接已复制。'+local;
+    }catch{
+      feedback.textContent='请选中并复制下方链接。'+local;
+      shareLink.focus();shareLink.select();
+    }
+  }
+  shareLink.onclick=()=>shareLink.select();
+  $('share-list').onclick=()=>copyLink(items);
+  $('share-page').onclick=()=>copyLink();
+  $('export-list').onclick=async()=>{
+    try{await RoamingList.download(items,$('saved-title').textContent);feedback.textContent='已生成 PNG 长图。';}
+    catch{feedback.textContent='导出失败，请重试或复制分享链接。';}
   };
   document.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))document.body.classList.remove('dialog-open');},true);
   // Only single-finger horizontal swipes change a frame. Pinch and vertical scroll stay native.
@@ -222,7 +275,7 @@
     event?.preventDefault();
     if(history.state?.savedOverlay){history.back();return;}
     const [base,query='']=location.hash.split('?'),params=new URLSearchParams(query);
-    params.delete('saved');history.replaceState(history.state,'',base+(params.size?'?'+params:''));navigate();
+    params.delete('saved');params.delete('list');history.replaceState(history.state,'',base+(params.size?'?'+params:''));navigate();
   }
   $('saved-button').onclick=()=>{
     const [base,query='']=(location.hash||'#yunnan').split('?'),params=new URLSearchParams(query);
