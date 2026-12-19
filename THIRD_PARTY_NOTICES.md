@@ -326,6 +326,18 @@
 
 首页山水与雪峰徽记为项目原创 SVG 图形，仅表示目的地景观，不声称是非遗纹样或地方官方标识。
 
+## 2026-12-19 云南漫游山水图册
+
+云南总图与短笺定位图、洱海、丽江主图、泸沽湖、程海、滇池与昆明抵达图共用六幅新画稿。文件为 `web/assets/shanshui/` 下的 `province-scroll.webp`、`erhai-scroll.webp`、`core-scroll.webp`、`lugu-scroll.webp`、`chenghai-scroll.webp`、`dianchi-scroll.webp`。画稿由 OpenAI 内置图像生成工具以抚仙湖插画为风格参考绘制。完整提示词见同目录 `prompts.json` 的 `siteMapEdition`。
+
+湖泊画稿使用项目已有的湖岸轮廓作为构图参考。网页单独绘制行政边界、湖岸及交互标注。湖岸数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，适用 ODbL。各数据源及地形署名见对应章节。山林、村落、建筑和船只为艺术示意，不能用于导航。
+
+## 2026-12-19 玉溪抚仙湖图
+
+玉溪互动地图的山水底图 `web/assets/shanshui/fuxian-lake.webp` 由 OpenAI 内置图像生成工具绘制。湖岸、村落、岛屿和建筑均为艺术示意，仅表达大致方位。网页独立绘制可选地名，四景实拍沿用原署名与许可。完整提示词见同目录 `prompts.json` 的 `fuxianLake` 条目。
+
+抚仙湖测深互动的剖面插画 `web/assets/shanshui/fuxian-depth.webp` 由 OpenAI 内置图像生成工具绘制，提示词见同目录 `prompts.json` 的 `fuxianDepth` 条目。剖面地形、光照和水生生物均为艺术想象。全湖平均水深和最大水深沿用玉溪卷所引湖泊资料，网页绘制的浮标、探头与测深线用于比较这两个数值。
+
 ## 2026-11-03 云杉坪艺术演绎
 
 原三幅云杉坪源站资料图已从展示中移除，旧分享链接返回云杉坪并提示更新。新增两幅图均为AI创作，非现场摄影。
@@ -508,7 +520,7 @@
 
 - 怒江 · 怒江第一湾 · [冬雪覆盖怒江第一湾的田地，半山横着一带白云](https://commons.wikimedia.org/wiki/File:1.the_first_bend_of_Nu_river.jpg) · Claire liy · 2014-02-08 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 - 怒江 · 老姆登村 · [老姆登村的水塘与沿坡错落的民居](https://commons.wikimedia.org/wiki/File:%E8%80%81%E5%A7%86%E7%99%BB_-_2024-06-01.jpg) · 瑞丽江的河水 · 2024-06-01 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-- 怒江 · 丙中洛 · [丙中洛谷地里的云雾、阳光与淡淡的彩色光环](https://commons.wikimedia.org/wiki/File:3.the_light_of_Buddha_in_Bingzhongluo.jpg) · Claire liy · 2014-02-08 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `assets/field-notes/nujiang/bingzhongluo.webp`: 贡山县石门关，清澈的怒江水穿行在两岸垂直岩壁之间 — Kcx36 (2026-02-27), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:%E8%B4%A1%E5%B1%B1%E5%8E%BF%E7%9F%B3%E9%97%A8%E5%85%B3_2026-02-27.jpg
 - 怒江 · 独龙江藤桥 · [二〇一四年，独龙江急流上的藤桥](https://commons.wikimedia.org/wiki/File:B.the_cane_bridge.jpg) · Claire liy · 2014-02-08 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 - 玉溪 · 抚仙湖 · [抚仙湖的蓝色水面与对岸连绵的山脊](https://commons.wikimedia.org/wiki/File:20251216_Fuxian_Hu_%28145106%29.jpg) · Yumeto · 2025-12-16 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - 玉溪 · 禄充与笔架山 · [俯瞰禄充的湖湾、村落与岸边的小船](https://commons.wikimedia.org/wiki/File:%E6%8A%9A%E4%BB%99%E6%B9%96_%E7%A6%84%E5%85%85%E9%A3%8E%E6%99%AF%E5%8C%BA_2018-06-21.jpg) · Chensiyuan · 2018-06-21 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
@@ -553,3 +565,10 @@
 - 临沧 · 凤庆滇红茶博物馆 · [凤庆滇红茶博物馆陈列的三筒式手揉机与历史照片](https://commons.wikimedia.org/wiki/File:%E5%87%A4%E5%BA%86%E6%BB%87%E7%BA%A2%E8%8C%B6%E5%8D%9A%E7%89%A9%E9%A6%86-%E4%B8%89%E7%AD%92%E5%BC%8F%E6%89%8B%E6%8F%89%E6%9C%BA.jpg) · 瑞丽江的河水 · 2024-10-12 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - 临沧 · 沧源崖画 · [沧源崖画 1 号点，浅色岩壁上隐约可见的红色图案](https://commons.wikimedia.org/wiki/File:%E6%B2%A7%E6%BA%90%E5%B4%96%E7%94%BB1%E5%8F%B7%E7%82%B9_-_2024-10-15_04.jpg) · 瑞丽江的河水 · 2024-10-15 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - 临沧 · 翁丁老寨 · [2024 年航拍，重建后的翁丁老寨掩映在林间](https://commons.wikimedia.org/wiki/File:%E7%BF%81%E4%B8%81%E8%80%81%E5%AF%A8_-_%E8%88%AA%E6%8B%8D_-_2024-10-15_01.jpg) · 瑞丽江的河水 · 2024-10-15 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+
+### 延伸章节与物种参考新增实拍
+
+- `assets/field-notes/nujiang/gongshan-canyon.webp`: 航拍怒江贡山段深切峡谷，两岸云雾绕山，江水穿谷而过 — 瑞丽江的河水 (2024-06-02), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E8%B4%A1%E5%B1%B1%E6%AE%B5_-_%E8%88%AA%E6%8B%8D_-_2024-06-01_01.jpg
+- `assets/field-notes/chuxiong/xingxiu-bridge.webp`: 冬日晴空下的楚雄禄丰星宿桥，七孔红砂岩石拱横跨星宿江 — Zhangmoon618 (2020-12-13), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:%E7%A6%84%E4%B8%B0%E6%98%9F%E5%AE%BF%E6%A1%A5.jpg
+- `assets/field-notes/dehong/puti-temple.webp`: 芒市菩提寺山门，三重翘角飞檐与金色门柱映在晴空下 — 瑞丽江的河水 (2023-07-30), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:%E8%8F%A9%E6%8F%90%E5%AF%BA_-_2023-07-30.jpg
+- `assets/field-notes/zhaotong/crane-species.webp`: 冬季高原草甸上的一对黑颈鹤（Grus nigricollis）物种参考图，一只低头觅食，一只昂首守望 — Phuentsho (2020-02-23), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:20200223142133_IMG_5597-70.jpg

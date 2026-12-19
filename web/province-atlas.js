@@ -4,7 +4,7 @@ window.provinceDestinationLink = (id, position, mobileY=position[1], destination
   return `<a id="${id}-star" class="province-destination atlas-outside-label" data-destination="${id}" style="--label-x:${position[0]}px;--label-y:${position[1]}px;--mobile-y:${mobileY}px" href="${href}" transform="translate(${position[0]} ${position[1]})" aria-label="进入${destination?.name || name}漫游">
     <title>${name} · 点击进入漫游</title>
     <rect class="destination-target" x="-80" y="-30" width="160" height="60" rx="3"/>
-    <text class="destination-name" text-anchor="middle" dominant-baseline="central">${name}</text>
+    <rect class="scroll-plaque" x="-59" y="-23" width="118" height="46" pointer-events="none"/><text class="destination-name" text-anchor="middle" dominant-baseline="central">${name}</text>
   </a>`;
 };
 /* Local, attributed prefecture geometry. No external map service is needed at runtime. */
@@ -24,7 +24,7 @@ window.createProvinceAtlas = (geometry, data) => {
   function leader(label,mobile=false){
     const {region:r,side,x}=label,y=mobile?label.mobileY:label.y;
     const [tx,ty]=[r.label[0],r.label[1]+(mobile?151:0)];
-    const start=x+(side?-48:48),bend=side?660:50;
+    const start=x+(side?-54:54),bend=side?660:50;
     return `M${start} ${y}C${bend} ${y+(side?8:-8)} ${tx+(side?42:-42)} ${ty-12} ${tx} ${ty}`;
   }
   host.classList.add('province-atlas');
@@ -32,7 +32,7 @@ window.createProvinceAtlas = (geometry, data) => {
     ${PaperAtlas.defs('province-paper')}<defs>
       <pattern id="prefecture-grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#738c8b" stroke-opacity=".1"/></pattern>
       <clipPath id="prefecture-clip">${outline}</clipPath>
-      <marker id="province-pen-arrow" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1Q5 3 8 4Q5 5 1 7" fill="none" stroke="#9ca3af" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      <marker id="province-pen-arrow" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1Q5 3 8 4Q5 5 1 7" fill="none" stroke="#71502f" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker>
 
     </defs>
     <path class="paper-neatline" d="M32 55V28h30m566 0h30v27M32 585v27h30m566 0h30v-27" aria-hidden="true"/>
@@ -43,10 +43,10 @@ window.createProvinceAtlas = (geometry, data) => {
       return `<g class="prefecture-region" data-prefecture="${r.id}" role="button" aria-pressed="false" tabindex="-1" aria-label="预览${escape(r.name)}"><title>${escape(r.name)}</title><path class="prefecture-area" d="${r.path}" fill="${palette[i%palette.length]}" fill-rule="evenodd"/></g>`;
     }).join('')}</g>
     <g class="province-paper-scenery" aria-hidden="true" pointer-events="none" clip-path="url(#prefecture-clip)">
-      <image class="atlas-painting" href="assets/shanshui/yunnan.webp" x="60.6794" y="60.7707" width="598.6412" height="571.1405" preserveAspectRatio="none"/>
+      <image class="atlas-painting" href="assets/shanshui/province-scroll.webp" x="60.6794" y="60.7707" width="598.6412" height="571.1405" preserveAspectRatio="none"/>
     </g>
-    <g class="province-boundaries" aria-hidden="true" pointer-events="none" clip-path="url(#prefecture-clip)">${regions.map(r=>`<path d="${r.path}"/>`).join('')}</g>
-    ${PaperAtlas.art('province-paper','compass',618,40,36,50)}
+    <g class="province-boundaries" aria-hidden="true" pointer-events="none" clip-path="url(#prefecture-clip)">${regions.map(r=>`<path data-wash="${r.id}" d="${r.path}"/>`).join('')}</g>
+    ${PaperAtlas.art('province-paper','compass',486,14,54,70)}
     </g>
     <g class="province-points" aria-hidden="true" pointer-events="none">${regions.map(r=>`<circle cx="${r.label[0]}" cy="${r.label[1]}" r="${destinations[r.id]?4.5:2}" fill="${destinations[r.id]?'#b54f32':'#a1a1aa'}" stroke="#ffffff" stroke-width="1.4"/>`).join('')}</g>
     <g class="province-leaders" aria-hidden="true" pointer-events="none">${labels.map(label=>`<g class="province-leader ${destinations[label.region.id]?'is-open':''}" data-leader="${label.region.id}"><path class="desktop-leader" d="${leader(label)}" marker-end="url(#province-pen-arrow)"/><path class="mobile-leader" d="${leader(label,true)}" marker-end="url(#province-pen-arrow)"/></g>`).join('')}</g>
@@ -82,6 +82,7 @@ window.createProvinceAtlas = (geometry, data) => {
       button.setAttribute('aria-pressed', String(selected));
     }
     document.querySelectorAll('[data-leader]').forEach(line=>line.classList.toggle('is-selected',line.dataset.leader===id));
+    mark(id,'is-selected');
     const destination=destinations[id];
     document.getElementById('province-map-help').textContent=region.name+' · 预览';
     const thumb=document.getElementById('province-thumb');
@@ -102,7 +103,12 @@ window.createProvinceAtlas = (geometry, data) => {
     const bounds=panel.getBoundingClientRect();
     if(bounds.bottom>innerHeight||bounds.top<100)panel.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
+  function mark(id,state) {
+    for(const el of host.querySelectorAll('[data-wash],[data-destination]'))
+      el.classList.toggle(state,(el.dataset.wash||el.dataset.destination)===id);
+  }
   function highlight(id) {
+    mark(id,'is-hovered');
     document.querySelectorAll('[data-leader]').forEach(line=>line.classList.toggle('is-hovered',line.dataset.leader===id));
     for(const button of document.querySelectorAll('[data-prefecture]')) button.classList.toggle('is-hovered',button.dataset.prefecture===id);
   }
@@ -116,6 +122,7 @@ window.createProvinceAtlas = (geometry, data) => {
   document.getElementById('province-reset').addEventListener('click',()=>{
     document.getElementById('province-selection').hidden=true;
     document.querySelectorAll('[data-prefecture].is-selected,[data-leader].is-selected').forEach(el=>{el.classList.remove('is-selected');if(el.hasAttribute('aria-pressed'))el.setAttribute('aria-pressed','false');});
+    mark(null,'is-selected');
     host.querySelector('svg').focus({preventScroll:true});
     document.getElementById('province-map-help').textContent='放大后可拖动地图';
   });

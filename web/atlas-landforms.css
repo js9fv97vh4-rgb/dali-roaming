@@ -1,4 +1,4 @@
-/* Field studies share the station's print margin. The illustrations use a 9:5 plate. */
+/* Field studies share the station's print margin. All plates use real photographic stages. */
 .lf-study {
   max-width:1320px;
   margin:auto;
@@ -9,7 +9,7 @@
 .lf-chuxiong{--lf-ink:#4a3026}
 .lf-qujing{--lf-ink:#323e27;--lf-gold:#f5db76}
 .lf-zhaotong{--lf-ink:#233844}
-.lf-study :where(h2,h3,p){margin:0}
+.lf-study :where(h2,h3,p,figure){margin:0}
 .lf-study>header,.lf-study>footer {
   display:flex;
   align-items:end;
@@ -28,7 +28,6 @@
   color:#fdfaf2;
 }
 .lf-plate{display:grid;align-items:center;min-width:0;position:relative}
-.lf-plate svg{display:block;width:100%;height:auto}
 .lf-editor {
   min-width:0;
   display:flex;
@@ -49,13 +48,14 @@
   background:transparent;
   font:500 14px/1.6 var(--font-sans);
   white-space:nowrap;
+  cursor:pointer;
 }
 .lf-buttons button:hover{background:#fff1}
 .lf-buttons button[aria-pressed=true]{color:var(--lf-gold);background:#fff1;border-color:var(--lf-gold);box-shadow:inset 0 -2px var(--lf-gold)}
 .lf-buttons button:focus-visible{outline:2px solid var(--lf-gold);outline-offset:-2px}
 .lf-editor input{accent-color:var(--lf-gold);margin:0;width:100%;height:44px;cursor:ew-resize}
 .lf-editor input:focus-visible{outline:2px solid var(--lf-gold)}
-.lf-copy{margin-top:clamp(18px,2.2vw,36px);min-height:185px}
+.lf-copy{margin-top:clamp(18px,2.2vw,36px);min-height:195px}
 .lf-zhaotong .lf-copy{min-height:245px}
 .lf-editor .lf-count{font:500 12px/1.6 var(--font-sans);letter-spacing:.11em;color:var(--lf-gold)}
 .lf-copy h3{font:500 clamp(21px,1.9vw,30px)/1.5 var(--font-serif);letter-spacing:.045em;margin:6px 0 10px}
@@ -68,22 +68,74 @@
 .lf-credit{overflow-wrap:anywhere}
 .lf-credit summary{cursor:pointer}
 .lf-credit div{margin-top:8px}
+
+/* Dual-photo split curtain (Wenshan) */
 .lf-diptych{position:relative;width:100%;aspect-ratio:9/5;overflow:hidden}
 .lf-diptych img,.lf-diptych input{position:absolute;inset:0;margin:0;width:100%;height:100%;object-fit:cover}
 .lf-diptych img+img{clip-path:inset(0 calc(100% - var(--lf-share)) 0 0)}
 .lf-diptych input{opacity:0;cursor:ew-resize;touch-action:pan-y}
 .lf-diptych:focus-within{outline:3px solid var(--lf-gold);outline-offset:-4px}
+.lf-side-tag{position:absolute;top:12px;z-index:2;padding:4px 10px;background:#0e1d1acc;color:#f4f0e4;font:500 11.5px/1.4 var(--font-sans);letter-spacing:.08em;pointer-events:none}
+.lf-side-left{left:12px}
+.lf-side-right{right:12px}
 .lf-join{position:absolute;top:0;bottom:0;left:var(--lf-share);width:2px;background:#fff;box-shadow:0 0 6px #0008;pointer-events:none}
 .lf-join b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fcf6e9;color:#14231f;width:46px;height:46px;border-radius:50%;text-align:center;font:500 20px/46px var(--font-sans);white-space:nowrap;box-shadow:0 0 14px #0003}
+
+/* Qujing layered morning-mist simulation over real Luoping karst field photo */
+.lf-mist-stage{position:relative;width:100%;aspect-ratio:4/3;max-height:540px;overflow:hidden;background:#d8deda}
+.lf-mist-stage img{display:block;width:100%;height:100%;object-fit:cover}
+.lf-mist-far,.lf-mist-near{position:absolute;inset:0;pointer-events:none;transition:opacity .15s linear}
+/* Far peaks clear slower; near fields clear first */
+.lf-mist-far{
+  opacity:calc(1 - var(--lf-clear));
+  background:linear-gradient(180deg, rgba(235,239,233,.95) 0%, rgba(232,237,230,.92) 48%, rgba(232,237,230,.35) 72%, rgba(232,237,230,0) 100%);
+}
+.lf-mist-near{
+  opacity:calc(max(0, 1 - var(--lf-clear) * 1.45));
+  background:linear-gradient(0deg, rgba(236,240,231,.9) 0%, rgba(236,240,231,.72) 45%, rgba(236,240,231,.15) 75%, transparent 100%);
+}
+
+/* Zhaotong real-photo crossfade stage */
+.lf-zhaotong .lf-plate{align-content:center}
+.lf-photo-caption{padding:10px 14px;color:#f6f1e6;background:#172932;font:400 13px/1.6 var(--font-sans);overflow-wrap:anywhere}
+.lf-zhaotong .lf-plate-badge{max-width:calc(100% - 24px);white-space:normal}
+.lf-stage{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#111715}
+.lf-frame{position:absolute;inset:0;opacity:0;transition:opacity .55s ease}
+.lf-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.lf-frame.is-active{opacity:1;z-index:1}
+.lf-stage-scrim{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#0c141214 0%,#0c141200 50%,#0c141294 100%)}
+.lf-plate-badge,.lf-plate-place{position:absolute;bottom:12px;z-index:4;padding:5px 10px;font:500 11.5px/1.4 var(--font-sans);letter-spacing:.08em;backdrop-filter:blur(4px);pointer-events:none;max-width:calc(50% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lf-plate-badge{left:12px;background:#0e1b18d6;color:var(--lf-gold);border:1px solid #ffffff26}
+.lf-plate-place{right:12px;background:#0e1b18b8;color:#f4f0e4}
+
+/* Chuxiong earth-forest locked-aspect shared-transform camera + independent callout layer */
+.lf-earth-stage{position:relative;width:100%;aspect-ratio:1280/714;overflow:hidden;background:#1b120d}
+.lf-earth-camera{position:absolute;inset:0;transform-origin:0 0;transition:transform .28s ease-out;will-change:transform}
+.lf-earth-img{display:block;width:100%;height:100%;object-fit:fill}
+.lf-anchor{position:absolute;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:#fdf6e3b8;border:2px solid #5c3322;box-shadow:0 0 0 3px #26161055;pointer-events:none;transition:background .25s ease,box-shadow .25s ease}
+.lf-anchor.is-active{background:var(--lf-gold);border-color:#2c160d;box-shadow:0 0 0 5px #efd5a166;z-index:2}
+.lf-earth-overlay{position:absolute;inset:0;z-index:3;pointer-events:none}
+.lf-leader-line{position:absolute;height:1.5px;background:#efd5a1cc;transform-origin:0 50%;box-shadow:0 0 4px #0008;transition:left .28s ease-out,top .28s ease-out,width .28s ease-out,transform .28s ease-out}
+.lf-callout-box{position:absolute;transform:translate(-10%,-50%);padding:4px 10px;background:#261610e0;color:#fae9c7;border:1px solid #efd5a188;font:500 12px/1.4 var(--font-sans);letter-spacing:.08em;white-space:nowrap;box-shadow:0 4px 14px #0006;transition:left .28s ease-out,top .28s ease-out}
+
 @media(max-width:970px){
   .lf-spread{grid-template-columns:minmax(0,1fr)}
   .lf-copy,.lf-zhaotong .lf-copy{min-height:0;margin-top:16px}
   .lf-copy p{line-height:1.75}
   .lf-editor{padding:8px clamp(14px,4vw,36px) 22px}
   .lf-study>footer{align-items:start;gap:6px}
+  .lf-plate-badge,.lf-plate-place{font-size:11px;padding:4px 8px}
+}
+@media(max-width:480px){
+  .lf-plate-place{display:none}
+  .lf-plate-badge{max-width:calc(100% - 24px)}
+  .lf-callout-box{font-size:11px;padding:3px 8px}
 }
 @media(max-width:390px){
   .lf-buttons button{font-size:13px}
   .lf-copy h3{margin:3px 0 6px}
   .lf-study small{letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){
+  .lf-frame,.lf-earth-camera,.lf-leader-line,.lf-callout-box,.lf-mist-far,.lf-mist-near{transition:none}
 }

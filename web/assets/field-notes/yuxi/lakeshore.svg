@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 500">
+  <title>抚仙湖与北岸化石地位置示意</title>
+  <defs>
+    <linearGradient id="paper" x2=".3" y2="1">
+      <stop stop-color="#f7f1df"/><stop offset=".7" stop-color="#eae9d6"/><stop offset="1" stop-color="#dedfc8"/>
+    </linearGradient>
+    <linearGradient id="jade" x2=".5" y2="1">
+      <stop stop-color="#6eafb0"/><stop offset=".5" stop-color="#276d7e"/><stop offset="1" stop-color="#529a99"/>
+    </linearGradient>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#48776a"/><stop offset="1" stop-color="#ced5b9" stop-opacity=".1"/>
+    </linearGradient>
+    <pattern id="waves" width="36" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 3q9-3 18 0t18 0M9 10q9-3 18 0" stroke="#dbf2e7" stroke-opacity=".32" fill="none" stroke-width=".9"/>
+    </pattern>
+    <path id="shore" d="M215 97Q235 90 255 94C279 98 285 89 309 95L322 106 334 107Q352 117 349 133L340 159Q343 176 326 188L322 209 301 227Q291 239 303 246L319 253 316 267Q311 282 283 300L279 324 287 341Q305 353 301 368L287 403Q270 431 244 426L225 418Q208 420 192 407L176 407Q161 390 172 377Q183 368 193 354L211 350 228 330 219 309Q215 294 229 275Q229 262 215 250L202 235 207 219Q192 218 195 202L175 182Q161 163 172 150L182 145Q186 131 179 126L188 114Z"/>
+    <g id="peaks">
+      <path fill="url(#ink)" d="M0 103L23 83 34 79 45 56 54 61 64 44 76 49 91 25 100 18 111 0 119 9 122 22 132 24 149 54 157 47 181 78 203 87 223 109Z"/>
+      <path fill="#315f56" opacity=".24" d="M111 0L106 25 115 31 97 60 77 80 120 52 117 64 149 54 132 24 122 22 119 9Z"/>
+      <path fill="none" stroke="#436f61" opacity=".55" d="M10 95L41 77 49 64 44 80M75 70L92 52 104 26 97 50 80 75M117 13L115 25 124 33 104 66M128 33L138 53 130 49M113 61L90 84M87 38L67 66M162 60L174 79"/>
+    </g>
+    <g id="pine" fill="#355d51">
+      <path d="M0 0v-35" stroke="#504d32" stroke-width="1.8"/>
+      <path d="M0-40L-7-27 -3-28 -10-19 -5-20 -13-10Q0-13 12-9L5-20 9-18 3-28 6-26Z"/>
+    </g>
+    <g id="grove">
+      <use href="#pine" transform="translate(10 1) scale(.7)"/><use href="#pine" transform="translate(22 0) scale(1.1)"/><use href="#pine" transform="translate(37 4) scale(.8)"/>
+    </g>
+    <g id="house" stroke="#685940" stroke-width="1">
+      <path d="M0 0h25v14H0Z" fill="#fff4d7"/><path d="M-4 2L4-6H21L29 2Z" fill="#4c6157"/><path d="M9 14V6h5v8M19 6v4M4 6v4"/>
+    </g>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h540v500H0z"/>
+  <g opacity=".48">
+    <use href="#peaks" transform="translate(38 70) scale(.75 .6)"/>
+    <use href="#peaks" transform="translate(170 12) scale(.85 .64)"/>
+    <use href="#peaks" transform="translate(261 -5) scale(1 .9)"/>
+    <use href="#peaks" transform="translate(357 89)"/>
+    <use href="#peaks" transform="translate(-94 214) scale(1.2 .8)"/>
+    <use href="#peaks" transform="translate(104 416) scale(1.4 .8)"/>
+  </g>
+  <use href="#peaks" transform="translate(-43 94) scale(1 .98)"/>
+  <use href="#peaks" transform="translate(-108 137) scale(1.2 .84)"/>
+  <use href="#peaks" transform="translate(315 185) scale(1.28 1.15)"/>
+  <use href="#peaks" transform="translate(388 235) scale(.95 .8)"/>
+  <use href="#peaks" transform="translate(279 301) scale(.85 .8)"/>
+  <use href="#peaks" transform="translate(-52 314) scale(1.13 1.19)"/>
+  <use href="#peaks" transform="translate(45 300) scale(.82 .89)"/>
+  <g fill="none" stroke="#b4a47d" stroke-width="1" opacity=".64">
+    <use href="#shore" transform="translate(-37 -36) scale(1.15 1.14)"/>
+    <use href="#shore" transform="translate(-20 -20) scale(1.08 1.08)"/>
+  </g>
+  <use href="#shore" stroke="#95b6a8" stroke-width="12" fill="none"/>
+  <use href="#shore" stroke="#fff7db" stroke-width="3" fill="url(#jade)"/>
+  <use href="#shore" fill="url(#waves)"/>
+  <g fill="none" stroke="#e2f7df" opacity=".65">
+    <path d="M196 127Q200 106 251 103T331 117M336 136Q322 175 308 196M181 154Q170 167 198 192M200 363Q221 361 237 332M183 392Q187 408 234 411T284 385"/>
+    <path d="M215 115Q238 107 275 113M188 156Q185 170 196 178M203 398Q223 411 256 404"/>
+  </g>
+  <use href="#grove" transform="translate(117 196) scale(.8)"/>
+  <use href="#house" transform="translate(141 203) scale(.8)"/>
+  <use href="#house" transform="translate(163 200) scale(.86)"/>
+  <use href="#house" transform="translate(154 211) scale(.7)"/>
+  <use href="#grove" transform="translate(343 157) scale(.62)"/>
+  <use href="#grove" transform="translate(138 346) scale(.55)"/>
+  <use href="#grove" transform="translate(338 372) scale(.74)"/>
+  <use href="#grove" transform="translate(248 80) scale(.45)"/>
+  <path fill="#355e51" stroke="#f5efd9" stroke-width="2" d="M210 383Q215 377 221 377L229 369 240 372 246 379 252 383Z"/>
+  <use href="#grove" transform="translate(219 375) scale(.4)"/>
+  <g transform="translate(269 137)">
+    <path fill="#fff4d9" d="M0 0L-1 21H-16Q-6 13 0 0M2 6L13 21H2Z"/>
+    <path d="M-19 23H17L11 27H-13Z" fill="#663f30"/><path d="M-26 29h46m-30 3H4" stroke="#fff4d9"/>
+  </g>
+  <g fill="none" stroke="#426454" stroke-width="1.8" stroke-linecap="round">
+    <path d="M116 56q9-1 13 7 4-8 15-9M142 37q6 0 9 5 3-5 9-6M378 323q6 0 9 5 3-5 9-6"/>
+  </g>
+  <g opacity=".84">
+    <use href="#peaks" transform="translate(318 378) scale(1.5 1.6)"/>
+    <use href="#peaks" transform="translate(239 431) scale(1.1 .95)"/>
+    <use href="#peaks" transform="translate(-45 408) scale(1.1 1.3)"/>
+    <use href="#grove" transform="translate(413 481) scale(1.2)"/>
+    <use href="#grove" transform="translate(458 489) scale(1.7)"/>
+    <use href="#grove" transform="translate(10 467) scale(1.2)"/>
+  </g>
+  <g transform="translate(482 53)" fill="#264e48">
+    <circle r="16" stroke="#817448" fill="none"/><path d="M0-23L7 12 0 7-7 12Z"/><path fill="#f7eacc" d="M0-21L0 7 6 11Z"/>
+    <text y="-28" font-size="14" text-anchor="middle">北</text>
+  </g>
+</svg>

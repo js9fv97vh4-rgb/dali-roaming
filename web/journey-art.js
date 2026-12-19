@@ -92,8 +92,8 @@ window.JourneyArt=(()=>{
     return `<svg class="note-chart" viewBox="48 41 625 615" role="img" aria-label="云南省内位置示意，朱红色为${prefectures.find(r=>r.id===id).name}">
     <defs><clipPath id="note-mask">${DALI_MAP.regions.map(r=>`<path d="${r.path}"/>`).join('')}</clipPath></defs>
     <g clip-path="url(#note-mask)">
-    <image href="assets/shanshui/yunnan.webp" x="60" y="60" width="599" height="572" preserveAspectRatio="none"/>
-    ${prefectures.map(r=>`<path d="${r.path}" fill="${r.id===id?'#be3a20b3':'#eee8db50'}" stroke="#fffaf1" stroke-width="1.6"/>`).join('')}</g>
+    <image href="assets/shanshui/province-scroll.webp" x="60" y="60" width="599" height="572" preserveAspectRatio="none"/>
+    ${prefectures.map(r=>`<path d="${r.path}" fill="${r.id===id?'#ad301bdb':'#eee8db20'}" stroke="#fffaf1" stroke-width="1.6"/>`).join('')}</g>
     </svg>`;
   }
   return {geology,chart,lamps};

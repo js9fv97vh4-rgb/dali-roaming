@@ -14,7 +14,7 @@ function client(initial={}){
   c.window=c;
   files.forEach((source,i)=>vm.runInContext(source,c,{filename:sources[i]}));
   c.places={erhai:()=>c.DALI_PLACES,kunming:()=>c.KUNMING_DATA.places,lijiang:()=>c.LIJIANG_DATA.places};
-  for(const [k,v] of Object.entries(c.FIELD_STATIONS))c.places[k]=()=>v.places;
+  for(const [k,v] of Object.entries(c.FIELD_STATIONS))c.places[k]=()=>c.stationPlaces(v);
   return c;
 }
 test('Meili keeps the stories return route only for the dedicated sunrise view',()=>{
@@ -48,18 +48,37 @@ test('reading progress deduplicates stories, counts 8 letters separately and ign
   const blocked=client();blocked.localStorage.setItem=()=>{throw Error('storage blocked');};
   blocked.TravelJournal.mark('river');assert(blocked.TravelJournal.progress().read.has('river'));
 });
-test('all 133 possible personal entries round-trip without writing a recipient’s bookmarks',()=>{
+test('all 136 possible personal entries round-trip without writing a recipient’s bookmarks',()=>{
   const c=client(),list=c.RoamingList,saved=c.TravelSaved;
   for(const [k,get] of Object.entries(c.places))for(const p of get())saved.toggle(k,p.id);
   for(const [k,n] of Object.entries(c.JOURNEY_COUNTS))for(let i=0;i<n;i++)saved.toggle('stories',k+'/'+i);
   saved.toggle('stories','meili/dawn');
   const items=list.collect(saved.get,c.places,{}),encoded=list.encode(items);
-  assert.equal(items.length,133);assert(encoded.length<2000);
+  assert.equal(items.length,136);assert(encoded.length<2000);
   const receiver=client(),ids=receiver.RoamingList.decode(encoded);
   const received=receiver.RoamingList.collect(city=>ids.get(city),receiver.places,{});
   assert.equal(list.encode(received),encoded);
   for(const id of [...Object.keys(c.places),'stories'])assert.equal(receiver.TravelSaved.get(id).size,0);
   assert.equal(list.link(items),'https://example.org/demo/web/share/list/#stories?list='+encoded);
+});
+test('legacy bookmarks and new extended spots coexist and round-trip in both simple and grouped encodings',()=>{
+  const c=client(),list=c.RoamingList,saved=c.TravelSaved;
+  const legacyRaw='nujiang.dulongjiang~chuxiong.yi-heritage~dehong.silver-pagoda';
+  const decodedLegacy=list.decode(legacyRaw);
+  const legacyItems=list.collect(city=>decodedLegacy.get(city),c.places,{});
+  assert.deepEqual(Array.from(legacyItems,i=>i.name),['独龙江藤桥','彝乡合舞','勐焕银塔']);
+
+  const groupedRaw='!nujiang:dulongjiang,gongshan-canyon~chuxiong:yi-heritage,xingxiu-bridge~dehong:silver-pagoda,puti-temple';
+  const bothIds=list.decode(groupedRaw);
+  const bothItems=list.collect(city=>bothIds.get(city),c.places,{});
+  assert.deepEqual(Array.from(bothItems,i=>i.name),['独龙江藤桥','怒江贡山峡谷','彝乡合舞','禄丰星宿桥','勐焕银塔','芒市菩提寺']);
+
+  // Coexist in personal storage and delete one without disturbing its pair
+  saved.toggle('dehong','silver-pagoda');
+  saved.toggle('dehong','puti-temple');
+  assert.equal(saved.get('dehong').size,2);
+  saved.toggle('dehong','silver-pagoda');
+  assert.deepEqual(Array.from(saved.get('dehong')),['puti-temple']);
 });
 test('shared URLs never render unchecked labels or links and omit private UI state',()=>{
   const {RoamingList:list,places,location}=client();
@@ -75,7 +94,13 @@ test('shared URLs never render unchecked labels or links and omit private UI sta
 test('each static share page has crawler-visible metadata, a local cover and a fixed same-site redirect',async()=>{
   const {DaliViews,RoamingList}=client();
   const dirs=(await readdir('web/share',{withFileTypes:true})).filter(d=>d.isDirectory());
-  assert.equal(dirs.length,130);
+  assert.equal(dirs.length,133);
+  const silverHtml=await readFile('web/share/dehong-silver-pagoda/index.html','utf8');
+  assert.match(silverHtml,/勐焕银塔/);
+  assert.match(silverHtml,/silver-pagoda\.webp/);
+  const putiHtml=await readFile('web/share/dehong-puti-temple/index.html','utf8');
+  assert.match(putiHtml,/芒市菩提寺/);
+  assert.match(putiHtml,/puti-temple\.webp/);
   for(const {name} of dirs){
     const html=await readFile('web/share/'+name+'/index.html','utf8');
     for(const key of ['title','description','url','image'])assert.match(html,new RegExp('property="og:'+key+'" content="[^"]+"'));

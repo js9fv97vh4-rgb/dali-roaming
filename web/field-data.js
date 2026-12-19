@@ -841,29 +841,29 @@ window.FIELD_STATIONS = {
       },
       {
         "id": "bingzhongluo",
-        "name": "丙中洛",
-        "area": "贡山 · 丙中洛",
-        "title": "云底下，田里还有太阳",
-        "body": "在贡山北部的丙中洛，一眼能看见好几层天气。高处露出蓝天，一道白雾横过山腰。雾底下漏进来的阳光，刚好照亮几块田和几户人家。",
-        "look": "看近处山影的边缘。明暗交界的地方，隐约有一圈彩色的光。",
+        "name": "丙中洛 · 石门关",
+        "area": "贡山 · 丙中洛石门关",
+        "title": "两道绝壁之间，江水变了颜色",
+        "body": "走进贡山丙中洛的怒江石门关，两岸灰褐色的峭壁笔直垂向水面，把天空切出一道窄缝。冬季的怒江褪去汛期泥沙，泛出清亮的翡翠蓝，公路贴着右岸山脚蜿蜒北上。",
+        "look": "公路贴着石壁，沿江拐了个弯。顺着右岸浅灰色的碎石滩往前看，两座峭壁在远方几乎合拢。",
         "source": "https://yngd.yn.gov.cn/html/2024/yyzjyndsh_1028/3004888.html",
         "photo": {
           "src": "assets/field-notes/nujiang/bingzhongluo.webp",
           "thumb": "assets/field-notes/nujiang/bingzhongluo-thumb.webp",
-          "width": 737,
-          "height": 493,
-          "author": "Claire liy",
-          "shotDate": "2014-02-08",
-          "source": "https://commons.wikimedia.org/wiki/File:3.the_light_of_Buddha_in_Bingzhongluo.jpg",
-          "license": "CC BY-SA 3.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-          "caption": "丙中洛谷地里的云雾、阳光与淡淡的彩色光环",
+          "width": 1600,
+          "height": 1067,
+          "author": "Kcx36",
+          "shotDate": "2026-02-27",
+          "source": "https://commons.wikimedia.org/wiki/File:%E8%B4%A1%E5%B1%B1%E5%8E%BF%E7%9F%B3%E9%97%A8%E5%85%B3_2026-02-27.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "caption": "贡山县石门关，清澈的怒江水穿行在两岸垂直岩壁之间",
           "mediaType": "photo",
-          "changes": "转为 WebP 并生成等比缩略图，页面按画幅取景",
+          "changes": "等比缩放到 1600px 并转为 WebP 及缩略图",
           "city": "怒江",
-          "location": "丙中洛",
-          "thumbWidth": 480,
-          "thumbHeight": 321
+          "location": "贡山石门关",
+          "thumbWidth": 560,
+          "thumbHeight": 374
         }
       },
       {
@@ -891,7 +891,47 @@ window.FIELD_STATIONS = {
           "location": "独龙江藤桥",
           "thumbWidth": 480,
           "thumbHeight": 320
+        },
+        "legacyNote": {
+          "id": "gongshan-canyon",
+          "name": "怒江贡山峡谷",
+          "text": "这条链接曾短暂展示怒江贡山峡谷航拍"
         }
+      }
+    ],
+    "cover": "bingzhongluo",
+    "coverFocus": {
+      "desktop": "50% 52%",
+      "mobile": "50% 64%"
+    },
+    "relatedPlaces": [
+      {
+        "id": "gongshan-canyon",
+        "name": "怒江贡山峡谷",
+        "area": "贡山 · 高黎贡山脉",
+        "title": "云压在山腰，江在谷底奔流",
+        "body": "从高空俯瞰怒江贡山段，高黎贡山与碧罗雪山在两侧陡然抬升，切出深邃的 V 形大峡谷。六月汛期的江水浑黄湍急，桥与公路沿着极窄的谷底阶地贴壁前行。",
+        "look": "看两岸覆满绿林的陡坡怎样向下收束成一条峡谷，再找一找跨越江面的桥梁和山腰云带。",
+        "source": "https://zh.wikipedia.org/wiki/%E6%80%92%E6%B1%9F%E5%A4%A7%E5%B3%A1%E8%B0%B7",
+        "photo": {
+          "src": "assets/field-notes/nujiang/gongshan-canyon.webp",
+          "thumb": "assets/field-notes/nujiang/gongshan-canyon-thumb.webp",
+          "width": 1600,
+          "height": 900,
+          "author": "瑞丽江的河水",
+          "shotDate": "2024-06-02",
+          "source": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E8%B4%A1%E5%B1%B1%E6%AE%B5_-_%E8%88%AA%E6%8B%8D_-_2024-06-01_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "caption": "航拍怒江贡山段深切峡谷，两岸云雾绕山，江水穿谷而过",
+          "mediaType": "photo",
+          "changes": "等比缩放到 1600px 并转为 WebP 及缩略图",
+          "city": "怒江",
+          "location": "怒江贡山峡谷",
+          "thumbWidth": 560,
+          "thumbHeight": 315
+        },
+        "parentSpot": "dulongjiang"
       }
     ]
   },
@@ -1370,7 +1410,24 @@ window.FIELD_STATIONS = {
           "location": "昭通 · 清官亭"
         }
       }
-    ]
+    ],
+    "speciesPhoto": {
+      "src": "assets/field-notes/zhaotong/crane-species.webp",
+      "thumb": "assets/field-notes/zhaotong/crane-species-thumb.webp",
+      "width": 1600,
+      "height": 983,
+      "thumbWidth": 560,
+      "thumbHeight": 345,
+      "author": "Phuentsho",
+      "shotDate": "2020-02-23",
+      "source": "https://commons.wikimedia.org/wiki/File:20200223142133_IMG_5597-70.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "caption": "冬季高原草甸上的一对黑颈鹤（Grus nigricollis）物种参考图，一只低头觅食，一只昂首守望",
+      "mediaType": "photo",
+      "changes": "等比缩放到 1600px 并转为 WebP 及缩略图",
+      "location": "黑颈鹤 · 物种参考图"
+    }
   },
   "chuxiong": {
     "name": "楚雄",
@@ -1380,7 +1437,7 @@ window.FIELD_STATIONS = {
     "theme": "元谋土林、黑井盐镇与彝乡舞步",
     "lead": "元谋的土柱立在斜阳里。往南去黑井，隔着龙川江看一座盐镇，再进院门看看檐下的木雕。",
     "section": "选择地点",
-    "geo": "从元谋县的物茂土林，到禄丰市黑井镇，再到楚雄市区。四幅影像跨越不同年份，保留各自拍摄时的街景和建筑面貌。",
+    "geo": "物茂土林在元谋，黑井古镇、武家大院与延伸章星宿桥在禄丰，打跳在楚雄城区；浪巴铺土林与彝绣风物待后续补片。",
     "places": [
       {
         "id": "wumao-forest",
@@ -1484,7 +1541,41 @@ window.FIELD_STATIONS = {
           "mediaType": "photo",
           "changes": "等比缩放并转为 WebP，页面按视口取景",
           "location": "楚雄 · 彝乡合舞"
+        },
+        "legacyNote": {
+          "id": "xingxiu-bridge",
+          "name": "禄丰星宿桥",
+          "text": "这条链接曾短暂展示禄丰星宿桥"
         }
+      }
+    ],
+    "relatedPlaces": [
+      {
+        "id": "xingxiu-bridge",
+        "name": "禄丰星宿桥",
+        "area": "楚雄 · 禄丰",
+        "title": "七孔红砂岩，跨过滇西古道",
+        "body": "建于清代的星宿桥横跨禄丰星宿江，曾是昆明通往大理、保山的滇西驿道要冲。七座红砂岩大拱稳稳立在浅滩与倒影之间，岸边垂柳拂水，保留着旧时商旅马帮过河的尺度。",
+        "look": "沿着红砂岩石拱从左向右数过七孔，再看看桥墩迎水面的尖形分水石与水面蓝天倒影。",
+        "source": "https://zh.wikipedia.org/wiki/%E6%98%9F%E5%AE%BF%E6%A1%A5",
+        "photo": {
+          "src": "assets/field-notes/chuxiong/xingxiu-bridge.webp",
+          "thumb": "assets/field-notes/chuxiong/xingxiu-bridge-thumb.webp",
+          "width": 1600,
+          "height": 1063,
+          "thumbWidth": 560,
+          "thumbHeight": 372,
+          "author": "Zhangmoon618",
+          "shotDate": "2020-12-13",
+          "source": "https://commons.wikimedia.org/wiki/File:%E7%A6%84%E4%B8%B0%E6%98%9F%E5%AE%BF%E6%A1%A5.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "caption": "冬日晴空下的楚雄禄丰星宿桥，七孔红砂岩石拱横跨星宿江",
+          "mediaType": "photo",
+          "changes": "等比缩放到 1600px 并转为 WebP 及缩略图",
+          "location": "楚雄 · 禄丰星宿桥"
+        },
+        "parentSpot": "yi-heritage"
       }
     ]
   },
@@ -1552,6 +1643,11 @@ window.FIELD_STATIONS = {
           "thumbHeight": 360,
           "remote": false,
           "redistributed": true
+        },
+        "legacyNote": {
+          "id": "puti-temple",
+          "name": "芒市菩提寺",
+          "text": "这条链接曾短暂展示芒市菩提寺"
         }
       },
       {
@@ -1609,6 +1705,37 @@ window.FIELD_STATIONS = {
           "remote": false,
           "redistributed": true
         }
+      }
+    ],
+    "relatedPlaces": [
+      {
+        "id": "puti-temple",
+        "name": "芒市菩提寺",
+        "area": "芒市 · 菩提街",
+        "title": "三重飞檐下，傣韵与汉风同框",
+        "body": "始建于清康熙年间的芒市菩提寺，是德宏历史最悠久的上座部佛教寺院之一。山门采用汉式歇山重檐起翘，门柱却饰以金箔与傣文匾额，进门之后石阶直通大殿。",
+        "look": "把视线落在山门中央的“菩提寺”金字匾额与三重起翘屋檐上，再透过门洞看里头的石阶。",
+        "source": "https://zh.wikipedia.org/wiki/%E8%8F%A9%E6%8F%90%E5%AF%BA_(%E8%8A%92%E5%B8%82)",
+        "photo": {
+          "src": "assets/field-notes/dehong/puti-temple.webp",
+          "thumb": "assets/field-notes/dehong/puti-temple-thumb.webp",
+          "width": 1600,
+          "height": 1200,
+          "author": "瑞丽江的河水",
+          "shotDate": "2023-07-30",
+          "source": "https://commons.wikimedia.org/wiki/File:%E8%8F%A9%E6%8F%90%E5%AF%BA_-_2023-07-30.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "caption": "芒市菩提寺山门，三重翘角飞檐与金色门柱映在晴空下",
+          "mediaType": "photo",
+          "changes": "等比缩放到 1600px 并转为 WebP 及缩略图",
+          "location": "德宏 · 芒市菩提寺",
+          "thumbWidth": 560,
+          "thumbHeight": 420,
+          "remote": false,
+          "redistributed": true
+        },
+        "parentSpot": "silver-pagoda"
       }
     ]
   },

@@ -38,7 +38,7 @@ const heroes={erhai:'assets/shuanglang-blue-lake.webp',lijiang:'assets/ai-202611
 for(const [id,station] of Object.entries(stations)){
   heroes[id]??=scope.atlasCover(station).photo.src;
   add('#'+id,station.name,station.lead,heroes[id]);
-  for(const p of station.places){
+  for(const p of [...station.places,...(station.relatedPlaces||[])]){
     const photos=p.photo?[p.photo]:p.photos||scope.DALI_GALLERIES[p.id]||[];
     const photo=photos.find(p=>p.src.startsWith('assets/'));
     const hash=DaliViews.format({page:id,[id==='erhai'?'scene':'spot']:p.id});

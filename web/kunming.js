@@ -4,6 +4,10 @@
   const page = $('kunming-page');
   if (!page || !window.KUNMING_DATA) return;
 
+  for(const layer of page.querySelectorAll('[data-dianchi-scroll]')) {
+    layer.innerHTML=PaperAtlas.landscape('dianchi',layer.closest('.arrival-land')?'arrival':'kunming');
+  }
+
   const {places} = window.KUNMING_DATA;
   const byId = new Map(places.map(place => [place.id, place]));
   const tea = byId.get('tea-coffee');

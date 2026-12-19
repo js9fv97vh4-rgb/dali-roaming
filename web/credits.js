@@ -11,8 +11,9 @@ window.showMediaCredits = () => {
   for(const photo of KUNMING_DATA.cityPhotos)add('昆明',photo.location,[photo]);
   for(const p of KUNMING_DATA.places)add('昆明',p.name,p.photos);
   for(const station of Object.values(window.FIELD_STATIONS || {})){
-    for(const place of station.places)add(station.name,place.name,[place.photo]);
+    for(const place of (window.stationPlaces?window.stationPlaces(station):station.places))add(station.name,place.name,[place.photo]);
     if(station.lightStudy)add(station.name,'飞来寺观景台',station.lightStudy);
+    if(station.speciesPhoto)add(station.name,station.speciesPhoto.location||'物种参考图',[station.speciesPhoto]);
   }
   for(const photo of Object.values(JOURNEY_PHOTOS))add(photo.city,photo.location,[photo]);
   const filters=document.createElement('div');filters.className='credit-filters';

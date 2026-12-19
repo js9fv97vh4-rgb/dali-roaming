@@ -33,11 +33,11 @@ window.FIELD_GUIDE = {
 
 // Atlas order is independent of the permanent letter and bookmark identifiers.
 window.ATLAS_VOLUMES={
-  nujiang:['怒江','九','峡谷与村落','沿峡谷读海拔','north','山河','入谷'],
+  nujiang:['怒江','九','峡谷与村落','沿峡谷看高低','north','山河','入谷'],
   yuxi:['玉溪','十','抚仙湖与古海','潜入抚仙湖','north','湖海','溯源'],
   wenshan:['文山','十一','峰林与荷塘','水边的两种尺度','landforms','峰林','水巷'],
-  qujing:['曲靖','十二','罗平与花田','罗平花田物候','landforms','金色','峰丛'],
-  chuxiong:['楚雄','十三','土林与古镇','土林怎样长出来','landforms','土林','岁月'],
+  qujing:['曲靖','十二','罗平与花田','拨雾看峰田','landforms','金色','峰丛'],
+  chuxiong:['楚雄','十三','土林与古镇','细看土林纹理','landforms','土林','岁月'],
   zhaotong:['昭通','十四','湿地与候鸟','黑颈鹤越冬月历','landforms','乌蒙','鹤影'],
   dehong:['德宏','十五','佛塔与边城','芒市观察镜','south','芒市','塔影'],
   lincang:['临沧','十六','滇红与佤山','一叶滇红','south','茶山','佤乡']
@@ -45,8 +45,14 @@ window.ATLAS_VOLUMES={
 for(const [region,[name,volume,theme,experience,module,line1,line2]] of Object.entries(window.ATLAS_VOLUMES)){
   window.FIELD_GUIDE[region]={name,region,label:name,theme,volume,experience,module,vtitle:line1+'<br>'+line2};
 }
+// Unified lookup across primary chapters (places) and extended readings (relatedPlaces).
+window.stationPlaces=station=>[...(station?.places||[]),...(station?.relatedPlaces||[])];
+window.findStationPlace=(station,id)=>window.stationPlaces(station).find(place=>place.id===id);
 // Keep the image on the cover independent of the reading order.
-window.atlasCover=station=>station.places.find(place=>place.id===station.cover)||station.places[0];
+window.atlasCover=station=>{
+  if(station?.coverPhoto)return {id:station.cover||station.places[0].id,name:station.name,photo:station.coverPhoto};
+  return window.findStationPlace(station,station?.cover)||station.places[0];
+};
 window.ATLAS_GROUPS=[
   ['滇中',['kunming','yuxi','chuxiong']],
   ['滇西北',['erhai','lijiang','meili','nujiang']],

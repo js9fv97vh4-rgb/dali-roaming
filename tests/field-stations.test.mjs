@@ -67,4 +67,52 @@ test('all 16 destinations are reachable exactly once and 8 interactive volumes c
     }
   }
   assert.equal(seen.size,32);
+
+  // V2 P0 regression: restored legacy chapter identities + independent extended readings
+  const legacyChecks = [
+    ['nujiang', 'dulongjiang', '独龙江藤桥', 'B.the_cane_bridge.jpg', 'gongshan-canyon', '怒江贡山峡谷'],
+    ['chuxiong', 'yi-heritage', '彝乡合舞', '%E6%A5%9A%E9%9B%84%E6%B0%91%E6%97%8F%E8%88%9E', 'xingxiu-bridge', '禄丰星宿桥'],
+    ['dehong', 'silver-pagoda', '勐焕银塔', '%E8%8A%92%E5%B8%82%E5%8B%90%E7%84%95%E5%A4%A7%E9%93%B6%E5%A1%94.jpg', 'puti-temple', '芒市菩提寺']
+  ];
+  for (const [city, oldId, oldName, oldSrcPart, newId, newName] of legacyChecks) {
+    const st = c.FIELD_STATIONS[city];
+    const oldPlace = st.places.find(p => p.id === oldId);
+    assert.equal(oldPlace.name, oldName);
+    assert(oldPlace.photo.source.includes(oldSrcPart), oldPlace.photo.source);
+    assert.equal(oldPlace.legacyNote?.id, newId);
+    const ext = (st.relatedPlaces || []).find(p => p.id === newId);
+    assert(ext, `missing related place ${city}.${newId}`);
+    assert.equal(ext.name, newName);
+    assert.equal(ext.parentSpot, oldId);
+    for (const suffix of ['', '&view=plate', '&view=credits']) {
+      const hash = '#' + city + '?spot=' + newId + suffix;
+      assert.equal(c.DaliViews.format(c.DaliViews.parse(hash)), hash);
+    }
+    assert.equal(photos.get(ext.photo.src).source, ext.photo.source);
+    assert(notices.includes(ext.photo.source), ext.photo.source);
+    for (const pth of [ext.photo.src, ext.photo.thumb]) {
+      const webp = await fs.readFile('web/' + pth);
+      assert.equal(webp.toString('ascii', 8, 12), 'WEBP');
+    }
+  }
+  const zt = c.FIELD_STATIONS.zhaotong;
+  assert.equal(zt.places.find(p => p.id === 'black-necked-crane').name, '跳墩河黑颈鹤');
+  assert(zt.speciesPhoto && photos.get(zt.speciesPhoto.src).source === zt.speciesPhoto.source);
+  assert(notices.includes(zt.speciesPhoto.source));
+});
+
+test('Yuxi map and article preserve the selected view and reject unrelated parameters',async()=>{
+  const c=vm.createContext({URLSearchParams});c.window=c;
+  for(const file of ['field-guide','field-data','view-routes']){
+    vm.runInContext(await fs.readFile('web/'+file+'.js','utf8'),c);
+  }
+  const roundTrip=hash=>c.DaliViews.format(c.DaliViews.parse(hash));
+  for(const hash of ['#yuxi?view=explore&focus=luchong&depth=95.2','#yuxi?spot=gushan&depth=158.9',
+    '#yuxi?view=explore&focus=chengjiang&zoom=1','#yuxi?spot=chengjiang&zoom=1']){
+    assert.equal(roundTrip(hash),hash);
+  }
+  assert.equal(roundTrip('#yuxi?view=explore&focus=invalid&depth=159&zoom=1'),'#yuxi?view=explore');
+  assert.equal(roundTrip('#yuxi?spot=chengjiang&depth=12'),'#yuxi?spot=chengjiang');
+  assert.equal(roundTrip('#yuxi?spot=gushan&depth=-1&zoom=1'),'#yuxi?spot=gushan');
+  assert.equal(roundTrip('#nujiang?view=explore&focus=luchong&depth=20'),'#nujiang?view=explore');
 });

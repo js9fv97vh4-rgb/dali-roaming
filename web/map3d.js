@@ -139,7 +139,7 @@ export async function createAtlas(host, config) {
     void main(){vec2 uv=(vWorld.xz-uBounds.xy)/uBounds.zw;float depth=texture2D(uShore,uv).r;
     float ripple=sin(vWorld.x*14.+vWorld.z*8.+sin(vWorld.z*.9+uTime*.3)+uTime*.8)*sin(vWorld.z*21.-uTime*.56);
     float broad=sin(vWorld.x*.21+vWorld.z*.17+uTime*.045)*.5+.5;
-    vec3 deep=mix(vec3(.04,.23,.44),vec3(.10,.43,.58),broad);vec3 shallow=vec3(.38,.74,.76);
+    vec3 deep=mix(vec3(.035,.25,.37),vec3(.07,.46,.53),broad);vec3 shallow=vec3(.49,.79,.72);
     vec3 day=mix(shallow,deep,smoothstep(0.,.68,depth));
     float foam=smoothstep(.065,.0,depth)*(.55+.45*sin(vWorld.x*11.+vWorld.z*9.+uTime*.7));
     day=mix(day,vec3(.92,.97,.98),foam*.38);
@@ -330,8 +330,8 @@ export async function createAtlas(host, config) {
   }
   function setAtmosphere(value){
     atmosphere=value;const night=value==='night',dusk=value==='dusk';root.dataset.atmosphere=value;
-    scene.background.set(night?'#0a1220':dusk?'#2a3146':'#cde0ee');scene.fog.color.copy(scene.background);
-    terrainMaterial.color.set(night?'#6e89b0':dusk?'#f3c9a4':'#ffffff');skirtMaterial.color.set(night?'#0e1726':dusk?'#1f2634':'#2c3a44');shadow.material.color.copy(scene.background);
+    scene.background.set(night?'#0a1220':dusk?'#2a3146':'#f2ecd9');scene.fog.color.copy(scene.background);
+    terrainMaterial.color.set(night?'#6e89b0':dusk?'#f3c9a4':'#e2fff7');skirtMaterial.color.set(night?'#0e1726':dusk?'#1f2634':'#214749');shadow.material.color.copy(scene.background);
     sky.intensity=night?.95:dusk?1.05:1.08;sun.intensity=night?.95:dusk?2.85:2.95;sun.color.set(night?'#9cc4ff':dusk?'#ff9854':'#fff0d2');sun.position.set(-42,dusk?11:22,16);rim.intensity=night?.4:dusk?.45:.58;
     waterMaterial.uniforms.uNight.value=night?1:0;waterMaterial.uniforms.uDusk.value=dusk?1:0;lamps.visible=reflections.visible=night;buildings.visible=!night;
     root.querySelectorAll('[data-time]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.time===value)));dirty=true;

@@ -20,7 +20,8 @@
     if (base === 'home' || base === '') return {page:'home',culture:false};
     if (Object.hasOwn(globalThis.FIELD_GUIDE || {},base)){
       const view={page:base,culture:false};
-      const place=globalThis.FIELD_STATIONS?.[base]?.places.find(p=>p.id===params.get('spot'));
+      const station=globalThis.FIELD_STATIONS?.[base];
+      const place=globalThis.findStationPlace?globalThis.findStationPlace(station,params.get('spot')):station?.places.find(p=>p.id===params.get('spot'));
       if(place)view.spot=place.id;
       if(base==='meili'&&place?.id==='feilai'&&['blue','sun'].includes(params.get('light')))view.light=params.get('light');
       if(params.get('view')==='credits')view.modal='credits';
@@ -30,6 +31,14 @@
         if(params.get('from')==='stories')view.from='stories';
       }
       else if(place&&params.get('view')==='plate')view.modal='plate';
+      if(base==='yuxi' && (view.explore || view.spot) && !view.modal){
+        const focus=station?.places.find(p=>p.id===params.get('focus'));
+        if(view.explore && focus)view.focus=focus.id;
+        const depth=Number(params.get('depth'));
+        if((view.spot||view.focus)==='chengjiang'){
+          if(params.get('zoom')==='1')view.zoom=true;
+        }else if(depth>0 && depth<=158.9)view.depth=Math.round(depth*10)/10;
+      }
       return view;
     }
     if (base === 'kunming') {
@@ -81,6 +90,11 @@
     if(Object.hasOwn(globalThis.FIELD_GUIDE || {},view.page)){
       if(view.spot)params.set('spot',view.spot);
       if(view.explore&&!view.spot&&FIELD_GUIDE[view.page].module)params.set('view','explore');
+      if(view.page==='yuxi' && !view.modal){
+        if(view.explore && view.focus)params.set('focus',view.focus);
+        if(view.depth)params.set('depth',view.depth);
+        if(view.zoom)params.set('zoom','1');
+      }
       if(view.light)params.set('light',view.light);
       if(['plate','credits'].includes(view.modal))params.set('view',view.modal);
       return '#'+view.page+(params.size?'?'+params:'');

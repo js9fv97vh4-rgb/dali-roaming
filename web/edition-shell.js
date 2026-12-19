@@ -14,7 +14,11 @@
   };
   for(const [id,station] of Object.entries(window.FIELD_GUIDE)){
     names[id]=station.name;
-    places[id]=()=>window.FIELD_STATIONS?.[id]?.places;
+    places[id]=()=>{
+      // showSaved uses an absent catalogue to trigger the first field-data load.
+      const data=window.FIELD_STATIONS?.[id];
+      return data && (window.stationPlaces ? window.stationPlaces(data) : data.places);
+    };
     cityStyles[id]=['field-stations'];
     if(station.module){
       cityStyles[id].push('atlas-'+station.module);
@@ -69,7 +73,7 @@
       if(module)await resource('atlas-'+module);
       if(page==='meili')await group('sunrise',['ambience','meili-dawn']);
     }else if(page==='erhai'){
-      await group('lake-data',['map-data','places','journey-core','gallery-data','photo-loader','lantern-data','town-story','image-credit','roaming-data','roaming','atlas-loading']);
+      await group('lake-data',['paper-map','map-data','places','journey-core','gallery-data','photo-loader','lantern-data','town-story','image-credit','roaming-data','roaming','atlas-loading']);
       await resource('app');
     }else{
       await Promise.all([styles,group(page+'-data',[page+'-data','image-credit','paper-map','photo-loader'])]);

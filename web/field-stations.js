@@ -11,7 +11,8 @@
     'www.hh.gov.cn':'红河州人民政府','paper.people.com.cn':'人民日报',
     'www.mct.gov.cn':'文化和旅游部','www.tengchong.gov.cn':'腾冲市人民政府',
     'zhuanti.mct.gov.cn':'文化和旅游部','txpe.yunnan.cn':'云南网',
-    'www.ynxc.gov.cn':'云南省旅游资料','www.deqin.gov.cn':'德钦县人民政府','deqin.gov.cn':'德钦县人民政府'
+    'www.ynxc.gov.cn':'云南省旅游资料','www.deqin.gov.cn':'德钦县人民政府','deqin.gov.cn':'德钦县人民政府',
+    'zh.wikipedia.org':'维基百科资料','www.forestry.gov.cn':'国家林草局'
   };
 
   const stationMeta = {
@@ -72,6 +73,10 @@
 
   const feature={puer:'coffee',jianshui:'rail',jinghong:'river',tengchong:'earth',meili:'dawn'};
   function featureLink(page,place){
+    if(page==='yuxi' && place){
+      const {depth,zoom}=DaliViews.parse(location.hash);
+      return DaliViews.format({page,explore:true,focus:place,depth,zoom});
+    }
     if(FIELD_GUIDE[page].module)return '#'+page+'?view=explore';
     if(page==='meili')return '#meili?view=dawn';
     const chapters={
@@ -161,7 +166,9 @@
       `<a href="#${page}" class="is-active" aria-current="page">总览</a>`,
       ...station.places.map(p => `<a href="${url(page, p.id)}">${escape(p.name)}</a>`)
     ].join('');
-    return `<section class="fx-hero" aria-labelledby="${page}-hero-title">
+    const focus = station.coverFocus;
+    const focusStyle = focus ? ` style="--hero-pos-desktop:${escape(focus.desktop)};--hero-pos-mobile:${escape(focus.mobile)}"` : '';
+    return `<section class="fx-hero" aria-labelledby="${page}-hero-title"${focusStyle}>
       ${image(leadPlace.photo)}
       <div class="fx-hero-topbar">
         <a class="fx-hero-back" href="#yunnan">← 云南地图</a>
@@ -174,8 +181,9 @@
           <span class="fx-hero-tag">${escape(meta.vol)}</span>
           <p>${escape(meta.subtitle)}</p>
           <div class="fx-hero-actions">
-            <a class="fx-btn fx-btn-primary" href="${featureLink(page)}">${featureName(page)} ↗</a>
-            ${page==='meili'?'':'<button type="button" class="fx-btn" data-scroll-stage>展开全卷 ↓</button>'}
+            <a class="fx-btn fx-btn-primary" href="${featureLink(page)}">${meta.action||featureName(page)} ↗</a>
+            ${page==='meili'?'':`<button type="button" class="fx-btn" data-scroll-stage>${meta.contents||'展开全卷'} ↓</button>`}
+            ${meta.note?`<a class="fx-btn" href="${meta.note}">读短笺 ↗</a>`:''}
             ${FIELD_GUIDE[page].module?'':`<a class="fx-btn" href="${url(page, leadPlace.id)}">走近${escape(leadPlace.name)} ↗</a>`}
           </div>
         </div>
@@ -391,6 +399,12 @@
       const meta={vtitle:guide.vtitle,seal:guide.name+'<br>漫游',subtitle:station.lead,
         vol:'卷'+guide.volume+' · '+guide.name+'　/　'+station.en,
         stats:[['肆','漫游章节'],[guide.name,guide.theme],['短笺',JOURNEY_STEPS.notes[i]+'风物']]};
+      if(page==='yuxi'){
+        meta.action='打开湖畔地图';
+        meta.contents='看四景';
+        meta.note=DaliViews.format({page:'stories',story:'notes',step:i});
+        meta.stats=[['95.2 米','全湖平均水深'],['158.9 米','全湖最大水深'],['约 5.18 亿年','化石年代']];
+      }
       return `<div class="fx-expedition atlas-expedition">
         ${heroSection(page,station,meta,head)}
         <div class="atlas-lab" data-lab="${page}" tabindex="-1"></div>
@@ -464,8 +478,8 @@
     </div>`;
   }
 
-  let lab;
-  function releaseLab(){lab?.abort();lab=null;}
+  let lab, labOpener, syncLab;
+  function releaseLab(){lab?.abort();lab=null;labOpener=null;syncLab=null;}
   function paint(page, station, place, light) {
     releaseLab();
     const host = section(page);
@@ -476,7 +490,7 @@
       if(target){
         lab=new AbortController();
         const mount={landforms:window.mountLandforms,north:window.mountNorth,south:window.mountSouth}[FIELD_GUIDE[page].module];
-        mount(target,page,station,lab.signal);
+        syncLab=mount(target,page,station,lab.signal);
         host.querySelector('.fx-btn-primary').addEventListener('click',e=>{
           if(DaliViews.parse(location.hash).explore&&!e.ctrlKey&&!e.metaKey){
             e.preventDefault();target.scrollIntoView({block:'start'});
@@ -488,9 +502,43 @@
 
     const photo = plate(station, place, light);
     const index = station.places.findIndex(p => p.id === place.id);
-    const prev = station.places[(index - 1 + station.places.length) % station.places.length];
-    const next = station.places[(index + 1) % station.places.length];
-    const others = station.places.filter(p => p.id !== place.id);
+    const isRelated = index < 0;
+    const parentSpot = isRelated ? station.places.find(p => p.id === place.parentSpot) || station.places[0] : null;
+    const prev = isRelated ? parentSpot : station.places[(index - 1 + station.places.length) % station.places.length];
+    const next = isRelated ? null : station.places[(index + 1) % station.places.length];
+    const others = isRelated ? station.places : station.places.filter(p => p.id !== place.id);
+    const attachedRelated = !isRelated ? (station.relatedPlaces || []).filter(r => r.parentSpot === place.id) : [];
+
+    const legacyBanner = place.legacyNote
+      ? `<aside class="field-legacy-note" aria-label="历史链接说明">
+          <span>${escape(place.legacyNote.text)}，此处保留原收藏地点。</span>
+          <a href="${url(page, place.legacyNote.id)}">查看${escape(place.legacyNote.name)} ↗</a>
+        </aside>`
+      : '';
+
+    const speciesBlock = page === 'zhaotong' && place.id === 'black-necked-crane' && station.speciesPhoto
+      ? `<figure class="field-species-ref">
+          <img src="${escape(station.speciesPhoto.src)}" width="${station.speciesPhoto.width}" height="${station.speciesPhoto.height}" alt="${escape(station.speciesPhoto.caption)}" loading="lazy" decoding="async">
+          <figcaption><strong>物种参考图 · 摄于 ${escape(station.speciesPhoto.shotDate)}</strong><span>${escape(station.speciesPhoto.caption)} · ${MediaCredits.credit(station.speciesPhoto)}</span></figcaption>
+        </figure>`
+      : '';
+
+    const relatedSection = attachedRelated.length
+      ? `<section class="field-related-band" aria-label="延伸实拍">
+          <small>EXTENDED READING · 延伸实拍</small>
+          <div class="field-related-list">
+            ${attachedRelated.map(r => `<a class="field-related-card" href="${url(page, r.id)}">
+              <img src="${escape(r.photo.thumb)}" alt="" loading="lazy" decoding="async">
+              <div>
+                <small>${escape(r.area)}</small>
+                <h3>${escape(r.name)}</h3>
+                <p>${escape(r.title)}</p>
+                <span>进入独立章节并可另存收藏 ↗</span>
+              </div>
+            </a>`).join('')}
+          </div>
+        </section>`
+      : '';
 
     const daylight = place.id === 'feilai'
       ? '<nav class="field-daylight" aria-label="同日晨光对照"><span>同日晨光</span>' +
@@ -500,12 +548,13 @@
       : '';
 
     host.innerHTML = `<div class="field-wrap field-article">
-      ${chapterStrip(page, station, place.id)}
-      <a class="chapter-invite" href="${featureLink(page,place.id)}"><span>${station.name} · 互动篇</span><b>${featureName(page)} ↗</b></a>
+      ${chapterStrip(page, station, isRelated ? parentSpot.id : place.id)}
+      <a class="chapter-invite" href="${featureLink(page,place.id)}"><span>${station.name} · 互动篇</span><b>${page==='yuxi'?'在湖畔地图上看'+escape(place.name):featureName(page)} ↗</b></a>
+      ${legacyBanner}
       <article class="fx-story fx-story-article">
-        <div class="fx-num" aria-hidden="true">${cnNum[index] || String(index + 1)}</div>
+        <div class="fx-num" aria-hidden="true">${isRelated ? '延' : (cnNum[index] || String(index + 1))}</div>
         <div class="fx-read">
-          <small>${escape(place.area.startsWith(station.name+' ·')?place.area:station.name+' · '+place.area)} · CHAPTER ${String(index + 1).padStart(2, '0')}</small>
+          <small>${escape(place.area.startsWith(station.name+' ·')?place.area:station.name+' · '+place.area)} · ${isRelated ? '延伸实拍 · 附于 ' + escape(parentSpot.name) : 'CHAPTER ' + String(index + 1).padStart(2, '0')}</small>
           <h1>${escape(place.name)}</h1>
           <p class="fx-poem">${escape(place.title)}</p>
           <p>${escape(place.body)}</p>
@@ -514,9 +563,12 @@
             <button type="button" data-field-save></button>
             <a class="field-source-link" href="${escape(place.source)}" target="_blank" rel="noopener noreferrer">${sourceNames[new URL(place.source).hostname] || '地方资料'} ↗</a>
           </div>
-          <nav class="field-pager" aria-label="相邻章节">
-            <a href="${url(page, prev.id)}"><small>上一章</small><strong>← ${escape(prev.name)}</strong></a>
-            <a href="${url(page, next.id)}"><small>下一章</small><strong>${escape(next.name)} →</strong></a>
+          <nav class="field-pager" aria-label="${isRelated ? '返回主章' : '相邻章节'}">
+            ${isRelated
+              ? `<a href="${url(page, parentSpot.id)}"><small>返回所属主章</small><strong>← ${escape(parentSpot.name)}</strong></a>
+                 <a href="#${page}"><small>返回本卷</small><strong>${escape(station.name)}总览 →</strong></a>`
+              : `<a href="${url(page, prev.id)}"><small>上一章</small><strong>← ${escape(prev.name)}</strong></a>
+                 <a href="${url(page, next.id)}"><small>下一章</small><strong>${escape(next.name)} →</strong></a>`}
           </nav>
         </div>
         <figure class="fx-scroll-frame">
@@ -532,6 +584,8 @@
           ${daylight}
         </figure>
       </article>
+      ${speciesBlock}
+      ${relatedSection}
       <div class="fx-brush" aria-hidden="true"></div>
       <section class="field-section" aria-label="继续漫游${escape(station.name)}">
         <div class="field-section-head">
@@ -558,9 +612,10 @@
     const button = section(page).querySelector('[data-field-save]');
     if (!button) return;
     const on = TravelSaved.get(page).has(id);
+    const place = window.findStationPlace ? window.findStationPlace(FIELD_STATIONS[page], id) : FIELD_STATIONS[page].places.find(p => p.id === id);
     button.textContent = on ? '✓ 已收藏 · 取消' : '＋ 收藏这一章';
     button.setAttribute('aria-pressed', String(on));
-    button.setAttribute('aria-label', button.textContent + ' · ' + FIELD_STATIONS[page].places.find(p => p.id === id).name);
+    button.setAttribute('aria-label', button.textContent + ' · ' + (place?.name || id));
   }
 
   const viewer = document.createElement('dialog');
@@ -583,12 +638,15 @@
   function sync() {
     const view = DaliViews.parse(location.hash), station = window.FIELD_STATIONS[view.page];
     if (!station) { releaseLab();unmountDawn(); activePage = ''; activeSpot = ''; if (viewer.open) viewer.close(); return; }
-    const place = station.places.find(p => p.id === view.spot);
+    const place = window.findStationPlace ? window.findStationPlace(station, view.spot) : station.places.find(p => p.id === view.spot);
     const light = view.light || '';
-    const changed = activePage !== view.page || activeSpot !== (place?.id || '') || activeLight !== light;
+    // Keep the interactive overview mounted beneath its viewer, including during album navigation.
+    const labPlate = view.modal === 'plate' && history.state?.fromLab && lab && activePage === view.page;
+    const screenSpot = labPlate ? '' : (place?.id || '');
+    const changed = activePage !== view.page || activeSpot !== screenSpot || activeLight !== light;
     const restoreLight = changed && document.activeElement?.closest('.field-daylight');
-    const fromControl = changed && document.activeElement?.closest('.field-card,.field-tab,.field-back,.field-pager,.fx-angle-card,.fx-tile,.fx-hero-tabs a,.fx-hero-actions a,.fx-story-actions a');
-    activePage = view.page; activeSpot = place?.id || ''; activeLight = light;
+    const fromControl = changed && document.activeElement?.closest('.field-card,.field-tab,.field-back,.field-pager,.field-legacy-note a,.field-related-card,.fx-angle-card,.fx-tile,.fx-hero-tabs a,.fx-hero-actions a,.fx-story-actions a,.atlas-lab a');
+    activePage = view.page; activeSpot = screenSpot; activeLight = light;
 
     if (changed) {
       unmountDawn();
@@ -608,10 +666,14 @@
       }
     }
 
+    if(view.explore && typeof syncLab==='function')syncLab(view);
     if(view.explore&&!document.querySelector('dialog[open]')&&!location.hash.includes('saved=')){
       const target=section(activePage).querySelector('[data-lab]');
-      target?.scrollIntoView({block:'start',behavior:'instant'});
-      target?.focus({preventScroll:true});
+      // Back navigation can dispatch both popstate and hashchange.
+      if (target && !target.contains(document.activeElement)) {
+        target.scrollIntoView({block:'start',behavior:'instant'});
+        target.focus({preventScroll:true});
+      }
     }
     if(view.page==='meili'&&!place){
       const host=section('meili'),back=host.querySelector('.fx-hero-back');
@@ -626,7 +688,11 @@
       stage?.querySelector('[data-dawn-play]')?.focus({preventScroll:true});
     }
     if (view.modal !== 'plate') {
-      if (viewer.open) { viewer.close(); section(activePage).querySelector('.field-enlarge')?.focus({preventScroll:true}); }
+      if (viewer.open) {
+        viewer.close();
+        const opener = lab ? labOpener : section(activePage).querySelector('.field-enlarge');
+        opener?.focus({preventScroll:true});
+      }
       return;
     }
 
@@ -648,19 +714,22 @@
   }
   function album() {
     if (activeSpot === 'feilai') return dawn.map(([light]) => ({id:'feilai', light}));
-    return FIELD_STATIONS[activePage].places.filter(p => p.id !== 'feilai').map(p => ({id:p.id, light:''}));
+    const list = window.stationPlaces ? window.stationPlaces(FIELD_STATIONS[activePage]) : FIELD_STATIONS[activePage].places;
+    return list.filter(p => p.id !== 'feilai').map(p => ({id:p.id, light:''}));
   }
   function step(by) {
-    const list = album(), i = list.findIndex(frame => frame.id === activeSpot && frame.light === activeLight);
+    const selected = DaliViews.parse(location.hash);
+    const list = album(), i = list.findIndex(frame => frame.id === selected.spot && frame.light === (selected.light || ''));
     const next = list[(i + by + list.length) % list.length];
     replace(url(activePage, next.id, true, next.light));
   }
 
   document.addEventListener('click', e => {
-    const link = e.target.closest('.field-enlarge');
+    const link = e.target.closest('.field-enlarge, [data-lab-plate]');
     if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    history.pushState({fieldPlate:true}, '', link.hash);
+    labOpener = link.hasAttribute('data-lab-plate') ? link : null;
+    history.pushState({fieldPlate:true, fromLab:!!labOpener}, '', link.hash);
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   });
   viewer.querySelector('[data-close-plate]').onclick = close;

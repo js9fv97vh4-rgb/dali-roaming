@@ -57,7 +57,10 @@ test('every scenic gallery is complete and declares local or external photo righ
     visited.add(photo.src);
   }
   for(const station of Object.values(ctx.window.FIELD_STATIONS)){
-    const photos = station.places.map(place=>place.photo).concat(station.lightStudy || []);
+    const photos = station.places.map(place=>place.photo)
+      .concat((station.relatedPlaces || []).map(place=>place.photo))
+      .concat(station.lightStudy || [])
+      .concat(station.speciesPhoto ? [station.speciesPhoto] : []);
     for(const photo of photos){
       assert.equal(local.get(photo.src)?.caption,photo.caption);
       await fs.access('web/'+photo.src);

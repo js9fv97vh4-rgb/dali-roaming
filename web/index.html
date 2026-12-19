@@ -23,6 +23,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23163c43'/%3E%3Cpath d='M12 42Q24 30 34 39T54 36M12 50Q24 38 34 47T54 44' fill='none' stroke='%23a9d4db' stroke-width='4'/%3E%3Cpath d='m32 9 4 9 10 1-8 7 2 10-8-5-9 5 2-10-7-7 10-1z' fill='%23e16a54'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="edition.css?v=atlas16" id="edition-style">
+  <link rel="stylesheet" href="scroll-atlas.css?v=2">
   <link rel="stylesheet" href="painting.css">
   <link rel="stylesheet" href="journey-entry.css">
   <script src="field-guide.js?v=atlas16" defer></script>
@@ -31,7 +32,7 @@
   <script src="travel-journal.js" defer></script>
   <script src="roaming-list.js?v=atlas16" defer></script>
   <script src="painting.js" defer></script>
-  <script src="edition-shell.js?v=atlas16" defer></script>
+  <script src="edition-shell.js?v=scroll2" defer></script>
 </head>
 <body data-page="home" class="flat-atlas">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -198,7 +199,7 @@
 
         <section class="front-map" aria-label="云南十六州市">
           <div class="front-caption">
-            <span>云南十六州市全景示意</span>
+            <span>云南十六州市 · AI 山水示意</span>
             <span>点区域预览 · 点地名直达</span>
           </div>
           <div class="province-map" id="province-map"></div>
@@ -324,7 +325,7 @@
       <div class="explore-layout">
         <aside class="explore-sidebar" id="explore-sidebar"></aside>
         <button type="button" class="drawer-reopen" id="sidebar-reopen" data-action="reopen-sidebar" aria-controls="explore-sidebar" aria-expanded="false" hidden>景点与行程 <span aria-hidden="true">↗</span></button>
-        <div class="lake-map-wrap"><div class="atlas-map-stage"><div class="lake-map" id="lake-map"></div><div class="atlas-loading" id="atlas-loading" hidden aria-label="立体地图加载状态"><img class="atlas-loading-poster" src="assets/erhai-3d-preview.jpg" alt="苍山洱海三维地图的静态预览，载入后可旋转探索" width="1324" height="720" loading="lazy"><span class="atlas-preview-badge">山海预览 · 立体画面正在准备</span><div class="atlas-loading-panel"><div class="atlas-loading-title"><strong data-load-stage role="status" aria-live="polite">正在展开立体山海</strong><span data-load-percent>0%</span></div><progress max="100" value="0" aria-label="立体地图加载进度"></progress><p data-load-eta>进入洱海后开始加载</p><div class="atlas-loading-actions"><button type="button" data-load-retry hidden>重新加载</button><button type="button" data-load-flat>先看平面地图</button></div></div></div></div><div class="map-legend"><span><i class="legend-entrance"></i>抵达入口</span><span><i class="legend-place"></i>景点</span><span><i class="legend-route"></i>游览顺序</span></div><p class="map-disclaimer">地形 Mapzen / USGS · 湖岸与街区 © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a> · 连线为游览顺序</p></div>
+        <div class="lake-map-wrap"><div class="atlas-map-stage"><div class="lake-map" id="lake-map"></div><div class="atlas-loading" id="atlas-loading" hidden aria-label="立体地图加载状态"><img class="atlas-loading-poster" src="assets/erhai-3d-preview.jpg" alt="苍山洱海三维地图的静态预览，载入后可旋转探索" width="1324" height="720" loading="lazy"><span class="atlas-preview-badge">山海预览 · 立体画面正在准备</span><div class="atlas-loading-panel"><div class="atlas-loading-title"><strong data-load-stage role="status" aria-live="polite">正在展开立体山海</strong><span data-load-percent>0%</span></div><progress max="100" value="0" aria-label="立体地图加载进度"></progress><p data-load-eta>进入洱海后开始加载</p><div class="atlas-loading-actions"><button type="button" data-load-retry hidden>重新加载</button><button type="button" data-load-flat>先看平面地图</button></div></div></div></div><div class="map-legend"><span><i class="legend-entrance"></i>抵达入口</span><span><i class="legend-place"></i>景点</span><span><i class="legend-route"></i>游览顺序</span></div><p class="map-disclaimer">平面图为 AI 山水示意 · 地形 Mapzen / USGS · 湖岸与街区 © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a> · 连线为游览顺序</p></div>
       </div>
       <section class="owner-erhai-gallery" aria-labelledby="owner-erhai-title"><div class="owner-erhai-heading"><div><span>ERHAI · THROUGH MY LENS</span><h2 id="owner-erhai-title">把洱海的光，留在镜头里。</h2></div><p>洱海 · 站长实拍<br>3 张原片 · 点击查看完整照片。</p></div><div class="owner-erhai-rail" id="owner-erhai-photos" tabindex="0" aria-label="站长的3张洱海原片，窄屏可左右滑动"></div><div class="owner-erhai-controls"><span>左右滑动，看看另外两张</span><button type="button" data-owner-step="-1" aria-label="上一张洱海实拍" aria-controls="owner-erhai-photos">←</button><button type="button" data-owner-step="1" aria-label="下一张洱海实拍" aria-controls="owner-erhai-photos">→</button></div><p class="owner-erhai-credit">摄影：站长实拍 · 摄影者保留版权 · 地点：洱海</p></section>
       <section class="tour-collection" id="tour-collection" aria-labelledby="tour-collection-title"><div class="tour-collection-heading"><div><span>CHOOSE YOUR OWN PACE</span><h2 id="tour-collection-title">先走一段，再决定去哪里。</h2></div><p>跟着镜头预览山海，把喜欢的风景留在自己的行程里。</p></div><div class="tour-options" id="tour-options"></div><p class="planning-note">停留时长为规划参考，不含交通、用餐与排队。开放、预约及交通安排请在出发前确认。</p></section>
@@ -407,7 +408,7 @@
               <section class="lj-paper-panel" id="lj-panel-chenghai" aria-labelledby="lj-chenghai-title"><header><span>03 / 永胜方向 · 独立湖区</span><h3 id="lj-chenghai-title">程海</h3><p>在丽江城区东南方向，去看开阔的湖面。</p></header><div id="lj-paper-chenghai"></div><p class="paper-inset-note">湖区放大图 · 与主图不同比例</p></section>
             </div>
           </div>
-          <footer class="paper-atlas-footer"><span id="lj-paper-note">北向上 · 插画为景观示意 · 非道路导航</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">湖岸 © OpenStreetMap</a></footer>
+          <footer class="paper-atlas-footer"><span id="lj-paper-note">北向上 · AI 山水示意 · 非道路导航</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">湖岸 © OpenStreetMap</a></footer>
         </div>
         <div class="lj-map-pick" id="lj-map-pick" role="region" aria-label="选中的丽江景点" hidden></div>
       </section>
@@ -478,14 +479,13 @@
             <div class="arrival-diagram" role="group" aria-label="三个交通入口相对昆明主城的位置，北向上">
               <svg class="arrival-land" viewBox="185 0 615 405" aria-hidden="true" focusable="false">
                 <defs>
-                  <pattern id="arrival-graticule" width="65" height="65" patternUnits="userSpaceOnUse"><path d="M65 0H0V65" fill="none" stroke="#526857" stroke-opacity=".13" stroke-width=".8"/></pattern>
                   <pattern id="arrival-ripples" width="29" height="17" patternUnits="userSpaceOnUse"><path d="M3 11q5 -2 10 -1m4 0 6 -1" fill="none" stroke="#e8efda" stroke-opacity=".46" stroke-width="1"/></pattern>
                   <symbol id="arrival-train" viewBox="0 0 24 24"><rect x="5.5" y="3" width="13" height="15" rx="3"/><path d="M6 11h12m-6-7v7M9 18l-3 4m9-4 3 4M8 20h8"/><circle cx="9" cy="14.5" r=".7"/><circle cx="15" cy="14.5" r=".7"/></symbol>
                   <symbol id="arrival-plane" viewBox="0 0 24 24"><path d="m3 14 7-4 6-7q1-1 2 0t0 2l-4 7 6 5-1 1-8-3-4 4 .5 2-1 .6-2-3-3-1 .5-1 2 .3 4-5-5 2Z"/></symbol>
                 </defs>
                 <image href="assets/kunming/dianchi-relief.webp" width="800" height="640" opacity=".74"/>
-                <rect x="185" width="615" height="405" fill="url(#arrival-graticule)"/>
-                <use href="#km-dianchi-outline" fill="#3a86a3" stroke="#faf6ec" stroke-width="3" fill-rule="evenodd"/>
+                <g data-dianchi-scroll></g>
+                <use href="#km-dianchi-outline" fill="#146387" fill-opacity=".27" stroke="#faf6ec" stroke-width="3" fill-rule="evenodd"/>
                 <use href="#km-dianchi-outline" fill="url(#arrival-ripples)" stroke="#1f536e" stroke-width="1" fill-rule="evenodd"/>
                 <ellipse cx="429" cy="103" rx="38" ry="23" transform="rotate(-16 429 103)" fill="#d6b77b" fill-opacity=".29" stroke="#8c7958" stroke-dasharray="2 4"/>
                 <path d="M354 99h23l29 6" fill="none" stroke="#847d62" stroke-width="1.5"/>
@@ -502,7 +502,7 @@
               <p id="hub-description">车票写「昆明」，抵达的是主城南侧的昆明站。想先逛昆明老街、南屏街，可以从这一带安排进城后的第一段。</p>
             </div>
           </div>
-          <p class="arrival-key">点选站名查看方位 · 地形示意 <span>湖岸 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · 地形 Mapzen / USGS</span></p>
+          <p class="arrival-key">点选站名查看方位 · AI 山水示意 <span>湖岸 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · 地形 Mapzen / USGS</span></p>
           <details class="arrival-photo">
             <summary>看昆明南站站台上的「澜沧号」</summary>
             <figure class="city-document">
@@ -584,7 +584,8 @@
                     346.4,165.3 347,164.5 347.6,165.4 352.3,165.3 353.8,162.3 352.8,161.9 354.3,161.3 359.2,151.3 359.8,145.1
                     359.4,151.4 352.3,165.6Z M350.1,162.4 349.3,162.1 350.4,162.3Z"/>
                   </defs>
-                  <use href="#km-dianchi-outline" fill="url(#km-water)" fill-rule="evenodd" stroke="#f6f4dc" stroke-width="5"/>
+                  <g data-dianchi-scroll></g>
+                  <use href="#km-dianchi-outline" fill="url(#km-water)" fill-opacity=".27" fill-rule="evenodd" stroke="#f6f4dc" stroke-width="5"/>
                   <use href="#km-dianchi-outline" fill="url(#km-ripples)" fill-rule="evenodd" stroke="#527f71" stroke-width="1"/>
                   <g class="km-map-water-label" text-anchor="middle">
                     <text x="404" y="425" transform="rotate(-19 404 425)">滇 池</text>
@@ -614,7 +615,7 @@
               </div>
             </div>
             <div class="km-map-tools">
-              <p>湖岸 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> · 地形 <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen</a><br>位置示意，出行请用导航</p>
+              <p>湖岸 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> · 地形 <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen</a><br>AI 山水示意，出行请用导航</p>
               <button type="button" data-km-zoom="out" aria-label="缩小昆明地图" disabled>−</button>
               <output id="km-zoom-level" aria-live="polite">100%</output>
               <button type="button" data-km-zoom="in" aria-label="放大昆明地图">＋</button>

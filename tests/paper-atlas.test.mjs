@@ -3,6 +3,30 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 
+test('map paintings resolve locally and SVG references stay unique across simultaneous views',async()=>{
+ const scope={window:{}};
+ vm.runInNewContext(await readFile('web/paper-map.js','utf8'),scope);
+ const {landscape}=scope.window.PaperAtlas;
+ const views=[['core'],['lugu'],['chenghai'],['dianchi','kunming'],['dianchi','arrival'],
+   ['erhai'],['erhai','panorama'],['erhai','lanterns']];
+ const ids=new Set();
+ for(const [name,prefix] of views){
+   const svg=landscape(name,prefix);
+   assert.doesNotMatch(svg,/NaN|Infinity|undefined/);
+   const local=new Set();
+   for(const [,id] of svg.matchAll(/ id="([^"]+)"/g)){
+     assert(!ids.has(id),id);
+     ids.add(id);local.add(id);
+   }
+   for(const [,id] of svg.matchAll(/(?:href="#|url\(#)([\w-]+)/g))assert(local.has(id),id);
+   assert.equal(svg.match(/href="(assets\/[^"]+)"/)[1],`assets/shanshui/${name}-scroll.webp`);
+ }
+ for(const name of new Set(['province',...views.map(([key])=>key)])){
+   const image=await readFile(`web/assets/shanshui/${name}-scroll.webp`);
+   assert.equal(image.toString('ascii',8,12),'WEBP',name);
+ }
+});
+
 // Run the real destination controller against small DOM shells, with no canvas API.
 async function atlas({failWater=false,mobile=false}={}){
  const nodes=new Map(),events=new Map();

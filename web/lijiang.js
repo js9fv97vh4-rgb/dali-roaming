@@ -73,19 +73,19 @@
       const existing=$('lj-paper-'+id).firstElementChild?.querySelector('[data-lake-wash]');
       const lakeLayers=`${water.replace(/ style="[^"]*"/g,'').replaceAll('class="paper-lake"','class="paper-shore-glaze"')}${water}${water.replace(/ style="[^"]*"/g,'').replaceAll('class="paper-lake"',`fill="url(#${prefix}-ripples)" stroke="none"`)}`;
       if(existing){existing.innerHTML=lakeLayers;continue;}
-      const scenery=`<image class="atlas-painting lj-landscape" href="assets/shanshui/${id==='core'?'lijiang':id}.webp" x="${id==='core'?15:0}" y="${id==='core'?45:20}" width="${id==='core'?530:390}" height="${id==='core'?650:260}" preserveAspectRatio="none"/>`;
+      const scenery=PaperAtlas.landscape(id);
       $('lj-paper-'+id).innerHTML=`<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="${panel.name}手绘位置图，北向上，插画为示意">
-        ${PaperAtlas.defs(prefix)}<defs><linearGradient id="${prefix}-water-wash" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#b4d1bd"/><stop offset=".32" stop-color="#76b8b5"/><stop offset=".7" stop-color="#4b919e"/><stop offset="1" stop-color="#a2c6b9"/></linearGradient><clipPath id="${prefix}-clip"><rect x="16" y="20" width="${width-32}" height="${height-40}" rx="8"/></clipPath><pattern id="${prefix}-ripples" width="47" height="26" patternUnits="userSpaceOnUse"><path d="M3 10q5-2 12 0t15 0m-4 12q7-1 14 0" fill="none" stroke="#f5f3d9" stroke-width=".6" opacity=".38"/></pattern></defs>
-        <path class="paper-neatline" d="M15 37V16h24m${width-78} 0h24v21M15 ${height-37}v21h24m${width-78} 0h24v-21"/>
-        <g aria-hidden="true" pointer-events="none" clip-path="url(#${prefix}-clip)">${scenery}<g data-lake-wash>${lakeLayers}</g></g>
+        ${PaperAtlas.defs(prefix)}<defs><linearGradient id="${prefix}-water-wash" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#b4d1bd"/><stop offset=".32" stop-color="#76b8b5"/><stop offset=".7" stop-color="#4b919e"/><stop offset="1" stop-color="#a2c6b9"/></linearGradient><clipPath id="${prefix}-clip"><rect width="${width}" height="${height}"/></clipPath><pattern id="${prefix}-ripples" width="47" height="26" patternUnits="userSpaceOnUse"><path d="M3 10q5-2 12 0t15 0m-4 12q7-1 14 0" fill="none" stroke="#f5f3d9" stroke-width=".6" opacity=".38"/></pattern></defs>
+        <path class="paper-neatline" aria-hidden="true" d="M15 37V16h24m${width-78} 0h24v21M15 ${height-37}v21h24m${width-78} 0h24v-21"/>
+        <g aria-hidden="true" pointer-events="none" clip-path="url(#${prefix}-clip)">${scenery}<g data-lake-wash>${lakeLayers}</g><rect class="scroll-border" x="6" y="6" width="${width-12}" height="${height-12}"/></g>
         ${PaperAtlas.art(prefix,'compass',width-70,id==='core'?30:13,48,65)}
         ${places.filter(p=>p.area===id).map(p=>{
           const [x,y]=xy(p.coords),[kind,cx,cy]=artwork[p.id]||['water',id==='lugu'?287:115,115];
           const core=id==='core',lx=cx,ly=core?cy:y;
           return `<g class="paper-spot ${p.id===selected?'is-selected':''}" data-lj-spot="${p.id}" role="button" tabindex="0" aria-label="查看${p.name}" aria-pressed="${p.id===selected}">
-            <title>${p.name} · 点击看影像</title><circle class="paper-focus-halo" cx="${x}" cy="${y}" r="18"/><path class="paper-leader" d="M${x.toFixed(1)} ${y.toFixed(1)}Q${(x+lx)/2} ${y.toFixed(1)} ${lx+(lx>x?-61:61)} ${ly+20}"/><circle class="paper-anchor" cx="${x}" cy="${y}" r="3.5"/>
+            <title>${p.name} · 点击看影像</title><circle class="paper-focus-halo" cx="${x}" cy="${y}" r="18"/><path class="paper-leader" d="M${x.toFixed(1)} ${y.toFixed(1)}Q${(x+lx)/2} ${y.toFixed(1)} ${lx+(lx>x?-61:61)} ${ly+20}"/><circle class="paper-anchor" cx="${x}" cy="${y}" r="5.5"/>
             <g transform="translate(${lx} ${ly})"><rect class="paper-hit" x="${kind==='mountain'?-98:-64}" y="${kind==='mountain'?-114:core?-25:-16}" width="${kind==='mountain'?196:128}" height="${kind==='mountain'?154:core?80:64}" rx="14"/>
-            <rect class="paper-name-back" x="-61" y="4" width="122" height="33" rx="16"/><text class="paper-place-name" x="0" y="27" text-anchor="middle">${p.name}</text></g></g>`;
+            <rect class="paper-name-back" x="-61" y="4" width="122" height="36" rx="1"/><text class="paper-place-name" x="0" y="29" text-anchor="middle">${p.name}</text></g></g>`;
         }).join('')}
       </svg>`;
     }

@@ -1,0 +1,152 @@
+/* 山水图册。画层只承载景观，地界、地名与交互仍取自各自的地图。 */
+:root {
+  --map-paper: #fff9e9;
+  --map-ink: #153f40;
+  --map-seal: #9e321e;
+  --map-gold: #b49557;
+  --map-edge: #fbe0a6;
+  --map-shadow: 0 2px 6px #1a241942;
+}
+#province-map .province-boundaries {
+  opacity: 1;
+  fill: transparent;
+  stroke: #fff5d4;
+  stroke-width: 1.7;
+  stroke-opacity: .9;
+}
+#province-map .province-boundaries :is(.is-hovered,.is-selected) {
+  fill: #b53d20;
+  fill-opacity: .58;
+  stroke: #fff6da;
+  stroke-width: 3;
+}
+#province-map .province-points circle {
+  fill: var(--map-seal);
+  stroke: var(--map-paper);
+  stroke-width: 2.5;
+  r: 6px;
+}
+#province-map .province-leader path {
+  stroke: #80562e;
+  stroke-width: 1.65;
+  opacity: .9;
+  filter: drop-shadow(0 1px 1px #fff8dc);
+}
+#province-map .province-leader:is(.is-hovered,.is-selected) path {
+  stroke: var(--map-seal);
+  stroke-width: 3;
+  opacity: 1;
+}
+#province-map .province-destination .scroll-plaque,
+#lake-svg .shore-pin .shore-target,
+#lj-map .paper-spot .paper-name-back {
+  fill: var(--map-paper);
+  stroke: var(--map-gold);
+  stroke-width: 1.3;
+  rx: 1px;
+  filter: drop-shadow(0 2px 2px #1921184d);
+}
+#yunnan-page #province-map .destination-name,
+#lake-svg .shore-pin text,
+#lj-map .paper-spot .paper-place-name {
+  fill: var(--map-ink);
+  stroke: none;
+  font-weight: 600;
+}
+#yunnan-page #province-map .destination-name { font-size: 27px; letter-spacing: 1px; }
+#province-map .province-destination:is(.is-hovered,.is-selected,:focus-visible) .scroll-plaque,
+#lake-svg .shore-pin:is(.active,:hover,:focus-visible) .shore-target,
+#lijiang-page #lj-map .paper-spot:is(.is-selected,:hover,:focus-visible) .paper-name-back {
+  fill: var(--map-seal) !important;
+  stroke: var(--map-edge) !important;
+}
+#yunnan-page #province-map .province-destination:is(.is-hovered,.is-selected,:focus-visible) text,
+#lake-svg .shore-pin:is(.active,:hover,:focus-visible) text,
+#lj-map .paper-spot:is(.is-selected,:hover,:focus-visible) .paper-place-name {
+  fill: var(--map-paper);
+  stroke: none;
+}
+@media (max-width:600px) {
+  #province-map .scroll-plaque { x:-72px; y:-36px; width:144px; height:72px; }
+  #yunnan-page #province-map .destination-name { font-size:36px; letter-spacing:0; }
+  #province-map .province-leader path { stroke-width: 2.5; }
+  #province-map .province-points circle { r: 8px; }
+}
+#lake-svg .lake-water { fill-opacity: .24; stroke: var(--map-edge); }
+#lake-svg .shore-pin .shore-leader,
+#lj-map .paper-spot .paper-leader {
+  stroke: #ffedbf;
+  opacity: 1;
+  stroke-width: 2;
+  filter: drop-shadow(0 1px 1px #172d28);
+}
+#lake-svg .shore-pin .shore-dot,
+#lj-map .paper-spot .paper-anchor {
+  fill: var(--map-ink);
+  stroke: var(--map-paper);
+  stroke-width: 2.5;
+}
+#lake-svg .shore-pin:is(.active,.on-route,:hover,:focus-visible) .shore-dot,
+#lj-map .paper-spot:is(.is-selected,:hover,:focus-visible) .paper-anchor {
+  fill: var(--map-seal);
+  stroke: var(--map-paper);
+  r: 7px;
+}
+#lake-svg .shore-pin.on-route .shore-target { stroke: var(--map-seal); stroke-width: 2; }
+#lake-svg .shore-scale text, .panorama-coast-label {
+  paint-order: stroke; stroke: var(--map-paper); stroke-width: 4; fill: var(--map-ink);
+}
+#lake-svg .shore-scale path { stroke: var(--map-paper); }
+.lake-map-wrap.night #lake-svg .scroll-scenery { filter: brightness(.26) saturate(.7); }
+.lake-map-wrap.night #lake-svg .lake-water { fill-opacity:.9; }
+#lake-map .atlas-marker:not(.active) { border-radius: 1px; border-color: var(--map-gold); }
+#lake-map .atlas3d:not([data-atmosphere=night]) .atlas-marker:not(.active) { background: var(--map-paper); color: var(--map-ink); }
+#lake-map .atlas-marker.active { background: var(--map-seal); border-radius: 1px; color: var(--map-paper); border-color: var(--map-edge); }
+#lj-map .paper-lake { fill-opacity: .22; stroke: #fff3c9; stroke-width: 1.5; }
+#lj-map .paper-shore-glaze { stroke: #efc977; stroke-width: 5; }
+#lj-map .scroll-border { fill: none; stroke: var(--map-edge); stroke-width: 1; opacity: .82; }
+#lj-map .scroll-scenery { opacity: 1; }
+#city-arrival .arrival-land image { filter: none; }
+#city-arrival .hub-pin::before,
+#kunming-page :is(.km-city-inset,.km-shore-pin) {
+  border: 1px solid var(--map-gold) !important;
+  border-radius: 1px;
+  background: var(--map-paper) !important;
+  box-shadow: var(--map-shadow) !important;
+}
+#kunming-page .km-pin { color: var(--map-ink) !important; border-radius: 1px; }
+#city-arrival .hub-pin[aria-pressed=true]::before,
+#kunming-page .km-pin:is([aria-current],:hover,:focus-visible) {
+  color: var(--map-paper) !important;
+  background: var(--map-seal) !important;
+  border-color: var(--map-edge) !important;
+}
+#kunming-page .km-pin:is([aria-current],:hover,:focus-visible) i {
+  background: var(--map-paper) !important;
+}
+#kunming-page .km-map-leaders {
+  stroke: var(--map-paper) !important; stroke-opacity: 1; filter: drop-shadow(0 1px 1px #182b24);
+}
+#kunming-page .km-map::after { border-color: #f9dda6d4 !important; }
+#lake-map #lake-svg .shore-pin text { font-size: 19px; letter-spacing: 0; }
+#lake-map:has(#lake-svg)::after {
+  content: ""; position: absolute; inset: 7px; border: 1px solid #ffe7b6bb; pointer-events: none;
+}
+#lake-map .map-zoom-controls button {
+  background: var(--map-paper) !important; color: var(--map-ink) !important;
+  border-color: var(--map-gold) !important; border-radius: 2px !important;
+}
+#lake-map .map-zoom-controls button:disabled { opacity: .72; }
+#city-arrival :is(.arrival-north,.arrival-city,.arrival-hills) {
+  color: var(--map-ink); background: #fff9e9ed; padding: 3px 6px;
+  font-weight: 600; box-shadow: var(--map-shadow);
+}
+#city-arrival .arrival-north { top: 3%; left: 3%; padding: 2px 5px; }
+#city-arrival .arrival-water { color: var(--map-paper); text-shadow: 0 1px 3px #0d3551; }
+#kunming-page .km-map-land-label { stroke-width: 5px; }
+@media (max-width: 600px) {
+  #city-arrival .arrival-city { top: 33%; left: 30%; font-size: 12px; }
+  #city-arrival .arrival-north { font-size: 16px; }
+  body.flat-atlas #lake-map:has(#lake-svg) { height: min(440px, 118vw); }
+  #lake-map #lake-svg .shore-pin text { font-size: 20px; }
+}
